@@ -43,27 +43,48 @@ function renderComplaintAnalysis(data) {
   const brShares = complaintShares(brTotals);
   const piShares = complaintShares(piTotals);
   const ordered = Object.keys(categories).sort((a, b) => (piShares.get(b) || 0) - (piShares.get(a) || 0));
-  const comparisonMax = Math.max(...ordered.flatMap((key) => [piShares.get(key) || 0, brShares.get(key) || 0]), 1);
-  const comparisonVisualValue = (value) => value >= 0.05 ? 85 * Math.sqrt(value / comparisonMax) : 0;
-
-  const comparisonRows = ordered.map((key) => `
-    <div class="complaints-analysis__compare-row">
-      <strong>${categories[key]}</strong>
-      <div class="complaints-analysis__pair"><span>Piauí</span><progress max="100" value="${comparisonVisualValue(piShares.get(key) || 0)}" aria-label="Piauí: ${complaintPercent.format(piShares.get(key) || 0)}%"></progress><em>${complaintPercent.format(piShares.get(key) || 0)}%</em></div>
-      <div class="complaints-analysis__pair complaints-analysis__pair--br"><span>Brasil</span><progress max="100" value="${comparisonVisualValue(brShares.get(key) || 0)}" aria-label="Brasil: ${complaintPercent.format(brShares.get(key) || 0)}%"></progress><em>${complaintPercent.format(brShares.get(key) || 0)}%</em></div>
-    </div>`).join("");
+  const annualOrdered = ["qualidade", "faturamento", ...ordered.filter(key => key !== "qualidade" && key !== "faturamento")];
+  const overviewColors = ["#0c3f78", "#1761a7", "#2775bd", "#438fd0", "#65a6db", "#8cbce1", "#afd5ea"];
+  let overviewScope = "PI";
+  let overviewTheme = ordered[0];
+  const formatOverview = value => value > 0 && value < .1 ? value.toLocaleString("pt-BR", {minimumFractionDigits:2,maximumFractionDigits:2}) : complaintPercent.format(value);
+  const overviewValue = (scope,key) => (scope === "PI" ? piShares : brShares).get(key) || 0;
+  const overviewTable = () => `<div class="consumer-overview__switch" role="group" aria-label="Selecionar território"><button type="button" data-overview-scope="PI" aria-pressed="true">Piauí</button><button type="button" data-overview-scope="BR" aria-pressed="false">Brasil</button></div><div class="consumer-overview__topics">${ordered.map((key,i)=>`<button type="button" class="consumer-overview__topic" data-overview-topic="${key}" data-overview-row="${key}" aria-label="Ver informações sobre ${categories[key]}"><i class="consumer-overview__swatch consumer-overview__swatch--${i+1}"></i><span>${categories[key]}</span><b class="consumer-overview__value--pi">${formatOverview(overviewValue("PI",key))}%</b><b class="consumer-overview__value--br">${formatOverview(overviewValue("BR",key))}%</b></button>`).join("")}</div>`;
+  const overviewGeometry = scope => {
+    const shares = ordered.map(key => overviewValue(scope,key));
+    const gap = 1.2;
+    const available = 100 - gap * ordered.length;
+    const minimum = 1.4;
+    const proportional = available - minimum * ordered.length;
+    const weights = shares.map(value => Math.pow(value, .4));
+    const total = weights.reduce((sum, value) => sum + value, 0) || 1;
+    let start = 0;
+    return weights.map(weight => {
+      const length = minimum + proportional * weight / total;
+      const angle = (start + length / 2) * 2 * Math.PI / 100;
+      const part = {length, start, dx: Math.cos(angle) * 19, dy: Math.sin(angle) * 19, angle};
+      start += length + gap;
+      return part;
+    });
+  };
+  const rankingRows = () => `<div class="consumer-overview"><div class="consumer-overview__visual"><svg class="consumer-overview__donut" viewBox="0 0 260 260" role="group" aria-label="Sete temas de reclamações; explore as fatias"><g class="consumer-overview__segments">${ordered.map((key,i)=>{const part=overviewGeometry("PI")[i];return `<g class="consumer-overview__piece" data-piece-x="${part.dx.toFixed(1)}" data-piece-y="${part.dy.toFixed(1)}"><circle class="consumer-overview__slice" data-overview-slice="${key}" cx="130" cy="130" r="96" pathLength="100" fill="none" stroke="${overviewColors[i]}" stroke-width="54" tabindex="0" role="button" aria-label="${categories[key]}"/></g>`}).join("")}</g></svg><div class="consumer-overview__center" role="button" tabindex="0" aria-label="Alternar entre Piauí e Brasil"><img id="consumer-overview-map" src="../assets/maps/piaui.svg" alt="Silhueta do Piauí"><strong id="consumer-overview-place">Piauí</strong></div><div class="consumer-overview__readout" id="consumer-overview-popup" role="tooltip" hidden><p id="consumer-overview-topic"></p><strong id="consumer-overview-percent"></strong></div></div><div class="consumer-overview__info">${overviewTable()}</div></div>`;
 
   const annualYears = [2021, 2022, 2023, 2024, 2025];
   const annualShare = (scope, year, key) => complaintShares(complaintTotals(rows, scope, (row) => row.year === year)).get(key) || 0;
-  const annualRows = ordered.map((key) => {
-    const cells = annualYears.map((year) => {
-      const piShare = annualShare("PI", year, key);
-      const brShare = annualShare("BR", year, key);
-      return `<span class="complaints-analysis__year-cell complaints-analysis__year-cell--pair"><i>${complaintPercent.format(piShare)}%</i><i>${complaintPercent.format(brShare)}%</i></span>`;
-    }).join("");
-    return `<div class="complaints-analysis__year-row"><strong>${categories[key]}</strong>${cells}</div>`;
-  }).join("");
-  const annualHead = annualYears.map((year) => `<b>${year}<small><i>PI</i><span>·</span><i>BR</i></small></b>`).join("");
+  const annualChart = (key) => {
+    const series = ["PI", "BR"].map(scope => annualYears.map(year => annualShare(scope, year, key)));
+    const maximum = Math.max(1, Math.ceil(Math.max(...series.flat()) / 5) * 5);
+    const x = i => 82 + i * 98.5;
+    const y = value => 232 - value / maximum * 190;
+    const ticks = Array.from({length: 5}, (_, i) => maximum * i / 4);
+    return `<svg viewBox="0 0 520 305" role="img" aria-label="Participação anual de ${categories[key]}, Piauí e Brasil, de 2021 a 2025">
+      ${ticks.map(v => `<line x1="82" x2="476" y1="${y(v)}" y2="${y(v)}" stroke="#e0e9f2"/><text x="62" y="${y(v)+4}" text-anchor="end" class="consumer-chart-axis">${complaintPercent.format(v)}%</text>`).join("")}
+      ${annualYears.map((year,i)=>`<text x="${x(i)}" y="282" text-anchor="middle" class="consumer-chart-axis">${year}</text>`).join("")}
+      <defs><clipPath id="consumer-annual-reveal"><rect class="consumer-annual-reveal" x="70" y="0" width="420" height="270"/></clipPath></defs>
+      <g clip-path="url(#consumer-annual-reveal)">${series.map((values,j)=>`<polyline points="${values.map((v,i)=>`${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="${j ? '#5795ce' : '#0c3f78'}" stroke-width="3" ${j ? 'stroke-dasharray="6 4"' : ''}/>${values.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${j ? '#5795ce' : '#0c3f78'}"/>`).join("")}`).join("")}</g>
+      ${series.map((values,j)=>values.map((v,i)=>`<text x="${x(i)}" y="${y(v)+(v > series[1-j][i] || (v === series[1-j][i] && j === 0) ? -13 : 21)}" text-anchor="${i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}" class="consumer-chart-value consumer-chart-value--${j ? 'br':'pi'} consumer-chart-value--reveal consumer-chart-value--year-${i}">${complaintPercent.format(v)}%</text>`).join("")).join("")}
+    </svg>`;
+  };
 
   const procedureRate = (scope, key) => {
     const selected = rows.filter((row) => row.scope === scope && row.category === key);
@@ -71,17 +92,20 @@ function renderComplaintAnalysis(data) {
     const solved = selected.reduce((sum, row) => sum + row.procedent + row.improcedent, 0);
     return solved ? 100 * procedent / solved : 0;
   };
-  const procedureRows = ordered.map((key) => `<tr><th scope="row">${categories[key]}</th><td><span class="complaints-analysis__result-value complaints-analysis__result-value--pi">${complaintPercent.format(procedureRate("PI", key))}%</span></td><td><span class="complaints-analysis__result-value complaints-analysis__result-value--br">${complaintPercent.format(procedureRate("BR", key))}%</span></td></tr>`).join("");
+  const procedureRows = ordered.map(key => `<tr><th scope="row">${categories[key]}</th><td>${complaintPercent.format(procedureRate("PI", key))}%</td><td>${complaintPercent.format(procedureRate("BR", key))}%</td></tr>`).join("");
 
   const municipal = new Map();
   data.piaui_municipal.filter((row) => row.year >= 2023).forEach((row) => municipal.set(row.municipality, (municipal.get(row.municipality) || 0) + row.received));
   const topMunicipal = [...municipal].sort((a, b) => b[1] - a[1]).slice(0, 10);
   const municipalTotal = [...municipal.values()].reduce((sum, value) => sum + value, 0);
   const municipalMaxShare = municipalTotal ? 100 * (topMunicipal[0]?.[1] || 0) / municipalTotal : 1;
-  const municipalRows = topMunicipal.map(([name, value]) => {
+  const secondMunicipalValue = topMunicipal[1]?.[1] || 1;
+  const municipalRows = topMunicipal.map(([name, value], index) => {
     const share = municipalTotal ? 100 * value / municipalTotal : 0;
     const scale = Math.max(1, Math.round(100 * share / municipalMaxShare));
-    return `<li class="complaints-analysis__municipal-scale-${scale}"><i><b></b><em>${complaintPercent.format(share)}%</em><span>${complaintNumber.format(value)}</span></i><strong>${name}</strong></li>`;
+    const relativeHeight = index === 0 ? 325 : Math.max(34, Math.round(130 * value / secondMunicipalValue));
+    const label = ({"Campo Maior":"Campo<br>Maior","José de Freitas":"José de<br>Freitas","Luís Correia":"Luís<br>Correia"})[name] || name;
+    return `<li class="complaints-analysis__municipal-scale-${scale}" data-municipality="${name}" style="--municipal-bar-height:${relativeHeight}px" role="button" tabindex="0" aria-pressed="false" aria-label="Destacar ${name} no mapa"><i><b></b><em>${complaintPercent.format(share)}%</em><span>${complaintNumber.format(value)}</span></i><strong>${label}</strong></li>`;
   }).join("");
 
   const monthly = new Map();
@@ -95,23 +119,30 @@ function renderComplaintAnalysis(data) {
   const monthBars = months.map((name, index) => { const value = monthly.get(index + 1) || 0; const scale = Math.max(1, Math.round(100 * value / monthMax)); return `<span><em>${complaintPercent.format(value)}%</em><i><b class="complaints-analysis__bar-scale-${scale}"></b></i><small>${name}</small></span>`; }).join("");
 
   root.innerHTML = `
-    <article class="complaints-analysis__panel complaints-analysis__panel--wide">
-      <header><div><small>Comparação Piauí–Brasil</small><h3>Classificação das reclamações registradas na ANEEL</h3></div><p>Piauí e Brasil · 2021–2025</p></header>
-      <div class="complaints-analysis__compare">${comparisonRows}</div>
-    </article>
+    <section class="consumer-ranking" aria-labelledby="consumer-ranking-title">
+      <header><div><small>Panorama das reclamações · 2021–2025</small><h3 id="consumer-ranking-title">Quais temas concentram mais reclamações?</h3></div>
+</header>
+      <div id="consumer-ranking-list" aria-live="polite">${rankingRows()}</div>
+
+    </section>
     <div class="complaints-analysis__grid">
-      <article class="complaints-analysis__panel complaints-analysis__panel--summary">
-        <header><div><small>Evolução anual</small><h3>Participação anual por tema — Piauí e Brasil</h3></div></header>
-        <div class="complaints-analysis__years"><div class="complaints-analysis__year-head"><span>Tema</span>${annualHead}</div>${annualRows}</div>
+      <article class="complaints-analysis__panel consumer-trend-panel" id="evolucao-anual">
+        <header><div><small>Evolução anual</small><h3>Participação anual por tema</h3></div></header>
+        <label class="consumer-theme-label" for="consumer-annual-theme">Tema da reclamação</label>
+        <select id="consumer-annual-theme" class="consumer-theme-select">${annualOrdered.map(key=>`<option value="${key}"${key === "qualidade" ? " selected" : ""}>${categories[key]}</option>`).join("")}</select>
+        <div class="consumer-chart-legend"><span>Piauí — linha contínua</span><span>Brasil — linha tracejada</span></div>
+        <div class="consumer-line-chart" id="consumer-annual-chart" aria-live="polite">${annualChart("qualidade")}</div>
+        <p class="consumer-chart-note">Participação do tema nas reclamações de cada ano. A escala vertical acompanha o tema selecionado.</p>
       </article>
-      <article class="complaints-analysis__panel complaints-analysis__panel--summary complaints-analysis__panel--results">
-        <header><div><small>Resultado das manifestações</small><h3>Reclamações consideradas procedentes pelas distribuidoras</h3></div></header>
-        <div class="complaints-analysis__table-wrap"><table><thead><tr><th>Tema</th><th>Piauí</th><th>Brasil</th></tr></thead><tbody>${procedureRows}</tbody></table></div>
+      <article class="complaints-analysis__panel consumer-procedure-panel">
+        <header><div><small>Resultado das manifestações · 2021–2025</small><h3>Reclamações consideradas procedentes</h3></div></header>
+        <div class="consumer-results-wrap"><table class="consumer-results-table"><caption class="sr-only">Comparação das reclamações consideradas procedentes pelas distribuidoras, Piauí e Brasil, 2021 a 2025</caption><thead><tr><th scope="col">Tema</th><th scope="col">Piauí</th><th scope="col">Brasil</th></tr></thead><tbody>${procedureRows}</tbody></table></div>
+        <p class="consumer-chart-note">Percentual considerado procedente pelas distribuidoras, entre registros com resultado procedente ou improcedente.</p>
       </article>
       <article class="complaints-analysis__panel complaints-analysis__panel--wide complaints-analysis__panel--territorial" id="recorte-territorial-piaui">
-        <header><div><small>Recorte territorial</small><h3>Municípios com maior volume total de reclamações registradas</h3></div><div class="complaints-analysis__territorial-mark complaints-analysis__territorial-mark--featured"><img src="../assets/maps/piaui-municipios-reclamacoes.svg" alt="Mapa do Piauí com os dez municípios de maior volume de reclamações destacados em tons de azul"></div></header>
+        <header><div><small>Recorte territorial</small><h3>Municípios com maior volume total de reclamações</h3><p class="consumer-territorial-intro">Dez municípios com maior número de reclamações registradas entre 2023 e 2025</p></div><div class="complaints-analysis__territorial-mark complaints-analysis__territorial-mark--featured"><img src="../assets/maps/piaui-municipios-reclamacoes.svg?v=v003-72" alt="Mapa do Piauí com os dez municípios de maior volume de reclamações destacados em tons de azul"></div></header>
         <ol class="complaints-analysis__municipal">${municipalRows}</ol>
-        <p class="complaints-analysis__caution">O gráfico reúne os dez municípios do Piauí com maior número de reclamações registradas entre 2023 e 2025, período em que a base analisada disponibiliza o detalhamento necessário por município. A maior participação ocupa a altura máxima e as demais barras mantêm proporção em relação a ela. Acima de cada barra, a primeira linha mostra a participação percentual no total estadual e a segunda informa o número absoluto de reclamações.</p>
+        <p class="complaints-analysis__caution">O gráfico reúne os dez municípios do Piauí com maior número de reclamações registradas entre 2023 e 2025, período em que a base analisada disponibiliza o detalhamento necessário por município. Acima de cada barra, a primeira linha mostra a participação percentual no total estadual e a segunda informa o número absoluto de reclamações.</p>
       </article>
     </div>
     <article class="complaints-analysis__panel complaints-analysis__panel--wide" id="padrao-mensal-piaui">
@@ -121,13 +152,227 @@ function renderComplaintAnalysis(data) {
     </article>
     <details class="complaints-analysis__method">
       <summary>Nota metodológica</summary>
-      <p>Foram reunidas 79 nomenclaturas de reclamações utilizadas pela ANEEL entre 2021 e 2025, por equivalência temática, em sete grupos comparáveis. Pedidos de informação, solicitações de serviço, denúncias, elogios e sugestões ficaram de fora por não serem reclamações. Registros classificados como “Outros” também foram excluídos, pois não identificam o problema específico. As barras acompanham a participação de cada grupo e recebem um ajuste visual para tornar valores pequenos perceptíveis; os percentuais apresentados correspondem aos valores exatos.</p>
+      <p>Foram reunidas 79 nomenclaturas de reclamações utilizadas pela ANEEL entre 2021 e 2025, por equivalência temática, em sete grupos comparáveis. Pedidos de informação, solicitações de serviço, denúncias, elogios e sugestões ficaram de fora por não serem reclamações. Registros classificados como “Outros” também foram excluídos, pois não identificam o problema específico.</p>
+      <p class="complaints-analysis__visual-scale-note">Para facilitar a leitura, as dimensões das fatias do gráfico de pizza e das barras do gráfico municipal foram ajustadas visualmente. Esse ajuste altera apenas a escala visual, sem modificar os dados: os percentuais e as quantidades exibidos nos rótulos, nas listas e nos destaques são os valores apurados e devem orientar a interpretação dos resultados.</p>
       <p>A análise territorial considera 2023 a 2025, período em que a base passou a disponibilizar a desagregação municipal necessária para identificar e comparar os municípios.</p>
       <div class="complaints-analysis__method-links">
         <a href="${data.meta.classification_url}" target="_blank" rel="noopener noreferrer">Consultar a tipologia oficial da ANEEL ↗</a>
         <a href="https://dadosabertos.aneel.gov.br/dataset/manifestacoes-no-1o-e-2o-niveis-da-distribuidora" target="_blank" rel="noopener noreferrer">Consultar os dados abertos da ANEEL ↗</a>
       </div>
     </details>`;
+  const territorial = root.querySelector("#recorte-territorial-piaui");
+  const mapImage = territorial.querySelector(".complaints-analysis__territorial-mark img");
+  const mapReady = fetch(mapImage.src).then(response => {
+    if (!response.ok) throw new Error("Mapa indisponível");
+    return response.text();
+  }).then(markup => {
+    const doc = new DOMParser().parseFromString(markup, "image/svg+xml");
+    const svg = document.importNode(doc.documentElement, true);
+    svg.querySelector(":scope > title")?.remove();
+    svg.removeAttribute("aria-labelledby");
+    svg.setAttribute("aria-label", "Mapa dos municípios do Piauí");
+    mapImage.replaceWith(svg);
+    const tooltip = document.createElement("div");
+    tooltip.className = "municipality-tooltip";
+    tooltip.hidden = true;
+    tooltip.setAttribute("role", "tooltip");
+    document.body.append(tooltip);
+    const moveTooltip = event => {
+      tooltip.style.left = `${Math.min(event.clientX + 14, window.innerWidth - tooltip.offsetWidth - 10)}px`;
+      tooltip.style.top = `${Math.max(8, Math.min(event.clientY - tooltip.offsetHeight - 12, window.innerHeight - tooltip.offsetHeight - 8))}px`;
+    };
+    svg.querySelectorAll("path").forEach(path => {
+      const title = path.querySelector("title");
+      const name = title?.textContent;
+      if (!name) return;
+      path.setAttribute("aria-label", name);
+      title.remove();
+      path.dataset.municipalityName = name;
+      const matchingBar = [...territorial.querySelectorAll("[data-municipality]")].find(item => item.dataset.municipality === name);
+      if (matchingBar) {
+        path.setAttribute("tabindex", "0");
+        path.setAttribute("role", "button");
+        path.classList.add("municipality-selectable");
+        path.addEventListener("click", () => selectMunicipality(matchingBar));
+        path.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectMunicipality(matchingBar);
+          }
+        });
+      }
+      path.addEventListener("pointerenter", event => {
+        tooltip.textContent = name;
+        tooltip.hidden = false;
+        path.classList.add("municipality-hover");
+        moveTooltip(event);
+      });
+      path.addEventListener("pointermove", moveTooltip);
+      path.addEventListener("pointerleave", () => {
+        tooltip.hidden = true;
+        path.classList.remove("municipality-hover");
+      });
+    });
+    window.addEventListener("scroll", () => { tooltip.hidden = true; }, {passive:true});
+
+    return svg;
+  }).catch(() => null);
+  const selectMunicipality = async item => {
+    const svg = await mapReady;
+    if (!svg) return;
+    const name = item.dataset.municipality;
+    const path = [...svg.querySelectorAll("path")].find(path => path.dataset.municipalityName === name);
+    if (!path) return;
+    territorial.querySelectorAll("[data-municipality]").forEach(row => row.setAttribute("aria-pressed", String(row === item)));
+    svg.querySelectorAll(".municipality-highlight").forEach(node => node.remove());
+    svg.querySelectorAll(".municipality-selected-source").forEach(node => node.classList.remove("municipality-selected-source"));
+    const border = path.cloneNode(true);
+    border.setAttribute("class", "municipality-highlight municipality-selected-lift");
+    border.style.fill = path.getAttribute("fill");
+    border.removeAttribute("data-municipality-name");
+    border.removeAttribute("tabindex");
+    border.removeAttribute("role");
+    border.setAttribute("aria-hidden", "true");
+    path.classList.add("municipality-selected-source");
+    svg.append(border);
+
+  };
+  territorial.querySelectorAll("[data-municipality]").forEach(item => {
+    item.addEventListener("click", () => selectMunicipality(item));
+    item.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectMunicipality(item); }
+    });
+  });
+  const annualSelect = root.querySelector("#consumer-annual-theme");
+  const annualContainer = root.querySelector("#consumer-annual-chart");
+  const reducedAnnualMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const playAnnual = () => {
+    if (reducedAnnualMotion) return;
+    annualContainer.classList.remove("is-animated");
+    void annualContainer.offsetWidth;
+    annualContainer.classList.add("is-animated");
+  };
+  const updateTheme = key => {
+    annualSelect.value = key;
+    annualContainer.innerHTML = annualChart(key);
+    playAnnual();
+  };
+  annualSelect.addEventListener("change", event => updateTheme(event.target.value));
+  if (!reducedAnnualMotion && "IntersectionObserver" in window) {
+    let ready = true;
+    new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= .28 && ready) { ready = false; playAnnual(); }
+      else if (entry.intersectionRatio <= .04) { ready = true; annualContainer.classList.remove("is-animated"); }
+    }, {threshold:[0,.04,.28]}).observe(annualContainer);
+  } else playAnnual();
+  const overview = root.querySelector(".consumer-overview");
+  const visual = overview.querySelector(".consumer-overview__visual");
+  const overviewReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!overviewReducedMotion) visual.classList.add("is-awaiting-animation");
+  overviewGeometry(overviewScope).forEach((part,i) => {
+    const slice = overview.querySelectorAll("[data-overview-slice]")[i];
+    slice.style.setProperty("--segment-size", part.length.toFixed(3));
+    slice.style.setProperty("--segment-start", part.start.toFixed(3));
+    slice.style.animationDelay = `${(part.start * 10).toFixed(1)}ms`;
+    slice.style.animationDuration = `${(part.length * 10).toFixed(1)}ms`;
+  });
+  let activeSlice = null;
+  let pinnedSlice = null;
+  const showSlice = (key, force = false) => {
+    if (pinnedSlice && !force) return;
+    activeSlice = key;
+    overview.querySelectorAll("[data-overview-row]").forEach(row => row.setAttribute("aria-pressed", String(row.dataset.overviewRow === pinnedSlice)));
+    overview.querySelectorAll("[data-overview-slice]").forEach(slice => slice.setAttribute("aria-pressed", String(slice.dataset.overviewSlice === pinnedSlice)));
+    overview.querySelector("#consumer-overview-popup").hidden = !key;
+    visual.classList.toggle("has-active", !!key);
+    overview.querySelectorAll("[data-overview-row]").forEach(row => row.classList.toggle("is-active", row.dataset.overviewRow === key));
+    overview.querySelectorAll("[data-overview-slice]").forEach(slice => { const selected = slice.dataset.overviewSlice === key; slice.classList.toggle("is-active", selected); slice.parentElement.classList.toggle("is-active", selected); slice.parentElement.style.transform = selected ? `translate(${slice.parentElement.dataset.pieceX}px, ${slice.parentElement.dataset.pieceY}px)` : ""; });
+    overview.querySelector("#consumer-overview-topic").textContent = key ? `${categories[key]} representam` : "Passe o cursor sobre uma fatia";
+    overview.querySelector("#consumer-overview-percent").textContent = key ? `${formatOverview(overviewValue(overviewScope,key))}% das reclamações apuradas na ANEEL.` : "";
+    if (key) {
+      const part = overviewGeometry(overviewScope)[ordered.indexOf(key)];
+      const popup = overview.querySelector("#consumer-overview-popup");
+      const rect = visual.getBoundingClientRect();
+      const radius = rect.width * .48;
+      const x = rect.width / 2 + Math.sin(part.angle) * radius;
+      const y = rect.height / 2 - Math.cos(part.angle) * radius;
+      const popupWidth = 220;
+      const side = Math.sin(part.angle) >= 0 ? x + 12 : x - popupWidth - 12;
+      popup.style.left = `${Math.max(-rect.left + 8, Math.min(side, innerWidth - rect.left - popupWidth - 8))}px`;
+      popup.style.top = `${Math.max(8, Math.min(y - 30, rect.height - 66))}px`;
+    }
+  };
+  overview.querySelectorAll("[data-overview-slice]").forEach(slice => {
+    slice.addEventListener("pointerenter", () => showSlice(slice.dataset.overviewSlice));
+    slice.addEventListener("focus", () => showSlice(slice.dataset.overviewSlice));
+    slice.addEventListener("blur", () => showSlice(null));
+    const togglePinned = () => {
+      const key = slice.dataset.overviewSlice;
+      pinnedSlice = pinnedSlice === key ? null : key;
+      overview.querySelectorAll("[data-overview-slice]").forEach(item => item.setAttribute("aria-pressed", String(item.dataset.overviewSlice === pinnedSlice)));
+      showSlice(pinnedSlice, true);
+    };
+    slice.addEventListener("click", togglePinned);
+    slice.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); togglePinned(); }
+      if (event.key === "Escape") { pinnedSlice = null; showSlice(null, true); }
+    });
+  });
+  visual.addEventListener("pointerleave", () => showSlice(null));
+  const play = () => {
+    visual.classList.remove("is-awaiting-animation");
+    visual.classList.remove("is-animated");
+    void visual.offsetWidth;
+    visual.classList.add("is-animated");
+  };
+  overview.addEventListener("click", event => {
+    const topic = event.target.closest("[data-overview-topic]");
+    if (topic) {
+      pinnedSlice = topic.dataset.overviewTopic;
+      showSlice(pinnedSlice, true);
+      return;
+    }
+    const center = event.target.closest(".consumer-overview__center");
+    const button = center
+      ? overview.querySelector(`[data-overview-scope="${overviewScope === "PI" ? "BR" : "PI"}"]`)
+      : event.target.closest("[data-overview-scope]");
+    if (!button) return;
+    pinnedSlice = null;
+    overview.querySelectorAll("[data-overview-slice]").forEach(item => item.setAttribute("aria-pressed", "false"));
+    overviewScope = button.dataset.overviewScope;
+    overview.querySelectorAll("[data-overview-scope]").forEach(item => item.setAttribute("aria-pressed", String(item.dataset.overviewScope === overviewScope)));
+    const map = overview.querySelector("#consumer-overview-map");
+    map.src = overviewScope === "PI" ? "../assets/maps/piaui.svg" : "../assets/maps/brazil.svg";
+    map.alt = overviewScope === "PI" ? "Silhueta do Piauí" : "Silhueta do Brasil";
+    overview.querySelector("#consumer-overview-place").textContent = overviewScope === "PI" ? "Piauí" : "Brasil";
+    showSlice(null);
+    overviewGeometry(overviewScope).forEach((part,i) => {
+      const slice = overview.querySelectorAll("[data-overview-slice]")[i];
+      slice.style.setProperty("--segment-size", part.length.toFixed(3));
+      slice.style.setProperty("--segment-start", part.start.toFixed(3));
+      slice.style.animationDelay = `${(part.start * 10).toFixed(1)}ms`;
+    slice.style.animationDuration = `${(part.length * 10).toFixed(1)}ms`;
+      slice.parentElement.dataset.pieceX = part.dx.toFixed(1);
+      slice.parentElement.dataset.pieceY = part.dy.toFixed(1);
+    });
+    play();
+  });
+  overview.querySelector(".consumer-overview__center").addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      event.currentTarget.click();
+    }
+  });
+  if ("IntersectionObserver" in window) {
+    let ready = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= .6 && ready) { ready = false; play(); }
+      else if (!entry.isIntersecting) { ready = true; visual.classList.remove("is-animated"); if (!overviewReducedMotion) visual.classList.add("is-awaiting-animation"); pinnedSlice = null; showSlice(null, true); }
+    }, {threshold:[0, .6],rootMargin:"-80px 0px -24px 0px"});
+    observer.observe(visual);
+  } else play();
+
+
 }
 
 async function initializeComplaintAnalysis() {
@@ -363,44 +608,21 @@ function initializeRankingReplay() {
 
 function initializeComplaintSequence() {
   const section = document.querySelector(".complaint-path");
-  if (!section || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const steps = section?.querySelector(".complaint-path__steps");
+  if (!steps || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   section.classList.add("is-sequence-enhanced");
-  const triggerLine = 82;
-  let played = false;
-  let lastTop = section.getBoundingClientRect().top;
-  let ticking = false;
-
   const play = () => {
-    played = true;
     section.classList.remove("is-sequence-active");
     void section.offsetWidth;
     requestAnimationFrame(() => section.classList.add("is-sequence-active"));
   };
-
-  const checkPosition = () => {
-    const rect = section.getBoundingClientRect();
-    const currentTop = rect.top;
-    const crossedDescending = lastTop > triggerLine && currentTop <= triggerLine;
-    const crossedAscending = lastTop < triggerLine && currentTop >= triggerLine;
-
-    if (crossedDescending || crossedAscending) play();
-    if (!played && currentTop <= triggerLine && rect.bottom > triggerLine) play();
-
-    lastTop = currentTop;
-    ticking = false;
-  };
-
-  const scheduleCheck = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(checkPosition);
-  };
-
-  window.addEventListener("scroll", scheduleCheck, { passive: true });
-  window.addEventListener("resize", scheduleCheck);
-  if (location.hash === "#como-reclamar") play();
-  else scheduleCheck();
+  if (!("IntersectionObserver" in window)) { play(); return; }
+  let ready = true;
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && ready) { ready = false; play(); }
+    else if (!entry.isIntersecting) { ready = true; section.classList.remove("is-sequence-active"); }
+  }, { rootMargin: "0px", threshold: 0.12 }).observe(steps);
 }
 
 initializeComplaintSequence();

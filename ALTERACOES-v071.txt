@@ -1,0 +1,1 @@
+Somente a legenda do recorte territorial foi elevada em 40px. Mapa e barras preservados.

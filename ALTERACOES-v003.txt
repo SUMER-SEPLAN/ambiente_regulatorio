@@ -1,0 +1,91 @@
+v003 — em elaboração
+
+1. Mais espaço acima dos títulos dos três cards: 32px no desktop e 28px em telas menores.
+2. Intervalo entre o conjunto título/descrição e o texto principal ampliado em 8px, preservando a tipografia aprovada.
+3. Espaço entre título azul e subtítulo dos três cards reduzido de 7px para 3px, mantendo os demais espaçamentos.
+4. Capitalização dos títulos ajustada para Tomada de Subsídios, Consulta Pública e Audiência Pública.
+5. Teste de nova apresentação na página de consumidor: evolução anual em largura inteira, fontes ampliadas e pares PI/BR espaçados. Resultado em linha própria para preservar o fluxo. Recorte territorial com mapa à esquerda e ranking horizontal à direita, nomes legíveis, percentuais e volumes identificados; versão móvel empilhada. Dados e metodologia preservados.
+6. Restaurado o estilo original do recorte territorial com barras verticais, mantendo a evolução anual ampliada. Mapa limitado a 280px e área de 320px reservada à direita para evitar sobreposição.
+7. Mapa territorial ampliado em aproximadamente 11%, até 310px, com reserva lateral ampliada para 350px para manter distância das barras.
+8. Mapa territorial ampliado mais um nível, até 340px, com reserva lateral de 380px para manter separação das barras.
+9. Evolução substituída por linhas PI/BR com seletor de tema; procedência em pontos comparativos ao lado no desktop. Escalas, percentuais e legenda identificados; mapa territorial preservado.
+10. Retirado o painel de resultados das manifestações (procedência) e seus cálculos de apresentação. Mantida evolução em linhas com seletor, ocupando a linha disponível e com largura de gráfico limitada para preservar proporções. Dados originais preservados.
+11. Gráfico anual limitado a 640px de largura e altura adaptada à tela (240–330px), sem largura mínima forçada; rótulos vetoriais ampliados para 13px para preservar leitura.
+12. Restaurada a composição anterior à retirada do quadro: evolução em linhas e procedência em pontos lado a lado no desktop. Revertidos os ajustes de painel único e tamanho dos itens 10 e 11. Mapa preservado.
+13. Resultados em quadro comparativo de tema, Piauí e Brasil, substituindo pontos. Percentuais maiores, divisórias leves e células sem fundo; evolução em linhas ao lado e mapa preservado.
+14. Reduzidos tamanho e peso dos percentuais no gráfico de evolução à esquerda, além de leve redução dos rótulos dos eixos, para equilibrar os dois painéis.
+15. Corrigido o alvo do ajuste tipográfico: gráfico esquerdo restaurado; percentuais do quadro direito reduzidos de 18px para 15px, peso de 800 para 700 (14px em telas menores). Substitui o item 14.
+16. Percentuais do quadro direito reduzidos mais um nível: 14px e peso 600, com 13px em telas menores. Gráfico esquerdo preservado.
+17. Gráfico anual com margem esquerda ampliada e rótulos das extremidades voltados para dentro da área do gráfico, separando os valores da escala. Percentuais posicionados acima da série mais alta e abaixo da mais baixa em cada ano.
+18. Percentuais da evolução anual reduzidos de 12px para 11px e peso de 700 para 600 para harmonizar com o quadro direito. Ampliado o espaço inferior do SVG e afastados os anos dos valores próximos a zero.
+19. Percentuais do gráfico esquerdo reduzidos mais um nível para 10px e peso 500.
+20. Correção do alvo dos ajustes 18–19: restaurados percentuais do gráfico esquerdo para 12px/peso 700; reduzidos percentuais do quadro direito para 13px/peso 500 (12px móvel). Mantido o afastamento entre anos e valores inferiores do gráfico.
+21. Panorama inicial sem card branco, com abas Piauí, Brasil e Comparar os dois, ranking ordenado por território e clique no tema sincronizado com o seletor da evolução anual. Barras em escala linear 0–100%, percentuais e estados acessíveis dos botões.
+
+Faixa compacta de composição com abas Piauí/Brasil, barra segmentada proporcional e legenda interativa local; removida conexão com evolução anual. Demais gráficos preservados.
+
+Abertura substituída por painel assimétrico na paleta azul do site: percentual do tema predominante em destaque e seis demais temas com percentuais; abas Piauí/Brasil independentes.
+
+Abertura com comparação espelhada Piauí/Brasil, temas centrais e percentuais simultâneos; barras proporcionais na mesma escala, sem abas ou ligação à evolução.
+
+Teste solicitado de barra única por tema, segmentos consecutivos PI azul escuro e BR azul claro, percentuais identificados e nota sobre bases distintas.
+
+Barras paralelas PI/BR: tema predominante em escala 0–100%, demais temas em escala ampliada comum e explicitamente indicada; percentuais reais, duas casas para valores positivos abaixo de 0,1%. Outros gráficos preservados.
+
+Removidos textos intermediários de interpretação e escala da área das barras; informação de escala concentrada na legenda.
+
+Comparação ajustada para escala única não linear (raiz quadrada), igual para todos os temas e territórios; removida separação de escalas, mantidos percentuais reais e indicação na legenda.
+
+Legenda da comparação simplificada para linguagem acessível, mantendo indicação do destaque visual aos valores menores.
+
+Experimento de painel circular interativo inspirado em Transição Energética, sete temas com comparação PI/BR em painel lateral; demais gráficos mantidos.
+
+Desfeito experimento circular. Panorama de temas Piauí/Brasil integrado diretamente à página, sem card externo; demais gráficos preservados.
+
+Tabela de normas da página Transição Energética: texto das colunas Nome/Definição e Ementa/Descrição justificado, sem hifenização, inclusive a relação temática.
+
+Introdução de Direito do Consumidor: dois gráficos circulares proporcionais para Piauí e Brasil, lado a lado, com legenda única de temas e percentuais; integrados diretamente à página, sem card externo.
+
+Panorama de reclamações: uma rosca animada de sete setores iguais; seletor Piauí/Brasil muda percentuais e silhueta cartográfica central.
+
+Rosca de reclamações sem lista de legenda: realce por cursor e foco, tema e percentual ao lado; controles à direita. Rotação horária de 1,95s e limiares de reinício .34/.06 da home.
+
+Rosca: formação progressiva dos segmentos durante rotação horária de 3,2s, inspirada na home; tooltip flutuante com tema e percentual, exibido apenas durante interação.
+
+Evolução anual: linhas, pontos e valores de Piauí e Brasil surgem em paralelo; animação reinicia ao trocar o tema e ao sair e retornar ao gráfico em qualquer direção.
+
+Rosca alinhada mais abaixo; cabeçalhos Piauí e Brasil da tabela substituem os botões duplicados e controlam o mapa central.
+
+- Clique nos nomes dos temas da tabela lateral destaca a fatia correspondente e exibe o mesmo pop-up informativo do gráfico de rosca.
+- Animação da evolução anual mais lenta e progressiva; percentuais surgem em cada ano conforme as linhas alcançam os pontos.
+- Restaurado o seletor Piauí/Brasil acima da lista compacta de temas, com apenas o percentual do território selecionado; rosca deslocada visualmente sem ampliar a seção.
+- Botões Piauí/Brasil alinhados à direita da lista compacta; percentuais dos dois territórios exibidos em colunas abaixo dos botões, sem duplicar cabeçalhos; rosca ligeiramente elevada.
+- Rosca passa a girar e revelar as fatias no sentido oposto.
+- Animação das linhas da evolução anual ligeiramente acelerada, com rótulos sincronizados aos pontos.
+- Abertura da rosca refeita como varredura contínua única, sincronizada à rotação, eliminando o efeito de fatias surgindo separadamente.
+
+- Fatia ativa da rosca desloca-se radialmente para fora, preservando sua espessura e a separação das fatias vizinhas.
+- Painel das reclamações reorganizado: tabela à esquerda e gráfico de rosca à direita em telas amplas.
+- Rotação de abertura da rosca alterada para o sentido horário.
+- Fatias da rosca agora variam de tamanho conforme a participação de cada tema, com escala visual suavizada para preservar a leitura dos temas menores; giro horário e abertura sincronizados em velocidade uniforme.
+- Recorte territorial retirado do quadro branco: gráfico de municípios e mapa agora aparecem diretamente sobre o fundo da página.
+- Rosca das reclamações usa giro e revelação em grupo como na home; balão menor aparece ao lado da fatia, com texto sem repetição do tema; anel alinhado mais à direita e acima da tabela.
+- Recorte territorial: nomes dos municípios na horizontal, com quebras nos nomes longos; mapa maior e mais à esquerda, com contornos e cores mais nítidos, preservando a separação das barras.
+- Balão da rosca: percentual descrito como parcela das reclamações registradas na ANEEL, sem repetir o território.
+- Evolução anual: "Qualidade da energia e rede" como tema inicial, seguido de "Fatura, medição e cobrança"; animação das linhas e rótulos ligeiramente acelerada.
+- Recorte territorial: barras e legenda reposicionadas mais abaixo para evitar sobreposição com o mapa do Piauí.
+- Giro da rosca refinado: fatias surgem no início e o anel completo faz uma volta horária uniforme e mais perceptível.
+- Mapa territorial ampliado, com contornos e preenchimento mais nítidos; barras aproximadas moderadamente e área reservada para evitar sobreposição.
+- Rosca das reclamações começa a animar antes de entrar plenamente na tela e conclui abertura e giro mais rápido, inclusive na troca Piauí/Brasil.
+- Animação da rosca mantém o giro suave de 3,4 s; disparo adiantado para o instante em que a seção entra na tela, sem acelerar o anel.
+- Legenda do recorte territorial enxugada: retirada a explicação redundante sobre a escala das barras.
+- Rosca aparece completa imediatamente ao entrar na seção e ao alternar Piauí/Brasil; o giro suave ocorre sem atrasar a visualização dos dados.
+- Preenchimento dos municípios no mapa territorial clareado para quase branco, preservando contornos e destaques azuis.
+- Barras municipais usam as cores correspondentes ao mapa; clique na barra ou nome amplia e eleva o território selecionado com sombra. Nomes aparecem ao passar o cursor sobre os municípios.
+- Seleção territorial bidirecional: clique no município no mapa aciona o mesmo destaque da barra e do território; etiqueta de nome compacta e escura.
+- Formação sequencial da rosca ajustada para 1,8 segundo, mantendo o sentido horário aprovado.
+- Duração da formação da rosca refinada para 1,5 segundo.
+- Duração da formação da rosca ajustada para 1,1 segundo.
+- Duração da formação da rosca ajustada para 0,9 segundo.
+- Duração final da formação da rosca ajustada para 1 segundo.
+- Fluxo de reclamação: animação dos quatro passos e da linha acelerada.

@@ -1,0 +1,1 @@
+Acrescentados filtros combináveis de competência e ano à busca de normas do consumidor, com opções derivadas da tabela e limpeza conjunta.

@@ -1,0 +1,1 @@
+Apenas o conjunto das barras municipais foi elevado mais 24px, sem alterar dimensões, mapa, legenda ou interações.

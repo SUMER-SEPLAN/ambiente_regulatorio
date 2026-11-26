@@ -1,0 +1,1 @@
+Seta diagonal verde no canto inferior direito dos pop-ups, integrada ao link de acesso à lei. Preservadas interações e posicionamento.

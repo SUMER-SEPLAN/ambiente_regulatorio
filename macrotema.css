@@ -229,8 +229,9 @@ body[data-macrotema] .catalog-scrollbar { right: 8px; }
 .participacao-note {
   margin-top: 22px !important;
   padding: 16px 19px;
-  border-left: 3px solid var(--blue-300);
-  border-radius: 0 11px 11px 0;
+  border: 0;
+  border-radius: 11px;
+  box-shadow: 0 3px 12px rgba(24, 57, 92, .06);
   background: rgba(239, 245, 252, .72);
   color: #526b86 !important;
   font-size: 14px !important;
@@ -343,7 +344,7 @@ body[data-macrotema] .catalog-scrollbar { right: 8px; }
   min-height: 100%;
   flex-direction: column;
   gap: 16px;
-  padding: 26px 24px 24px;
+  padding: 22px 24px 24px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -359,32 +360,25 @@ body[data-macrotema] .catalog-scrollbar { right: 8px; }
   content: "";
 }
 
-.participacao-card__number {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--blue-100);
-  color: var(--blue-700);
-  font-size: 13px;
+.participacao-card h3.participacao-card__type {
+  margin-bottom: 3px;
+  color: #1565c0;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: .08em;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  text-transform: none;
 }
 
-.participacao-card__type {
-  margin-bottom: 5px;
-  color: var(--blue-700);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.participacao-card h3 {
-  color: var(--blue-900);
-  font-size: 20px;
-  line-height: 1.28;
+.participacao-card__heading { margin-bottom: 8px; }
+.participacao-card .participacao-card__summary {
+  margin: 0;
+  color: #303b4b;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  text-align: left;
 }
 
 .participacao-card > p {
@@ -492,6 +486,13 @@ body[data-macrotema] .catalog-scrollbar { right: 8px; }
   color: var(--muted);
   font-size: 15px;
   line-height: 1.72;
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .participacao-channel__content > p + p { margin-top: 13px; }
@@ -514,7 +515,7 @@ body[data-macrotema] .catalog-scrollbar { right: 8px; }
 }
 
 @media (max-width: 600px) {
-  .participacao-card { padding: 23px 20px 20px; }
+  .participacao-card { padding: 20px; }
   .participacao-actions { flex-direction: column; }
   .participacao-actions .participacao-button { width: 100%; }
 }
@@ -573,3 +574,16 @@ body[data-macrotema] main .licensing-intro > .container > p.eyebrow {
     transition: none;
   }
 }
+
+/* Participação Pública: número da norma sempre em uma linha. */
+body[data-macrotema="Participação Pública"] #tema-normas th:nth-child(2) { width: 11%; }
+body[data-macrotema="Participação Pública"] #tema-normas th:nth-child(4) { width: 38%; }
+body[data-macrotema="Participação Pública"] #tema-normas td:nth-child(2) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Mais respiro na abertura dos cards de participação. */
+.participacao-instruments .participacao-card { padding-top: 32px; }
+.participacao-instruments .participacao-card__heading { margin-bottom: 16px; }

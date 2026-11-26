@@ -1,0 +1,23 @@
+ALTERAÇÕES — v001
+
+1. Retirada da barra azul lateral da nota introdutória de Participação Pública, com cantos arredondados e sombra sutil.
+2. Inclusão da seção Análise de Impacto Regulatório (AIR) entre RPOs e consultas do MME, seguindo o layout existente e o comportamento de rolagem.
+3. Texto da AIR resumido em três parágrafos: finalidade e responsáveis, obrigatoriedade e dispensas, participação do público. Mantida nota com base normativa.
+4. Textos de RPOs, AIR e MME justificados, sem hifenização. Retirados os rótulos em negrito dos parágrafos da AIR.
+5. Rótulos harmonizados: “Acompanhe as decisões”, “Entenda os impactos” e “Contribua para as regras”.
+6. Botão “Consultar relatórios de AIR” direcionado a https://ctreg.aneel.gov.br/consultaair.asp, conforme indicado. Mantido acesso à página institucional de AIR da ANEEL.
+7. Inclusão da Lei nº 13.874/2019 e da REN ANEEL nº 1.143/2025 no acervo compartilhado. Complementadas as relações da Lei nº 13.848/2019 e do Decreto nº 10.411/2020 com a AIR.
+8. Atualização dos consumidores da base compartilhada, incluindo tabelas, brain da home, brain ampliado, linha do tempo e panorama do acervo. Atualizados os créditos e as referências de cache.
+
+BASE E VERSIONAMENTO
+Versão base preservada: v000.
+Commit de origem: 2594dedaac33b3b7225392224d3f1604e7fb3e02.
+O arquivo HISTORICO-ANTERIOR-v956.txt preserva a identificação e o histórico que já existiam no repositório original. A sequência deste trabalho é v000, v001, v002 etc.
+
+DADOS
+O CSV data/normas.csv é a base atualizada do portal. A planilha normas_setor_energetico.xlsx foi preservada como fonte histórica, conforme descrito nos créditos.
+Acervo desta entrega: 128 registros temáticos, 110 normas únicas, sendo 73 federais e 37 estaduais. Participação Pública: 7 normas.
+
+VERIFICAÇÃO
+Conferidos no navegador: seção AIR, tabela temática, novos registros no catálogo da home, indicadores e brain ampliado. Conferidos os estilos de justificação, hifenização e nota introdutória. ZIP validado e arquivos comparados por SHA-256.
+O destino externo ctreg.aneel.gov.br bloqueou a verificação automática com HTTP 403; o endereço indicado foi mantido.

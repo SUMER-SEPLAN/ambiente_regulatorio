@@ -212,3 +212,17 @@ body[data-macrotema] .et-table th:nth-child(6){width:8%}
 .et-policy-support-link::before{content:"";position:absolute;inset:0 auto 0 50%;border-left:2px dashed var(--blue-300);transform:translateX(-50%)}
 .et-policy-support-link span{position:relative;z-index:1;transform:none}
 @media(max-width:640px){.et-policy-node[data-policy-node="pnmc"]::after,.et-policy-node[data-policy-node="pnte"]::after,.et-policy-branch::after{font-size:8px}.et-policy-branch::after{top:4px}}
+
+/* Normas relacionadas: parágrafos justificados sem divisão de palavras. */
+body[data-macrotema] .et-table tbody td:nth-child(3),
+body[data-macrotema] .et-table tbody td:nth-child(4),
+body[data-macrotema] .et-table tbody td:nth-child(3) *,
+body[data-macrotema] .et-table tbody td:nth-child(4) * {
+  text-align:justify;
+  text-align-last:left;
+  text-justify:inter-word;
+  -webkit-hyphens:none;
+  hyphens:none;
+  word-break:normal;
+  overflow-wrap:normal;
+}

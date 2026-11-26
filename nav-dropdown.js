@@ -2,7 +2,7 @@
 
 (() => {
   const themes = [
-    ["arquitetura-institucional", "Arquitetura institucional e marco regulatório do setor elétrico"],
+    ["arquitetura-institucional", "Arquitetura institucional do setor elétrico"],
     ["direito-do-consumidor", "Direito do Consumidor de Energia"],
     ["inclusao-energetica", "Políticas e Mecanismos de Inclusão Energética"],
     ["tributacao-estadual", "Tributação Estadual do Setor Elétrico"],

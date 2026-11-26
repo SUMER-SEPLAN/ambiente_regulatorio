@@ -1,0 +1,2 @@
+v047
+Botões de assuntos recebem no hover as mesmas cores do estado selecionado, inclusive número e texto. Clique e demais comportamentos preservados.

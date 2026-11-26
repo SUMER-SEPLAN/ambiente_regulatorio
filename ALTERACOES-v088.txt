@@ -1,0 +1,1 @@
+Transferida a explicação da atuação conjunta para abaixo do organograma, com narrativa de competências e articulação verificada em fontes oficiais. HTML interno do gráfico, CSS e JS do organograma preservados integralmente.

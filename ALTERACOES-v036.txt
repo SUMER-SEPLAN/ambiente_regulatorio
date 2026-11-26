@@ -1,0 +1,4 @@
+v036
+- Resumo da introdução da jornada de migração em um parágrafo.
+- Saiba mais substituído por Acesso institucional.
+- Sem alterações em estilos, animações, links ou funcionalidades.

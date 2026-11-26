@@ -1,0 +1,2 @@
+v037
+Correções exclusivas do modo página do Brain: reserva da legenda na altura disponível e restauração da rede inicial ao fechar o último tema. Home preservada.

@@ -1,0 +1,1 @@
+Reescritos exclusivamente os textos dos cinco pedidos na lógica prática aprovada: onde solicitar, o que apresentar, como o pedido é analisado e como concluir a conexão. Layout, CSS e funcionalidades preservados.

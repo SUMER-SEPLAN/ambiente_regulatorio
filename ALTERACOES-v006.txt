@@ -1,0 +1,5 @@
+1. Fluxograma centralizado no estado inicial.
+2. Prévia por cursor abaixo do desenho, antes da nota de distribuição, contida na seção.
+3. Somente o clique abre a coluna lateral e desloca o desenho.
+4. Ao fechar, o desenho retorna ao centro.
+5. Em telas até 960px, o painel permanece abaixo do desenho também no clique.

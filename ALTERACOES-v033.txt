@@ -1,0 +1,1 @@
+Etapas da jornada deixam de permanecer definitivamente reveladas: voltam ao estado inicial ao recuar além do mesmo limiar da rolagem. Preservados limiares, atraso de 90ms, transições e progresso da linha. Temporizadores pendentes cancelados no retorno, respeitada preferência por movimento reduzido.

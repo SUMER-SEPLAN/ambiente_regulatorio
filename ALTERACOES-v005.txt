@@ -1,0 +1,9 @@
+v005 — Correção do pop-up de Arquitetura do planejamento energético
+
+1. Corrigido conflito de prioridade entre os estilos de prévia do organograma e os do planejamento.
+2. Painel participa do layout da seção: não fica fixo sobre o texto.
+3. Coluna do fluxograma reservada nos estados fechado, prévia e aberto.
+4. Em telas de até 960px, painel aparece abaixo do desenho.
+5. Atualizado identificador de cache da folha de estilos.
+
+Validação em navegador, 1280px: painel dentro da seção e abaixo do cabeçalho; fluxograma com x=115px e largura=662px tanto aberto quanto fechado.

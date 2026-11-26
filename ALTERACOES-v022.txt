@@ -1,0 +1,1 @@
+Removido o atalho Normas da barra do Brain. Mantidos Visão geral, Acervo por tema, Atos compartilhados, Instrumentos setoriais e Gráfico por tema.

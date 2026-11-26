@@ -1,0 +1,9 @@
+1. Incluídos os nomes completos de PET e PELP no primeiro parágrafo cinza do cartão.
+2. Incluídos os nomes completos de PAR e PEL no primeiro parágrafo cinza do cartão.
+3. Acesso institucional agora precede Recorte estadual.
+4. Textos e ordem conferidos no navegador.
+
+Fontes de nomenclatura:
+https://epe.gov.br/pt/areas-de-atuacao/energia-eletrica/planejamento-da-transmissao/pet-pelp
+https://www.ons.org.br/paginas/energia-no-futuro/transmissao/expansao
+https://www.ons.org.br/Paginas/Noticias/20180928_PEL.aspx

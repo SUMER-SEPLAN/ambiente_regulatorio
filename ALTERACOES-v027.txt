@@ -1,0 +1,1 @@
+Coleções do Brain: linhas e bolinhas renderizadas em SVG vetorial para preservar nitidez ao ampliar. Mantidos layout, cores, gradientes, foco, conexões, zoom, arraste e eventos do canvas. Sombras suavizadas para contornos mais definidos.

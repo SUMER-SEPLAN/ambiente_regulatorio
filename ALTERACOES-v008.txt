@@ -1,0 +1,3 @@
+1. Substituídos os conectores com gradiente e bolinha por linhas finas de 1px, contínuas e uniformes.
+2. Preservadas a posição dos instrumentos e as interações existentes.
+3. Verificado no navegador que os quatro conectores não possuem gradiente nem marcador circular.

@@ -1,0 +1,1 @@
+Título do recorte territorial em uma linha nas telas largas, mantendo o tamanho da fonte.

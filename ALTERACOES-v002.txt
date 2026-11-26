@@ -1,0 +1,31 @@
+AMBIENTE REGULATÓRIO DE ENERGIA — v002
+Data: 17/11/2026
+Base: v001. As versões v000 e v001 permanecem preservadas separadamente.
+
+ALTERAÇÕES EM RELAÇÃO À v001
+
+1. Retirada editorial da Lei nº 13.874/2019 da tabela de Participação Pública e da base compartilhada do acervo, refletindo sua exclusão no catálogo da home, brain da home, brain ampliado, linha do tempo e panorama. A retirada concentra o acervo no recorte escolhido, sem negar a relação jurídica da lei com a AIR.
+2. Removida a referência à Lei nº 13.874/2019 da nota da seção AIR. Mantidas as referências à Lei nº 13.848/2019, ao Decreto nº 10.411/2020 e à REN ANEEL nº 1.143/2025.
+3. Créditos e indicadores do acervo atualizados: 127 registros temáticos, 109 normas únicas, 72 federais e 37 estaduais. Participação Pública passa a ter 6 normas.
+4. Coluna “Nº da norma” da tabela de Participação Pública ampliada de 9% para 11%, compensando na coluna de descrição. Números de normas sem quebra de linha.
+5. Último parágrafo da seção AIR encurtado, mantendo quem pode participar, documentos de consulta, prazo, canal de envio e finalidade das contribuições.
+6. Retirados os números 01, 02 e 03 do topo dos cards dos instrumentos. Reduzido o espaço superior interno, com altura ajustada ao conteúdo.
+7. Nomes dos instrumentos como único título de cada card: “Tomada de subsídios”, “Consulta pública” e “Audiência pública”, em azul vivo (#1565c0), 18px, peso 800 e apenas a primeira letra do título em maiúscula.
+8. Frases no imperativo substituídas por descrições informativas: “Coleta de informações nas etapas iniciais”, “Contribuições para aperfeiçoar propostas” e “Manifestação oral e debate público”.
+9. Descrições dos cards em fonte de 14px, peso normal, sem itálico e cinza escuro (#303b4b), diferenciando-as dos títulos e do corpo informativo. Ampliado o intervalo antes do texto principal.
+10. Preservado o espaçamento original da seção entre abertura e cards, conforme escolha final. Atualizadas as referências de cache para carregar os estilos e dados mais recentes.
+
+INSTRUÇÕES E OBSERVAÇÕES
+
+O projeto completo está nesta pasta e não exige compilação.
+Consulte COMO-ABRIR-E-EDITAR.txt para abrir localmente e atualizar o GitHub.
+O arquivo data/normas.csv contém o acervo atualizado; normas_setor_energetico.xlsx permanece como fonte histórica.
+A publicação no GitHub não foi realizada por esta entrega.
+O link https://ctreg.aneel.gov.br/consultaair.asp foi mantido conforme indicado; sua verificação automática anterior recebeu HTTP 403.
+O histórico anterior à v001 está em HISTORICO-ANTERIOR-v956.txt. ALTERACOES-v001.txt descreve a entrega anterior.
+
+VERIFICAÇÃO DESTA ENTREGA
+
+Conferidos os registros do CSV, totais e unicidade das normas, exclusão da Lei nº 13.874/2019 da página e da base, títulos e descrições dos três cards, ausência da numeração e regras de estilo finais.
+Comparados os demais arquivos com a v001 para conferir o escopo das alterações.
+ZIP validado e conteúdo comparado por SHA-256.

@@ -32,7 +32,7 @@
   }
 
   try {
-    const laws = await loadLaws("data/normas.csv?v=20261029-6");
+    const laws = await loadLaws("data/normas.csv?v=v004-rename");
     const identities = new Map();
     laws.forEach((law) => {
       const key = `${normalize(law.type)}|${normalize(law.number)}|${law.number === "-" ? normalize(law.name) : ""}`;
@@ -47,10 +47,9 @@
         .map((law) => `${normalize(law.type)}|${normalize(law.number)}|${law.number === "-" ? normalize(law.name) : ""}`),
     ).size;
     const filters = [
-      ["themes", `${laws.length} registros regulatórios identificados nos ${THEMES.length} temas`],
-      ["norms", `${uniqueLaws} normas`],
-      ["shared", `${sharedActs} atos compartilhados`],
-      ["instruments", `${consolidationInstruments} instrumentos setoriais`],
+      ["themes", `Acervo por tema · ${laws.length}`],
+      ["shared", `Atos compartilhados · ${sharedActs}`],
+      ["instruments", `Instrumentos setoriais · ${consolidationInstruments}`],
     ];
     const filterGroup = document.createElement("span");
     filterGroup.className = "brain-collection-filters";
@@ -64,7 +63,7 @@
       button.setAttribute("aria-pressed", "false");
       filterGroup.append(button);
     });
-    count.replaceChildren(filterGroup);
+    count?.replaceChildren(filterGroup);
 
     const recordsByTheme = new Map();
     laws.forEach((law) => {
@@ -76,6 +75,7 @@
       .sort((first, second) => second[1] - first[1] || first[0].localeCompare(second[0], "pt-BR"));
     const maximum = Math.max(...chartRows.map(([, total]) => total), 1);
     let pinnedAnalysisTheme = "";
+    let dismissedAnalysisPopup = false;
     let popupTimer = 0;
     const hideAnalysisPopup = (force = false) => {
       window.clearTimeout(popupTimer);
@@ -83,7 +83,8 @@
       analysisPopup.hidden = true;
     };
     const showAnalysisPopup = (theme, anchor, pin = false) => {
-      if (!analysisPopup) return;
+      if (!analysisPopup || (!pin && dismissedAnalysisPopup)) return;
+      if (pin) dismissedAnalysisPopup = false;
       window.clearTimeout(popupTimer);
       if (pin) pinnedAnalysisTheme = pinnedAnalysisTheme === theme ? "" : theme;
       if (pin && !pinnedAnalysisTheme) {
@@ -99,7 +100,12 @@
       heading.append(title, meta);
       const list = document.createElement("div");
       list.className = "brain-analysis-popup__list";
-      records.forEach((law) => {
+      const identify = law => law.number && law.number !== "-" ? `${law.type} ${law.number}` : law.name;
+      const orderedRecords = [...records].sort((a, b) => {
+        const first = identify(a), second = identify(b);
+        return first.length - second.length || first.localeCompare(second, "pt-BR", {numeric:true});
+      });
+      orderedRecords.forEach((law) => {
         const link = document.createElement("a");
         link.href = law.url || "#";
         if (law.url) {
@@ -111,10 +117,32 @@
         link.title = law.name || identification;
         list.append(link);
       });
-      const hint = document.createElement("small");
-      hint.textContent = pinnedAnalysisTheme === theme ? "Lista fixada · clique novamente no número para fechar" : "Clique no número para manter esta lista aberta";
-      analysisPopup.replaceChildren(heading, list, hint);
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "brain-analysis-popup__close";
+      close.setAttribute("aria-label", "Fechar lista de documentos");
+      close.textContent = "×";
+      close.addEventListener("click", () => {
+        pinnedAnalysisTheme = "";
+        dismissedAnalysisPopup = true;
+        hideAnalysisPopup(true);
+      });
+      const scroller = document.createElement("div");
+      scroller.className = "brain-analysis-popup__scroller";
+      const scrollbar = document.createElement("input");
+      scrollbar.type = "range";
+      scrollbar.min = "0";
+      scrollbar.max = "100";
+      scrollbar.value = "0";
+      scrollbar.className = "brain-analysis-popup__scrollbar";
+      scrollbar.setAttribute("aria-label", "Rolar normas vinculadas");
+      scrollbar.addEventListener("input", () => { list.scrollTop = Number(scrollbar.value) / 100 * (list.scrollHeight - list.clientHeight); });
+      list.addEventListener("scroll", () => { scrollbar.value = String(100 * list.scrollTop / Math.max(1, list.scrollHeight - list.clientHeight)); });
+      scroller.append(list, scrollbar);
+      analysisPopup.replaceChildren(close, heading, scroller);
       analysisPopup.hidden = false;
+      scrollbar.hidden = list.scrollHeight <= list.clientHeight;
+      scroller.classList.toggle("has-scrollbar", !scrollbar.hidden);
       if (anchor && analysisPanel) {
         const panelBounds = analysisPanel.getBoundingClientRect();
         const anchorBounds = anchor.closest(".brain-analysis__column")?.getBoundingClientRect() || anchor.getBoundingClientRect();
@@ -145,7 +173,14 @@
         if (!pinnedAnalysisTheme) popupTimer = window.setTimeout(() => hideAnalysisPopup(), 140);
       });
       value.addEventListener("click", () => showAnalysisPopup(theme, value, true));
-      const track = document.createElement("span");
+      const track = document.createElement("button");
+      track.type = "button";
+      track.setAttribute("aria-label", `Barra de ${theme}: ${total} registros. Mostrar registros vinculados.`);
+      track.addEventListener("click", () => showAnalysisPopup(theme, track, true));
+      track.addEventListener("mouseenter", () => showAnalysisPopup(theme, track));
+      track.addEventListener("focus", () => showAnalysisPopup(theme, track));
+      track.addEventListener("mouseleave", () => { if (!pinnedAnalysisTheme) popupTimer = window.setTimeout(() => hideAnalysisPopup(), 140); });
+      track.addEventListener("blur", () => { if (!pinnedAnalysisTheme) popupTimer = window.setTimeout(() => hideAnalysisPopup(), 140); });
       track.className = "brain-analysis__track";
       track.append(document.createElement("i"));
       const label = document.createElement("span");
@@ -154,6 +189,7 @@
       column.append(value, track, label);
       return column;
     }));
+    analysisChart?.addEventListener("mouseleave", () => { dismissedAnalysisPopup = false; });
     analysisPopup?.addEventListener("mouseenter", () => window.clearTimeout(popupTimer));
     analysisPopup?.addEventListener("mouseleave", () => {
       if (!pinnedAnalysisTheme) hideAnalysisPopup();
@@ -176,6 +212,10 @@
     };
     analysisTrigger?.addEventListener("click", () => setAnalysisOpen(true));
     analysisClose?.addEventListener("click", () => setAnalysisOpen(false));
+    document.querySelector("#brain-overview-trigger")?.addEventListener("click", () => {
+      setAnalysisOpen(false);
+      window.__regulatoryBrain?.resetView();
+    });
 
     window.initRegulatoryBrain({ laws, themes: THEMES });
     document.querySelector("#regulatory-brain")?.addEventListener("braincollectionchange", (event) => {
@@ -190,7 +230,7 @@
       document.querySelector("#mapa")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   } catch (error) {
-    count.textContent = "Não foi possível carregar as conexões do acervo.";
+    if (count) count.textContent = "Não foi possível carregar as conexões do acervo.";
     console.error(error);
   }
 })();

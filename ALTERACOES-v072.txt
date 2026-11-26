@@ -1,0 +1,1 @@
+Acrescentados 32px de espaço antes do recorte territorial, preservando o alinhamento interno da seção.

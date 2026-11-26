@@ -1,0 +1,2 @@
+v045
+Brilho azul discreto no hover e foco do centro do gráfico Piauí/Brasil. Sem mudanças de dimensões, posições, dados ou funcionalidades.

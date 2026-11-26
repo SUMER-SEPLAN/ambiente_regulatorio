@@ -9,7 +9,7 @@
     edge: "#78a8cd",
   };
   const SHORT_NAMES = {
-    "arquitetura institucional e marco regulatorio do setor eletrico": "Arquitetura institucional",
+    "arquitetura institucional do setor eletrico": "Arquitetura institucional",
     "direito do consumidor de energia": "Direito do Consumidor",
     "politicas e mecanismos de inclusao energetica": "Inclusão Energética",
     "tributacao estadual do setor eletrico": "Tributação Estadual",
@@ -66,7 +66,7 @@
     const separatedGestures = pageMode || homeMode;
     const world = workspaceMode ? { width: 760, height: 980 } : { width: 640, height: 420 };
     const graphCenter = { x: world.width / 2, y: workspaceMode ? 260 : world.height / 2 };
-    const defaultViewScale = pageMode ? .84 : 1;
+    const defaultViewScale = pageMode ? 1.12 : 1;
     const view = { scale: defaultViewScale, rotation: 0 };
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let pixelRatio = 1;
@@ -135,7 +135,107 @@
     sharedPopup.setAttribute("aria-live", "polite");
     root.append(sharedPopup);
     let sharedPopupNode = null;
+    let sharedPopupPinned = false;
     let sharedPopupSide = "right";
+
+    // Rótulos nativos preservam nitidez ao ampliar a página e em telas Retina.
+    const lawLabelLayer = document.createElement("div");
+    lawLabelLayer.className = "regulatory-brain__law-label-layer";
+    lawLabelLayer.setAttribute("aria-hidden", "true");
+    if (pageMode) canvas.parentElement.append(lawLabelLayer);
+    const svgNS = "http://www.w3.org/2000/svg";
+    const vectorGraph = document.createElementNS(svgNS, "svg");
+    vectorGraph.classList.add("regulatory-brain__vector-graph");
+    vectorGraph.setAttribute("aria-hidden", "true");
+    const vectorDefs = document.createElementNS(svgNS, "defs");
+    const vectorScene = document.createElementNS(svgNS, "g");
+    const vectorEdges = document.createElementNS(svgNS, "g");
+    const vectorNodes = document.createElementNS(svgNS, "g");
+    vectorScene.append(vectorEdges, vectorNodes);
+    vectorGraph.append(vectorDefs, vectorScene);
+    if (pageMode) canvas.parentElement.insertBefore(vectorGraph, lawLabelLayer);
+    const vectorEdgeElements = new Map();
+    const vectorNodeElements = new Map();
+    function drawVectorCollection(time) {
+      vectorGraph.style.display = pageMode && collectionView ? "block" : "none";
+      if (!pageMode || !collectionView) return false;
+      vectorGraph.setAttribute("viewBox", `0 0 ${canvasWidth} ${canvasHeight}`);
+      const offset = pageGraphOffset();
+      vectorScene.setAttribute("transform", `translate(${canvasWidth / 2 - offset.x} ${graphTopInset + graphViewportHeight / 2 - offset.y}) scale(${baseScale * view.scale}) rotate(${view.rotation * 180 / Math.PI}) translate(${-world.width / 2} ${-world.height / 2})`);
+      edges.forEach(edge => {
+        let element = vectorEdgeElements.get(edge);
+        if (!element) {
+          element = document.createElementNS(svgNS, "path");
+          element.setAttribute("fill", "none");
+          element.setAttribute("stroke-linejoin", "round");
+          vectorEdgeElements.set(edge, element);
+          vectorEdges.append(element);
+        }
+        element.style.display = focusEdges.has(edge) ? "" : "none";
+        if (!focusEdges.has(edge)) return;
+        const highlighted = collectionView === "shared" && hovered?.kind === "law" && edge.target?.identity === hovered.identity;
+        const pulse = highlighted ? (Math.sin(time / 180) + 1) / 2 : 0;
+        const elbowY = edge.kind === "theme" ? edge.target.y : (edge.source.y + edge.target.y) / 2;
+        element.setAttribute("d", `M${edge.source.x} ${edge.source.y}V${elbowY}H${edge.target.x}V${edge.target.y}`);
+        element.setAttribute("stroke", edge.kind === "shared" ? `rgba(22,143,104,${highlighted ? .78 + pulse * .22 : .68})` : "rgba(40,103,166,.48)");
+        element.setAttribute("stroke-width", edge.kind === "shared" ? highlighted ? 2 + pulse * .7 : 1.45 : 1.05);
+      });
+      nodes.forEach((node, index) => {
+        let element = vectorNodeElements.get(node);
+        if (!element) {
+          element = document.createElementNS(svgNS, "circle");
+          vectorNodeElements.set(node, element);
+          vectorNodes.append(element);
+          if (node.kind === "theme") {
+            const gradient = document.createElementNS(svgNS, "radialGradient");
+            gradient.id = `brain-vector-${canvas.id}-${index}`;
+            gradient.setAttribute("gradientUnits", "userSpaceOnUse");
+            [["0%", "#ffffff"], ["26%", node.color], ["100%", "#063665"]].forEach(([at, color]) => {
+              const stop = document.createElementNS(svgNS, "stop");
+              stop.setAttribute("offset", at); stop.setAttribute("stop-color", color); gradient.append(stop);
+            });
+            vectorDefs.append(gradient);
+            element.setAttribute("fill", `url(#${gradient.id})`);
+            element._brainGradient = gradient;
+          }
+        }
+        element.style.display = focusNodes.has(node) ? "" : "none";
+        if (!focusNodes.has(node)) return;
+        const active = focusNodes.has(node);
+        const radius = displayRadius(node) + (node === hovered || (lockedFocus && active) ? node.kind === "theme" ? 2 : 1.5 : 0);
+        element.setAttribute("cx", node.x); element.setAttribute("cy", node.y); element.setAttribute("r", radius);
+        if (node.kind === "theme") {
+          const gradient = element._brainGradient;
+          gradient.setAttribute("cx", node.x); gradient.setAttribute("cy", node.y); gradient.setAttribute("r", radius + 4);
+          gradient.setAttribute("fx", node.x - 3); gradient.setAttribute("fy", node.y - 4);
+          element.setAttribute("stroke", "rgba(239,252,255,.9)"); element.setAttribute("stroke-width", "1.2");
+        } else {
+          element.setAttribute("fill", node.shared ? GRAPH_COLORS.shared : node.color);
+          element.setAttribute("stroke", node.shared ? "#d9fff0" : "#e6f7ff");
+          element.setAttribute("stroke-width", node.shared ? "1.25" : ".65");
+        }
+        element.style.filter = `drop-shadow(0 0 ${node.kind === "theme" ? 1.8 : 1}px ${node.shared ? GRAPH_COLORS.shared : node.color})`;
+      });
+      return true;
+    }
+    const nativeLawLabels = new Map();
+    let visibleNativeLabels = new Set();
+    function renderNativeLawLabel(node, text, left, top, width, height, font, padding) {
+      let element = nativeLawLabels.get(node);
+      if (!element) {
+        element = document.createElement("span");
+        element.className = node.kind === "theme" ? "regulatory-brain__law-label regulatory-brain__theme-label" : "regulatory-brain__law-label";
+        nativeLawLabels.set(node, element);
+        lawLabelLayer.append(element);
+      }
+      visibleNativeLabels.add(node);
+      element.hidden = false;
+      if (element.textContent !== text) element.textContent = text;
+      const ratio = window.devicePixelRatio || 1;
+      const snap = value => Math.round(value * ratio) / ratio;
+      element.style.cssText = `left:${snap(canvas.offsetLeft + left)}px;top:${snap(canvas.offsetTop + top)}px;width:${width}px;height:${height}px;font:${font};line-height:${height}px;padding-inline:${padding}px;`;
+    }
+
 
     /* Composição editorial exclusiva da Home. Os macrotemas que compartilham
        atos formam o núcleo da rede; os demais permanecem próximos, mas com
@@ -384,12 +484,13 @@
     function conciseRelation(law) {
       const source = String(law.relation || law.description || law.name || "").replace(/\s+/g, " ").trim();
       if (!source) return "Registro relacionado a este tema no acervo regulatório.";
-      const sentences = source.match(/[^.!?]+[.!?]?/g) || [source];
-      const summary = sentences.slice(0, 2).join(" ").trim();
-      return summary.length > 230 ? `${summary.slice(0, 226).replace(/\s+\S*$/, "")}…` : summary;
+      return source;
     }
 
-    function hideSharedPopup() {
+    function hideSharedPopup(force = false) {
+      if (sharedPopupPinned && !force) return;
+      sharedPopupPinned = false;
+      sharedPopup.dataset.pinned = "false";
       sharedPopupNode = null;
       sharedPopup.hidden = true;
       sharedPopup.replaceChildren();
@@ -407,139 +508,28 @@
       const canvasOffsetY = canvasBounds.top - rootBounds.top;
       const pointInRootX = canvasOffsetX + point.x;
       const pointInRootY = canvasOffsetY + point.y;
-      /* O limite ocupado considera todas as caixas de texto do mesmo
-         macrotema, não apenas a bolinha sob o cursor. O painel é então
-         colocado depois dessa faixa; pode cruzar outro agrupamento, mas nunca
-         esconde os atos da coluna que o usuário está consultando. */
-      const themeLabels = lawLabelHitboxes.filter((item) => item.node.themeNode === node.themeNode);
-      const occupiedLeft = themeLabels.length
-        ? canvasBounds.left - rootBounds.left + Math.min(...themeLabels.map((item) => item.left))
-        : pointInRootX - 12;
-      const occupiedRight = themeLabels.length
-        ? canvasBounds.left - rootBounds.left + Math.max(...themeLabels.map((item) => item.right))
-        : pointInRootX + 12;
-      const occupiedTop = themeLabels.length
-        ? canvasOffsetY + Math.min(...themeLabels.map((item) => item.top))
-        : pointInRootY - 12;
-      const occupiedBottom = themeLabels.length
-        ? canvasOffsetY + Math.max(...themeLabels.map((item) => item.bottom))
-        : pointInRootY + 12;
-      const horizontalGap = instrumentPopup ? 24 : 18;
-      sharedPopup.style.width = `${popupWidth}px`;
-      const measuredHeight = sharedPopup.offsetHeight || 220;
       const edge = 16;
-      const preferredSide = POPUP_RIGHT_THEMES.has(node.themeNode.theme.slug) ? "right" : "left";
-      const oppositeSide = preferredSide === "right" ? "left" : "right";
-      const preferredLeft = preferredSide === "right"
-        ? occupiedRight + horizontalGap
-        : occupiedLeft - popupWidth - horizontalGap;
-      const oppositeLeft = oppositeSide === "right"
-        ? occupiedRight + horizontalGap
-        : occupiedLeft - popupWidth - horizontalGap;
-      const candidates = [
-        { side: preferredSide, left: preferredLeft, top: pointInRootY - measuredHeight / 2 },
-        { side: preferredSide, left: preferredLeft, top: occupiedTop - measuredHeight - horizontalGap },
-        { side: preferredSide, left: preferredLeft, top: occupiedBottom + horizontalGap },
-        { side: oppositeSide, left: oppositeLeft, top: pointInRootY - measuredHeight / 2 },
-        { side: oppositeSide, left: oppositeLeft, top: occupiedTop - measuredHeight - horizontalGap },
-        { side: oppositeSide, left: oppositeLeft, top: occupiedBottom + horizontalGap },
-      ];
-      const controlsBounds = root.querySelector(".regulatory-brain__heading")?.getBoundingClientRect();
-      const protectedAreas = [
-        ...themeLabelHitboxes.map((item) => ({
-          left: canvasOffsetX + item.left, right: canvasOffsetX + item.right,
-          top: canvasOffsetY + item.top, bottom: canvasOffsetY + item.bottom,
-          weight: item.node === node.themeNode ? 14 : .35,
-        })),
-        ...lawLabelHitboxes.map((item) => ({
-          left: canvasOffsetX + item.left, right: canvasOffsetX + item.right,
-          top: canvasOffsetY + item.top, bottom: canvasOffsetY + item.bottom,
-          weight: item.node.themeNode === node.themeNode ? 18 : .25,
-        })),
-        ...themeNodes.map((themeNode) => {
-          const center = worldToScreen(themeNode);
-          const radius = displayRadius(themeNode) * baseScale * view.scale + 12;
-          return {
-            left: canvasOffsetX + center.x - radius, right: canvasOffsetX + center.x + radius,
-            top: canvasOffsetY + center.y - radius, bottom: canvasOffsetY + center.y + radius,
-            weight: themeNode === node.themeNode ? 20 : .4,
-          };
-        }),
-        ...(controlsBounds ? [{
-          left: controlsBounds.left - rootBounds.left - 10,
-          right: controlsBounds.right - rootBounds.left + 10,
-          top: controlsBounds.top - rootBounds.top - 10,
-          bottom: controlsBounds.bottom - rootBounds.top + 10,
-          weight: 24,
-        }] : []),
-      ];
-      /* O painel pertence à área do canvas. O rodapé contém a legenda e o
-         resumo dinâmico, portanto nunca pode ser usado como espaço livre. */
-      const safeTop = canvasOffsetY + 14;
-      const safeBottom = canvasOffsetY + canvasBounds.height - 14;
-      sharedPopup.style.maxHeight = `${Math.max(180, canvasBounds.height - 28)}px`;
-      if (instrumentPopup && rootBounds.width >= 900) {
-        const rightPanelLeft = clamp(
-          occupiedRight + 32,
-          edge,
-          rootBounds.width - popupWidth - edge,
-        );
-        const rightPanelTop = clamp(
-          pointInRootY - measuredHeight / 2,
-          safeTop,
-          Math.max(safeTop, safeBottom - measuredHeight),
-        );
-        sharedPopupSide = "right";
-        sharedPopup.dataset.side = sharedPopupSide;
-        sharedPopup.style.left = `${rightPanelLeft}px`;
-        sharedPopup.style.top = `${rightPanelTop}px`;
-        return;
-      }
-      if (pageMode && rootBounds.width >= 900) {
-        const availableRight = rootBounds.width - edge - occupiedRight - horizontalGap;
-        const availableLeft = occupiedLeft - horizontalGap - edge;
-        const popupSide = availableRight >= popupWidth
-          ? "right"
-          : availableLeft >= popupWidth
-            ? "left"
-            : availableRight >= availableLeft ? "right" : "left";
-        const adjacentLeft = popupSide === "right"
-          ? occupiedRight + horizontalGap
-          : occupiedLeft - popupWidth - horizontalGap;
-        const adjacentTop = clamp(
-          pointInRootY - measuredHeight / 2,
-          safeTop,
-          Math.max(safeTop, safeBottom - measuredHeight),
-        );
-        sharedPopupSide = popupSide;
-        sharedPopup.dataset.side = sharedPopupSide;
-        sharedPopup.style.left = `${clamp(adjacentLeft, edge, rootBounds.width - popupWidth - edge)}px`;
-        sharedPopup.style.top = `${adjacentTop}px`;
-        return;
-      }
-      const scored = candidates.map((candidate, index) => {
-        const left = clamp(candidate.left, edge, rootBounds.width - popupWidth - edge);
-        const top = clamp(candidate.top, safeTop, Math.max(safeTop, safeBottom - measuredHeight));
-        const rect = { left, right: left + popupWidth, top, bottom: top + measuredHeight };
-        const overlap = protectedAreas.reduce((total, area) => {
-          const width = Math.max(0, Math.min(rect.right, area.right) - Math.max(rect.left, area.left));
-          const height = Math.max(0, Math.min(rect.bottom, area.bottom) - Math.max(rect.top, area.top));
-          return total + width * height * area.weight;
-        }, 0);
-        const closestX = clamp(pointInRootX, rect.left, rect.right);
-        const closestY = clamp(pointInRootY, rect.top, rect.bottom);
-        const proximity = Math.hypot(pointInRootX - closestX, pointInRootY - closestY);
-        const clampDistance = Math.abs(left - candidate.left) + Math.abs(top - candidate.top);
-        return { ...candidate, left, top, score: overlap + proximity * 700 + clampDistance * 40 + index };
-      }).sort((first, second) => first.score - second.score);
-      const placement = scored[0];
-      sharedPopupSide = placement.side;
-      sharedPopup.dataset.side = sharedPopupSide;
-      sharedPopup.style.left = `${placement.left}px`;
-      sharedPopup.style.top = `${placement.top}px`;
+      const gap = 18;
+      sharedPopup.style.width = `${popupWidth}px`;
+      const visibleTop = Math.max(canvasOffsetY + 14, 84 - rootBounds.top);
+      const visibleBottom = Math.min(canvasOffsetY + canvasBounds.height - 14, window.innerHeight - rootBounds.top - 14);
+      const safeTop = Math.min(visibleTop, pointInRootY - 14);
+      const safeBottom = Math.max(visibleBottom, pointInRootY + 14);
+      sharedPopup.style.maxHeight = `${Math.max(160, safeBottom - safeTop)}px`;
+      const measuredHeight = sharedPopup.offsetHeight || 220;
+      const right = pointInRootX + gap;
+      const left = pointInRootX - popupWidth - gap;
+      const side = right + popupWidth <= rootBounds.width - edge
+        ? "right"
+        : left >= edge ? "left" : right < rootBounds.width / 2 ? "right" : "left";
+      sharedPopupSide = side;
+      sharedPopup.dataset.side = side;
+      sharedPopup.style.left = `${clamp(side === "right" ? right : left, edge, Math.max(edge, rootBounds.width - popupWidth - edge))}px`;
+      sharedPopup.style.top = `${clamp(pointInRootY - measuredHeight / 2, safeTop, Math.max(safeTop, safeBottom - measuredHeight))}px`;
     }
 
     function showSharedPopup(node) {
+      if (sharedPopupPinned && sharedPopupNode !== node) return;
       if (!pageMode || node.kind !== "law") {
         hideSharedPopup();
         return;
@@ -565,29 +555,28 @@
         name.textContent = node.law.name;
         heading.append(badge, title, name);
 
-        const intro = document.createElement("p");
-        intro.className = "regulatory-brain__shared-popup-intro";
-        intro.textContent = showAsShared
-          ? `Esta norma aparece em ${recordsByTheme.size} temas porque disciplina aspectos diferentes do setor:`
-          : `Veja como este ato se relaciona com o tema ${node.themeNode.theme.name}:`;
-
         const list = document.createElement("div");
         list.className = "regulatory-brain__shared-popup-relations";
         recordsByTheme.forEach((records, themeName) => {
           const item = document.createElement("section");
           const itemTitle = document.createElement("strong");
           const itemText = document.createElement("p");
-          itemTitle.textContent = themeName;
+          itemTitle.textContent = `Relação com o tema: ${themeName}`;
           itemText.textContent = conciseRelation(records.find((record) => record.relation) || records[0]);
           item.append(itemTitle, itemText);
           list.append(item);
         });
 
         const hint = document.createElement("small");
-        hint.textContent = showAsShared
-          ? "Clique na bolinha verde para abrir a fonte oficial."
-          : "Clique na bolinha azul para abrir a fonte oficial.";
-        sharedPopup.replaceChildren(heading, intro, list, hint);
+        if (node.law.url) {
+          const link = document.createElement("a");
+          link.href = node.law.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Clique para ver o documento oficial na íntegra";
+          hint.append(link);
+        } else hint.textContent = "Publicação oficial ainda não disponível.";
+        sharedPopup.replaceChildren(heading, list, hint);
         sharedPopupNode = node;
       }
       sharedPopup.dataset.kind = node.shared ? "shared" : "single";
@@ -602,7 +591,7 @@
       if (pageMode) {
         renderDetail(
           "Organize sua leitura regulatória",
-          "Um clique abre normas e alterna seus nomes · dois cliques alternam conexões",
+          "Um clique abre ou recolhe as normas e reorganiza o mapa",
           "Repouse o cursor para ver conexões temporariamente e use ↻ para voltar ao Brain inicial."
         );
         return;
@@ -638,7 +627,7 @@
         renderDetail(
           node.theme.name,
           `${visibleItems} ${visibleItems === 1 ? "registro diretamente vinculado" : "registros diretamente vinculados"} · conexões compartilhadas ${connectionsOpen ? "exibidas" : "recolhidas"}`,
-          `Clique no tema para ${connectionsOpen ? "recolher" : "mostrar"} as conexões com outros temas. Clique em uma norma para abrir a fonte oficial.`
+          `Clique no tema para ${connectionsOpen ? "recolher" : "mostrar"} as conexões com outros temas. Clique em uma norma para fixar o pop-up e acessar o documento oficial.`
         );
         return;
       }
@@ -646,7 +635,7 @@
         renderDetail(
           node.theme.name,
           `${visibleItems} ${visibleItems === 1 ? "norma distinta exibida" : "normas distintas exibidas"} neste tema`,
-          "Nesta visão, cada norma aparece uma única vez e as conexões entre temas ficam ocultas. Clique em uma norma para abrir a fonte oficial."
+          "Nesta visão, cada norma aparece uma única vez e as conexões entre temas ficam ocultas. Clique em uma norma para fixar o pop-up e acessar o documento oficial."
         );
         return;
       }
@@ -654,7 +643,7 @@
         renderDetail(
           node.theme.name,
           `${visibleItems} instrumento${plural} de consolidação exibido${plural} neste tema`,
-          `Clique em ${visibleItems === 1 ? "o instrumento" : "um instrumento"} para abrir a fonte oficial. O tema funciona apenas como agrupador nesta visão.`
+          `Clique em ${visibleItems === 1 ? "o instrumento" : "um instrumento"} para fixar o pop-up e acessar o documento oficial. O tema funciona apenas como agrupador nesta visão.`
         );
         return;
       }
@@ -662,7 +651,7 @@
         renderDetail(
           node.theme.name,
           `${visibleItems} ${visibleItems === 1 ? "ato compartilhado exibido" : "atos compartilhados exibidos"} neste tema`,
-          "As linhas verdes ligam ocorrências do mesmo ato em temas diferentes. Clique em um ato para abrir a fonte oficial."
+          "As linhas verdes ligam ocorrências do mesmo ato em temas diferentes. Clique em um ato para fixar o pop-up e acessar o documento oficial."
         );
       }
     }
@@ -703,7 +692,7 @@
         renderDetail(
           node.theme.name,
           `${node.count} ${node.count === 1 ? "norma diretamente vinculada" : "normas diretamente vinculadas"}${connectedThemes.has(node) ? " · conexões abertas" : ""}`,
-          `${singleClickAction} · clique duas vezes para ${connectedThemes.has(node) ? "recolher" : "mostrar"} conexões.`
+          pageMode && !collectionView ? singleClickAction + "." : `${singleClickAction} · clique duas vezes para ${connectedThemes.has(node) ? "recolher" : "mostrar"} conexões.`
         );
         return;
       }
@@ -975,6 +964,11 @@
       window.setTimeout(() => {
         expandedThemes.delete(node);
         collapsingThemes.delete(node);
+        if (pageMode && !collectionView && !expandedThemes.size && !connectedThemes.size) {
+          view.rotation = 0;
+          resetFocus(false);
+          return;
+        }
         clearThemeLawLayout(node);
         if (homeMode && !expandedThemes.size) {
           world.height = 420;
@@ -1003,6 +997,7 @@
     }
 
     function togglePageTheme(node) {
+      if (pageMode && collectionView === "themes") return;
       suppressHoverUntilLeave = node;
       if (collectionView && collectionView !== "themes") {
         showTooltip(node);
@@ -1094,6 +1089,7 @@
     }
 
     function togglePageConnections(node) {
+      if (pageMode && collectionView === "themes") return;
       if (collectionView && collectionView !== "themes") {
         showTooltip(node);
         return;
@@ -1201,12 +1197,13 @@
     }
 
     function resetFocus(animate = true) {
-      const shouldAnimate = animate && !reducedMotion;
+      hideSharedPopup(true);
+      const shouldAnimate = animate && !reducedMotion && !pageMode;
       clearHoverDelay();
       clearHomeConnectionLayout(shouldAnimate);
       themeNodes.forEach((node) => {
-        const targetX = homeMode && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
-        const targetY = homeMode && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
+        const targetX = (homeMode || pageMode) && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
+        const targetY = (homeMode || pageMode) && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
         node.pinned = false;
         if (!shouldAnimate) {
           node.x = targetX;
@@ -1218,8 +1215,8 @@
         delete node.layoutDirection;
       });
       lawNodes.forEach((node) => {
-        const targetX = homeMode && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
-        const targetY = homeMode && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
+        const targetX = (homeMode || pageMode) && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
+        const targetY = (homeMode || pageMode) && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
         node.pinned = false;
         if (!shouldAnimate) {
           node.x = targetX;
@@ -1285,8 +1282,8 @@
       const progress = clamp((time - resetTransition.start) / resetTransition.duration, 0, 1);
       const eased = .5 - Math.cos(Math.PI * progress) / 2;
       nodes.forEach((node, index) => {
-        const targetX = homeMode && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
-        const targetY = homeMode && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
+        const targetX = (homeMode || pageMode) && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
+        const targetY = (homeMode || pageMode) && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
         const origin = resetTransition.from.get(node) || { x: targetX, y: targetY };
         const flourish = Math.sin(Math.PI * progress);
         const phase = index * 2.399963;
@@ -1299,8 +1296,8 @@
       });
       if (progress < 1) return true;
       nodes.forEach((node) => {
-        node.x = homeMode && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
-        node.y = homeMode && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
+        node.x = (homeMode || pageMode) && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
+        node.y = (homeMode || pageMode) && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
         node.pinned = false;
       });
       resetTransition = null;
@@ -1365,9 +1362,11 @@
           const centerX = columnWidth * index + columnWidth / 2;
           const columnAdjustment = themeNode.theme.slug === "planejamento-energetico"
             ? 8
-            : themeNode.theme.slug === "licenciamento-ambiental"
-              ? 26
-              : 0;
+            : themeNode.theme.slug === "transicao-energetica"
+              ? 18
+              : themeNode.theme.slug === "licenciamento-ambiental"
+                ? 40
+                : 0;
           const adjustedCenterX = centerX + columnAdjustment;
           const groupLaws = selectedLaws.filter((node) => node.themeNode === themeNode);
           const ys = groupLaws.map((node) => rowByIdentity.get(node.identity));
@@ -1380,7 +1379,7 @@
             bottom: Math.max(96, ...ys) + 24,
           };
           groupLaws.forEach((lawNode) => {
-            lawNode.focusX = adjustedCenterX + Math.min(10, columnWidth * .08);
+            lawNode.focusX = themeNode.x;
             lawNode.focusY = rowByIdentity.get(lawNode.identity);
             lawNode.focusAngle = 0;
             lawNode.focusDirect = true;
@@ -1418,13 +1417,16 @@
             });
             columnBottoms[column] = top + blockHeight + 18;
           });
-        arrangedHeight = Math.max(360, Math.max(...columnBottoms) + 18);
+        arrangedHeight = Math.max(mode === "instruments" ? 300 : 360, Math.max(...columnBottoms) + 18);
       }
 
       world.height = arrangedHeight;
-      if (mode === "instruments" && activeThemes.length === 1) view.scale = 1.12;
+      if (mode === "instruments") view.scale = 1.08;
       const collectionMinimum = mode === "instruments" ? 560 : mode === "shared" ? 640 : 720;
-      setScrollablePageHeight(world.height, collectionMinimum);
+      if (mode === "instruments") {
+        const available = window.innerHeight - root.getBoundingClientRect().top - 78;
+        root.style.setProperty("--brain-page-height", `${Math.max(400, available)}px`);
+      } else setScrollablePageHeight(world.height, collectionMinimum);
 
       const uniqueLawCount = new Set(lawNodes.map((node) => node.identity)).size;
       const repeatedOccurrences = Math.max(0, laws.length - uniqueLawCount);
@@ -1439,12 +1441,12 @@
       };
       const [title, subtitle] = descriptions[mode] || ["Acervo", "Registros organizados por tema"];
       const instructions = {
-        themes: "Clique em um tema para mostrar ou recolher suas conexões compartilhadas. Clique em uma norma para abrir a fonte oficial.",
-        norms: "Cada norma aparece uma única vez e sem conexões. Passe o cursor para identificar o tema e clique na norma para abrir a fonte oficial.",
-        instruments: "Os instrumentos estão agrupados pelos temas relacionados. Clique em um instrumento para abrir a fonte oficial.",
-        shared: "As linhas verdes unem ocorrências do mesmo ato em temas diferentes. Clique em um ato para abrir a fonte oficial.",
+        themes: "Clique em um tema para mostrar ou recolher suas conexões compartilhadas. Clique em uma norma para fixar o pop-up e acessar o documento oficial.",
+        norms: "Cada norma aparece uma única vez e sem conexões. Passe o cursor para identificar o tema e clique na norma para fixar o pop-up e acessar o documento oficial.",
+        instruments: "Os instrumentos estão agrupados pelos temas relacionados. Clique em um instrumento para fixar o pop-up e acessar o documento oficial.",
+        shared: "As linhas verdes unem ocorrências do mesmo ato em temas diferentes. Clique em um ato para fixar o pop-up e acessar o documento oficial.",
       };
-      renderDetail(title, subtitle, instructions[mode] || "Passe o cursor para consultar a relação e clique em um registro para abrir sua fonte.");
+      renderDetail(title, subtitle, instructions[mode] || "Passe o cursor para consultar a relação e clique em um registro para fixar o pop-up e acessar sua fonte.");
       syncGestureState(`colecao-${mode}`);
       /* A coleção pode exigir uma densidade de canvas diferente. Recalcule
          imediatamente para que a nitidez não dependa de redimensionar a janela. */
@@ -1454,6 +1456,13 @@
     }
 
     function resize() {
+      if (pageMode && !collectionView && !expandedThemes.size && !connectedThemes.size) {
+        const footer = root.querySelector(".regulatory-brain__footer");
+        const top = root.getBoundingClientRect().top + window.scrollY;
+        const footerHeight = footer ? footer.getBoundingClientRect().height : 54;
+        const available = Math.max(220, Math.floor(window.innerHeight - top - footerHeight - 14));
+        root.style.setProperty("--brain-page-height", `${available}px`);
+      }
       const bounds = canvas.getBoundingClientRect();
       const deviceScale = window.devicePixelRatio || 1;
       pixelRatio = pageMode && collectionView === "instruments"
@@ -1480,17 +1489,19 @@
       return {
         x: pageMode
           ? collectionView === "instruments"
-            ? Math.min(220, canvasWidth * .105)
+            ? Math.min(40, canvasWidth * .03)
             : collectionView === "shared"
               ? Math.min(100, canvasWidth * .048)
-            : Math.min(18, canvasWidth * .009)
+            : 0
           : 0,
         y: pageMode
-          ? collectionView === "instruments"
+          ? ["norms", "themes"].includes(collectionView)
+            ? (graphViewportHeight - world.height * baseScale * view.scale) / 2
+            : collectionView === "instruments"
             ? 0
             : collectionView === "shared"
               ? Math.min(48, canvasHeight * .04)
-            : Math.min(112, canvasHeight * .085)
+            : 0
           : 0,
       };
     }
@@ -1630,10 +1641,10 @@
 
     function drawThemeLabels() {
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      const featuredInstrumentCollection = collectionView === "instruments" && expandedThemes.size === 1;
+      const featuredInstrumentCollection = collectionView === "instruments";
       const sharedCollection = pageMode && collectionView === "shared";
       const alignedSharedHeadings = sharedCollection && canvasWidth >= 900;
-      context.font = `${featuredInstrumentCollection ? "700 17px" : sharedCollection ? "700 11px" : pageMode ? "700 11.5px" : "700 10.5px"} "Plus Jakarta Sans", sans-serif`;
+      context.font = `${featuredInstrumentCollection ? "700 17px" : sharedCollection ? "700 12px" : pageMode ? "700 11.5px" : "700 10.5px"} "Plus Jakarta Sans", sans-serif`;
       context.textBaseline = "middle";
       const occupiedLabels = labelCollisionBounds;
       themeNodes.forEach((node) => {
@@ -1700,7 +1711,12 @@
         context.fillStyle = pageMode ? (node === hovered ? "#0b4a92" : "#173d67") : (node === hovered ? "#ffffff" : "rgba(235,249,255,.9)");
         context.shadowColor = pageMode ? "rgba(255,255,255,.98)" : node.color;
         context.shadowBlur = pageMode ? 4 : node === hovered ? 8 : 0;
-        context.fillText(node.shortName, labelX, labelY);
+        if (pageMode) {
+          renderNativeLawLabel(node, node.shortName, backgroundX, labelY - labelHalfHeight, width + pad * 2, labelHalfHeight * 2, context.font, pad);
+          const element = nativeLawLabels.get(node);
+          element.style.opacity = dimmed ? ".56" : "1";
+          element.style.color = node === hovered ? "#0b4a92" : "#173d67";
+        } else context.fillText(node.shortName, labelX, labelY);
         context.shadowBlur = 0;
         context.globalAlpha = 1;
       });
@@ -1728,9 +1744,9 @@
     function drawFocusedLawLabels() {
       if (!expandedThemes.size) return;
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      const featuredInstrumentCollection = collectionView === "instruments" && expandedThemes.size === 1;
+      const featuredInstrumentCollection = collectionView === "instruments";
       const sharedLawCollection = pageMode && collectionView === "shared";
-      context.font = `${featuredInstrumentCollection ? "700 13px" : sharedLawCollection ? "700 9.5px" : pageMode ? "700 10.5px" : "700 8.5px"} "Plus Jakarta Sans", sans-serif`;
+      context.font = `${featuredInstrumentCollection ? "700 13px" : sharedLawCollection ? "700 10.5px" : pageMode ? "700 10.5px" : "700 8.5px"} "Plus Jakarta Sans", sans-serif`;
       context.textBaseline = "middle";
       const occupiedLawLabels = [...labelCollisionBounds];
       const labelThemes = [...visibleLawLabelThemes]
@@ -1772,10 +1788,14 @@
           }
           occupiedLawLabels.push(bounds);
           lawLabelHitboxes.push({ node, ...bounds });
-          context.fillStyle = "rgba(46,91,137,.9)";
-          context.fillRect(backgroundX, labelY - labelHalfHeight, width + 6, labelHeight);
-          context.fillStyle = "#f1fbff";
-          context.fillText(label, labelX, labelY);
+          if (pageMode) {
+            renderNativeLawLabel(node, label, backgroundX, labelY - labelHalfHeight, width + 6, labelHeight, context.font, 3);
+          } else {
+            context.fillStyle = "rgba(46,91,137,.9)";
+            context.fillRect(backgroundX, labelY - labelHalfHeight, width + 6, labelHeight);
+            context.fillStyle = "#f1fbff";
+            context.fillText(label, labelX, labelY);
+          }
         });
     }
 
@@ -1797,10 +1817,14 @@
       const labelY = clamp(position.y - 10, 8, canvasHeight - 8);
       const backgroundX = placeLeft ? labelX - width - 4 : labelX - 4;
       lawLabelHitboxes.push({ node: hovered, left: backgroundX, right: backgroundX + width + 8, top: labelY - 7, bottom: labelY + 7 });
-      context.fillStyle = "rgba(46,91,137,.94)";
-      context.fillRect(backgroundX, labelY - 7, width + 8, 14);
-      context.fillStyle = "#f4fcff";
-      context.fillText(label, labelX, labelY);
+      if (pageMode) {
+        renderNativeLawLabel(hovered, label, backgroundX, labelY - 7, width + 8, 14, context.font, 4);
+      } else {
+        context.fillStyle = "rgba(46,91,137,.94)";
+        context.fillRect(backgroundX, labelY - 7, width + 8, 14);
+        context.fillStyle = "#f4fcff";
+        context.fillText(label, labelX, labelY);
+      }
     }
 
     function draw(time) {
@@ -1808,15 +1832,19 @@
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.clearRect(0, 0, canvas.width, canvas.height);
       graphTransform();
-      edges.forEach((edge) => drawEdge(edge, time));
-      lawNodes.forEach(drawNode);
-      themeNodes.forEach(drawNode);
+      if (!drawVectorCollection(time)) {
+        edges.forEach((edge) => drawEdge(edge, time));
+        lawNodes.forEach(drawNode);
+        themeNodes.forEach(drawNode);
+      }
       labelCollisionBounds = [];
       themeLabelHitboxes = [];
       lawLabelHitboxes = [];
+      visibleNativeLabels = new Set();
       drawThemeLabels();
       drawFocusedLawLabels();
       drawHoveredSharedLabel();
+      nativeLawLabels.forEach((element, node) => { element.hidden = !visibleNativeLabels.has(node); });
       /* O painel é posicionado na entrada do hover e só volta a ser medido
          quando o canvas muda de tamanho. */
     }
@@ -1844,8 +1872,8 @@
       if (heat < .012) {
         if (returningToInitial) {
           nodes.forEach((node) => {
-            node.x = homeMode && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
-            node.y = homeMode && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
+            node.x = (homeMode || pageMode) && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
+            node.y = (homeMode || pageMode) && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
             node.vx = 0;
             node.vy = 0;
           });
@@ -1889,8 +1917,8 @@
 
       themeNodes.forEach((node) => {
         if (node.pinned) return;
-        const targetX = returningToInitial && homeMode && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
-        const targetY = returningToInitial && homeMode && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
+        const targetX = returningToInitial && (homeMode || pageMode) && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
+        const targetY = returningToInitial && (homeMode || pageMode) && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
         const returnStrength = returningToInitial ? .0058 : .0065;
         node.vx += (targetX - node.x) * returnStrength * heat;
         node.vy += (targetY - node.y) * returnStrength * heat;
@@ -1899,8 +1927,8 @@
       if (returningToInitial) {
         lawNodes.forEach((node) => {
           if (node.pinned) return;
-          const targetX = homeMode && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
-          const targetY = homeMode && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
+          const targetX = (homeMode || pageMode) && Number.isFinite(node.resetX) ? node.resetX : node.anchorX;
+          const targetY = (homeMode || pageMode) && Number.isFinite(node.resetY) ? node.resetY : node.anchorY;
           node.vx += (targetX - node.x) * .002 * heat;
           node.vy += (targetY - node.y) * .002 * heat;
         });
@@ -1975,7 +2003,7 @@
           renderDetail(
             node.theme.name,
             `${node.count} ${node.count === 1 ? "norma vinculada" : "normas vinculadas"}`,
-            `${singleClickAction} · clique duas vezes para ${connectedThemes.has(node) ? "recolher" : "mostrar"} conexões.`
+            pageMode && !collectionView ? singleClickAction + "." : `${singleClickAction} · clique duas vezes para ${connectedThemes.has(node) ? "recolher" : "mostrar"} conexões.`
           );
           return;
         }
@@ -2001,15 +2029,16 @@
         renderDetail(
           node.law.name,
           `${node.law.type} ${node.law.number}`.trim(),
-          showAsShared ? "Ato presente em mais de um tema · clique para abrir a fonte oficial." : "Clique para abrir a fonte oficial desta norma."
+          showAsShared ? "Ato presente em mais de um tema · clique para fixar o pop-up e acessar o documento oficial." : "Clique para fixar o pop-up e acessar o documento oficial desta norma."
         );
         showSharedPopup(node);
       }
     }
 
     function activate(node) {
-      if (!node) return;
+      if (!node || (pageMode && collectionView === "themes" && node.kind === "theme")) return;
       if (node.kind === "theme") {
+        hideSharedPopup(true);
         if (separatedGestures) {
           togglePageTheme(node);
           return;
@@ -2024,6 +2053,14 @@
         } else if (expandedThemes.has(node)) toggleDraggedThemeLabels(node);
         else if (expandedThemes.size && !directSelection) lockTheme(node);
         else selectThemeDirect(node);
+      } else if (pageMode) {
+        const samePinned = sharedPopupPinned && sharedPopupNode === node;
+        hideSharedPopup(true);
+        if (!samePinned) {
+          showSharedPopup(node);
+          sharedPopupPinned = true;
+          sharedPopup.dataset.pinned = "true";
+        }
       } else if (node.law.url) {
         window.open(node.law.url, "_blank", "noopener,noreferrer");
       } else if (typeof onLawClick === "function") {
@@ -2037,6 +2074,7 @@
       lastPointer = { x: event.clientX, y: event.clientY };
       dragOrigin = { x: event.clientX, y: event.clientY };
       draggedNode = hitTest(event.clientX, event.clientY);
+      if (!draggedNode) hideSharedPopup(true);
       rotating = !draggedNode && !pageMode;
       if (!separatedGestures && !draggedNode && expandedThemes.size && !dragWorkspaceActive) resetFocus();
       else if (!draggedNode && hoverFocus) setHoverFocus(null);
@@ -2145,6 +2183,7 @@
     canvas.addEventListener("pointerup", release);
     canvas.addEventListener("pointercancel", release);
     function commitConnectionToggle(selected) {
+      if (pageMode && !collectionView) return;
       const now = performance.now();
       if (lastConnectionToggleNode === selected && now - lastConnectionToggleTime < 180) return;
       lastConnectionToggleNode = selected;
@@ -2156,6 +2195,7 @@
     }
 
     canvas.addEventListener("click", (event) => {
+      if (pageMode && !collectionView && event.detail >= 2) { event.preventDefault(); return; }
       if (!separatedGestures) return;
       if (moved) return;
       const selected = hitTest(event.clientX, event.clientY);
@@ -2174,6 +2214,7 @@
       }, 340);
     });
     canvas.addEventListener("dblclick", (event) => {
+      if (pageMode && !collectionView) { event.preventDefault(); return; }
       if (!separatedGestures) return;
       const selected = hitTest(event.clientX, event.clientY);
       if (!selected || selected.kind !== "theme") return;
@@ -2190,6 +2231,7 @@
       showTooltip(null);
     });
     canvas.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") { hideSharedPopup(true); return; }
       if (event.key === "+" || event.key === "=") view.scale = clamp(view.scale * 1.1, .68, 1.75);
       else if (event.key === "-") view.scale = clamp(view.scale * .9, .68, 1.75);
       else if (event.key === "ArrowLeft" && !pageMode) view.rotation -= .12;
@@ -2229,12 +2271,13 @@
 
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
+    document.fonts?.ready.then(() => { if (!destroyed) resize(); });
     showDefaultDetails();
     syncGestureState("visao-inicial");
     /* A Home nasce de uma simulação curta. O estado já estabilizado é a
        composição que o usuário reconhece como inicial e passa a ser também o
        destino oficial do botão de reorganização. */
-    if (homeMode) {
+    if (homeMode || pageMode) {
       for (let step = 0; step < 320; step += 1) simulate();
       nodes.forEach((node) => {
         node.resetX = node.x;
@@ -2253,6 +2296,8 @@
         window.clearTimeout(clickTimer);
         observer.disconnect();
         sharedPopup.remove();
+        lawLabelLayer.remove();
+        vectorGraph.remove();
       },
       nodes,
       edges,
@@ -2270,12 +2315,9 @@
         return true;
       },
       resetView() {
-        if (collectionView) layoutCollectionView(collectionView);
-        else {
-          view.scale = defaultViewScale;
-          view.rotation = 0;
-          resetFocus();
-        }
+        view.scale = defaultViewScale;
+        view.rotation = 0;
+        resetFocus(false);
       },
       refresh() {
         resize();

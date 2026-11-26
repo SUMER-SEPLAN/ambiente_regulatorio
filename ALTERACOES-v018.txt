@@ -1,0 +1,4 @@
+Nós verdes alinhados às colunas dos temas.
+Pop-ups abrem no número e na barra; rolagem visível nas listas.
+Rodapé recuado. Instrumentos com altura da janela e escala proporcional.
+Listas de Normas e Acervo alinhadas ao topo da área útil.

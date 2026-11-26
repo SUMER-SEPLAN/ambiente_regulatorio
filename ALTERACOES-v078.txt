@@ -1,0 +1,1 @@
+Corrigido o sinal do deslocamento dos instrumentos setoriais: grupos movidos à esquerda, sem alteração de escala ou funcionalidades.

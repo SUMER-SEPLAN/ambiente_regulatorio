@@ -1,0 +1,1 @@
+No mapa expandido, temas da aba Acervo por tema não alternam mais normas ou conexões ao clicar ou clicar duas vezes. Pop-ups das normas e comportamento das outras abas e home preservados.

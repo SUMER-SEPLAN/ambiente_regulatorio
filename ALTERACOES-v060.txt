@@ -1,0 +1,1 @@
+Cards de participação: troca de face apenas por clique, com seta discreta nas duas faces. Animação inicial e links preservados.

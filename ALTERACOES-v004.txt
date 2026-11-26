@@ -1,0 +1,65 @@
+v004 — alterações em andamento
+- Zoom do mapa regulatório: retirado o quadro Funcionalidades do cabeçalho e a legenda fixa inferior; informações do acervo e mensagens dinâmicas preservadas.
+- Tabelas dos 11 macrotemas padronizadas: textos justificados sem hifenização, relação com o tema em barra lateral, rótulo uniforme e números de norma sem quebra.
+
+- Página Direito do Consumidor: introdução do fluxo de reclamação reescrita em tom informativo, sem verbos no imperativo.
+- Ajuste de precisão no fluxo de reclamação: “o pedido pode ser registrado” em vez de “é registrado”.
+- Página Participação Pública: subtítulo da seção de instrumentos substituído pela formulação informativa escolhida pelo usuário.
+- Subtítulo do card Consulta Pública alterado para “Contribuições para o aperfeiçoamento de propostas”.
+- Recorte territorial: barras dos municípios menores ganharam altura visual suavizada, preservando ordem, percentuais reais e espaço reservado ao mapa.
+- Recorte territorial: barras afinadas e elevadas, com discreto aumento adicional da barra principal.
+- Recorte territorial: barra de Teresina ampliada com maior área vertical reservada ao gráfico, sem sobrepor rótulos.
+- Recorte territorial: Teresina passa a ocupar altura máxima de referência e demais barras seguem proporção visual suavizada; mapa e interações preservados.
+- Correção do recorte territorial: restaurada a altura da seção; barras elevadas dentro da área existente, sem deslocar o mapa.
+- Rótulos “Panorama das reclamações” e “Recorte territorial” padronizados na mesma fonte, peso, espaçamento e tamanho maior.
+- Teste visual no recorte territorial: mapa centralizado sob o card direito e barras alinhadas à largura do card esquerdo, sem acrescentar card à seção. CSS anterior guardado para reversão.
+- Recorte territorial: mapa do Piauí ampliado proporcionalmente na coluna direita, com respiro antes da legenda inferior.
+- Mapa territorial ampliado dentro da seção original, com retirada do espaço extra criado abaixo; anel do panorama deslocado levemente para a esquerda e para cima.
+- Recorte territorial: mapa deslocado discretamente para baixo, sem alteração da seção ou das barras.
+- Recorte territorial: espaçamento horizontal entre barras discretamente ampliado; título da seção preservado.
+- Recorte territorial compactado: mapa redimensionado sem distorção, barras e espaços verticais reduzidos proporcionalmente, mantendo duas colunas e título.
+
+
+- Recorte territorial: alturas das barras menores ajustadas para representar melhor a diferença em relação a Teresina, sem alterar mapa, valores ou interações.
+
+- Recorte territorial: município selecionado no mapa cresce mais e ganha sombra azul mais forte após o clique na barra.
+
+- Recorte territorial: seleção do município agora o eleva como peça do mapa, com encaixe claro, ampliação e sombra.
+- Título do recorte territorial alinhado ao tamanho dos títulos dos painéis da seção anterior.
+
+- Recorte territorial: barras dos municípios com percentuais menores rebaixadas gradualmente para refletir melhor a diferença em relação à primeira, sem alterar mapa ou espaçamento.
+
+- Teste do recorte territorial: seção mais compacta, mapa proporcionalmente menor e centralizado na coluna direita; barras mantidas na coluna esquerda e legenda abaixo das imagens.
+
+- Etapas da reclamação: animação acionada ao entrar na seção por qualquer sentido e cards exibidos sem espera inicial.
+- Recorte territorial: barras, mapa e legenda aproximados verticalmente, reduzindo a altura efetiva da seção sem sobreposição.
+
+- Recorte territorial: mapa do Piauí ligeiramente ampliado sem distorção, espaçamento discreto entre as barras e alturas dos municípios após Parnaíba proporcionais ao volume de Parnaíba (6,0%). Mantida a altura da seção.
+- Sequência Como proceder: animação começa ao entrar na área dos cards, com subida visível de cada degrau e intervalos perceptíveis; reinicia quando a área sai e volta à tela.
+- Corrigida regressão das barras municipais: a altura calculada é aplicada diretamente em cada barra, restaurando colunas e posições dos valores.
+- Recorte territorial: legenda aproximada das barras e mapa do Piauí ligeiramente ampliado com proporção preservada e folga antes da legenda.
+- Mapa territorial levemente mais largo e 5 px mais baixo, sem alterar a altura da seção ou a proporção da imagem.
+- Conexão e Acesso à Rede: textos de apoio acima e abaixo dos cards de tipos de pedido padronizados em 16 px, com a mesma entrelinha.
+
+- Tipos de pedido de acesso: removida a instrução sobre setas e arraste; setas mantidas à direita. Introdução, descrição dos cinco pedidos e transição final condensadas para reduzir a poluição visual, sem alterar bases normativas.
+- Removida a frase de transição após os cards de tipos de pedido de acesso; o tópico seguinte já explica os percursos de distribuição e transmissão.
+- Subtítulo de abertura de Conexão e Acesso à Rede alinhado ao texto da home: “Regras e procedimentos para conexão à rede.”
+- Setas de navegação dos tipos de pedido de acesso: fundo azul permanente e azul mais claro ao passar o cursor.
+- Revertido o teste de fundo azul permanente nas setas; restaurado o visual anterior a pedido do usuário.
+- Sombra dos cards de tipos de pedido de acesso suavizada e espaço inferior da seção reduzido, sem alterar conteúdo e dimensões dos cards.
+
+- Geração Distribuída: degrau 04 da visão geral passou a explicar GD I, GD II e GD III e a progressão anual da parcela Fio B cobrada na GD II (2023–2028).
+
+- Comercialização de Energia: padronizado o tamanho dos títulos das quatro seções editoriais, reduzindo especialmente “Mercado regulado e mercado livre”; ajuste também para telas menores.
+
+- Comercialização de Energia: reduzidos os espaços verticais entre o contexto, a visão geral e a abertura do mercado, sem alterar o conteúdo das seções.
+- Comercialização de Energia: nomes de ACR e ACL promovidos a títulos principais; frases de apoio em escala menor.
+- Comercialização de Energia: siglas ACR e ACL alinhadas ao canto superior direito dos painéis.
+- Macrotema renomeado para “Arquitetura institucional do setor elétrico” na página específica, navegação, cards e visualizações da home, mapa regulatório, acervo e registros normativos. Mantidos os endereços e identificadores do tema.
+- Corrigida a linha do tempo e a tabela de Arquitetura institucional: scripts e CSV passam a usar a mesma versão de cache após a renomeação do tema, evitando marcos vazios no navegador.
+- Geração Distribuída: título “Modalidades de compensação” reduzido ao mesmo tamanho dos demais títulos de seção, sem alterar a disposição do conteúdo.
+- Geração Distribuída: degrau da transição tarifária reescrito para explicar o enquadramento GD I, II e III e o aumento gradual do Fio B por ano.
+- Geração Distribuída: referências aos arts. 26 e 27 da Lei nº 14.300/2022 incluídas junto às regras de GD I, II e III.
+- Geração Distribuída: os cinco degraus da visão geral agora indicam os dispositivos da Lei nº 14.300/2022; a transição tarifária foi resumida sem anos e percentuais.
+
+- Planejamento energético: painel informativo do fluxo institucional posicionado dentro da seção, ao lado do diagrama, sem cobrir o título ou a frase introdutória.

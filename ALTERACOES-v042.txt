@@ -1,0 +1,2 @@
+v042
+Base normativa e acesso movidos ao verso; frente menor com apresentação. Giro introdutório sequencial de 1,6 segundo, com breve pausa no verso. Hover revela, clique fixa, novo clique retorna. Controles por teclado e movimento reduzido.

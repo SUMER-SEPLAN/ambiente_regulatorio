@@ -1,0 +1,1 @@
+Visão geral da comercialização: dois parágrafos substituídos por uma frase de apresentação da comparação ACR/ACL. Cards aproximados com margem de 28px. Conteúdo dos cards e funcionalidades preservados.

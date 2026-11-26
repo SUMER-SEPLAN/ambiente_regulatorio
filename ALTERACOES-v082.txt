@@ -1,0 +1,1 @@
+Cards de acesso com linha fina após a descrição, rótulos mais destacados e normas em faixa azul suave. JavaScript e funcionalidades preservados.

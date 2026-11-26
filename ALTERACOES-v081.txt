@@ -1,0 +1,1 @@
+Teste reversível dos cards de tipos de acesso: blocos verticais, menos divisórias, numeração discreta e normas expansíveis. Carrossel e conteúdo mantidos. Retorno visual disponível na v080.

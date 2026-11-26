@@ -1,0 +1,14 @@
+/* Padrão único das tabelas específicas dos macrotemas. */
+body[data-macrotema] #tema-normas th:nth-child(1){width:10%}
+body[data-macrotema] #tema-normas th:nth-child(2){width:11%}
+body[data-macrotema] #tema-normas th:nth-child(3){width:23%}
+body[data-macrotema] #tema-normas th:nth-child(4){width:39%}
+body[data-macrotema] #tema-normas th:nth-child(5){width:9%}
+body[data-macrotema] #tema-normas th:nth-child(6){width:8%}
+body[data-macrotema] #tema-normas th:nth-child(2),
+body[data-macrotema] #tema-normas td:nth-child(2){white-space:nowrap;word-break:normal;overflow-wrap:normal;hyphens:none;-webkit-hyphens:none}
+body[data-macrotema] #tema-normas td:nth-child(3),
+body[data-macrotema] #tema-normas td:nth-child(4),
+body[data-macrotema] #tema-normas .theme-law-relation{text-align:justify;text-align-last:left;text-justify:inter-word;hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:normal}
+body[data-macrotema] #tema-normas .theme-law-relation{margin:13px 0 0;padding:2px 0 2px 12px;border:0;border-left:3px solid #78a9dc;border-radius:0;background:transparent;box-shadow:none;color:var(--ink);font-size:12.5px;line-height:1.55}
+body[data-macrotema] #tema-normas .theme-law-relation strong{color:var(--blue-900)}

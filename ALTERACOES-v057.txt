@@ -1,0 +1,2 @@
+v057
+Alterado somente cálculo da extensão angular das fatias, com distribuição linear dos percentuais e mínimo visual de 1,4 para acesso às pequenas parcelas. Altura, posição, cliques e funções preservados.

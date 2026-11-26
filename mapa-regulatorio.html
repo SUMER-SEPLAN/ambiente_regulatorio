@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="reference-shell.css?v=20260916-5">
     <link rel="stylesheet" href="brain-graph.css?v=20261015-6">
-    <link rel="stylesheet" href="brain-map.css?v=20261015-24">
+    <link rel="stylesheet" href="brain-map.css?v=v028-1">
     <title>Mapa regulatório interativo — Ambiente Regulatório de Energia</title>
   <link rel="stylesheet" href="mobile-overrides.css?v=20261021-1">
 </head>
@@ -43,34 +43,11 @@
     </header>
 
     <main id="conteudo">
-      <section class="brain-workspace-intro">
-        <div class="brain-workspace-container brain-workspace-intro__grid">
-          <div class="brain-workspace-intro__copy">
-            <p class="eyebrow"><span></span>Mapa regulatório</p>
-            <h1>Explore as conexões do acervo</h1>
-            <p class="brain-workspace-intro__lead">Veja como temas, normas e atos compartilhados se relacionam. Abra grupos, revele conexões e reorganize o mapa conforme a sua leitura.</p>
-          </div>
-          <div class="brain-workspace-guide" aria-label="Como usar o mapa">
-            <section class="brain-workspace-guide__group brain-workspace-guide__group--information" aria-labelledby="guide-information-title">
-              <h2 id="guide-information-title">Informações</h2>
-              <div class="brain-workspace-guide__cards">
-                <p class="brain-workspace-guide__collection"><strong>Acervo</strong><small id="brain-record-count">Carregando conexões…</small></p>
-                <p class="brain-workspace-guide__analysis"><span class="brain-analysis-card-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>Análise por tema</strong><small><button type="button" id="brain-analysis-trigger" aria-pressed="false">Comparar concentração regulatória <span aria-hidden="true">→</span></button></small></p>
-              </div>
-            </section>
-            <section class="brain-workspace-guide__group brain-workspace-guide__group--features" aria-labelledby="guide-features-title">
-              <h2 id="guide-features-title">Funcionalidades</h2>
-              <div class="brain-workspace-guide__cards">
-                <p><strong>Clique</strong><small>Abra ou recolha as normas diretas.</small></p>
-                <p><strong>Arraste</strong><small>Reposicione livremente um ponto.</small></p>
-                <p><strong>Dois cliques</strong><small>Mostre as conexões compartilhadas.</small></p>
-                <p><strong>Repouse o cursor</strong><small>Destaque uma relação temporariamente.</small></p>
-              </div>
-            </section>
-          </div>
-        </div>
-      </section>
-
+      <nav class="brain-explore-bar brain-workspace-container" aria-label="Explorar dados do acervo">
+        <button type="button" class="brain-explore-overview" id="brain-overview-trigger">Visão geral</button>
+        <div id="brain-record-count"></div>
+        <button type="button" id="brain-analysis-trigger" aria-pressed="false">Gráfico por tema</button>
+      </nav>
       <section id="mapa" class="brain-workspace-section" aria-labelledby="brain-title">
         <div class="brain-workspace-container">
           <div id="regulatory-brain" class="regulatory-brain regulatory-brain--page" aria-labelledby="brain-title" aria-describedby="brain-help">
@@ -97,19 +74,14 @@
                 <div id="brain-analysis-chart" class="brain-analysis__chart" role="group" aria-label="Gráfico de barras interativo com a quantidade de registros regulatórios por tema"></div>
                 <aside id="brain-analysis-popup" class="brain-analysis-popup" aria-live="polite" hidden></aside>
                 <aside class="brain-analysis__note">
-                  <strong>Como interpretar</strong>
                   <p>Uma concentração maior de registros pode indicar atenção regulatória mais intensa, maior complexidade institucional ou mais pontos de impacto naquele tema. A quantidade, isoladamente, não determina sua importância: ela oferece uma perspectiva comparativa para orientar a leitura do acervo.</p>
                 </aside>
               </section>
-              <p id="brain-help" class="sr-only">Clique uma vez em um tema para abrir ou recolher suas normas diretas. Arraste para posicioná-lo livremente. Clique duas vezes para mostrar ou recolher conexões compartilhadas. Repouse o cursor para destacar conexões temporariamente. Use o botão Reorganizar para retornar à visualização inicial.</p>
+              <p id="brain-help" class="sr-only">Clique uma vez em um tema para abrir ou recolher suas normas diretas. Arraste para posicioná-lo livremente. Repouse o cursor para destacar conexões temporariamente. Use o botão Reorganizar para retornar à visualização inicial.</p>
             </div>
             <div class="regulatory-brain__footer">
               <div id="brain-tooltip" class="regulatory-brain__tooltip" role="status" aria-live="polite"></div>
-              <div class="regulatory-brain__legend" aria-label="Legenda da rede">
-                <span><i class="regulatory-brain__key regulatory-brain__key--theme" aria-hidden="true"></i>Tema</span>
-                <span><i class="regulatory-brain__key regulatory-brain__key--law" aria-hidden="true"></i>Norma</span>
-                <span><i class="regulatory-brain__key regulatory-brain__key--shared" aria-hidden="true"></i>Ato compartilhado</span>
-              </div>
+
             </div>
           </div>
         </div>
@@ -119,9 +91,9 @@
     <footer class="brain-workspace-footer">
       <div class="brain-workspace-container"><span>Ambiente Regulatório de Energia — SEPLAN/SUMER</span><a href="index.html#catalogo">Consultar o catálogo de normas</a></div>
     </footer>
-    <script src="catalog-data.js?v=20261015-7" defer></script>
-    <script src="brain-graph.js?v=20261104-1" defer></script>
-    <script src="brain-page.js?v=20261104-1" defer></script>
-    <script src="nav-dropdown.js?v=20261104-1" defer></script>
+    <script src="catalog-data.js?v=v004-rename" defer></script>
+    <script src="brain-graph.js?v=v080" defer></script>
+    <script src="brain-page.js?v=v028-1" defer></script>
+    <script src="nav-dropdown.js?v=v004-rename" defer></script>
   </body>
 </html>

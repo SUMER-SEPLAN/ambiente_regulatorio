@@ -1,0 +1,1 @@
+Novo explorador de tipos de pedido: navegação lateral por tipo e painel amplo com informações em duas colunas e normas expansíveis. Conteúdo preservado. Versão anterior v082 preservada para retorno.

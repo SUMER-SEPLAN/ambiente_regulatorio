@@ -1,27 +1,22 @@
-AMBIENTE REGULATÓRIO DE ENERGIA
-Projeto completo e editável
+AMBIENTE REGULATÓRIO DE ENERGIA — v101
+Versão completa consolidada em 25/11/2026, com todas as alterações aprovadas até v101.
 
-COMO ABRIR
+ABRIR LOCALMENTE
+Site estático em HTML, CSS e JavaScript, sem dependências npm e sem etapa de compilação.
+Na pasta extraída, execute:
+  python3 -m http.server 8000
+Abra http://localhost:8000 no navegador. O servidor local é necessário para carregar os arquivos de dados.
 
-1. Extraia todo o conteúdo do arquivo ZIP, preservando a estrutura de pastas.
-2. Abra um terminal dentro da pasta "Ambiente Regulatorio".
-3. Inicie um servidor local com um dos comandos abaixo:
+EDITAR E COLABORAR
+index.html é a página inicial; macrotemas/ contém as páginas dos temas.
+CSS e JavaScript ficam na raiz; assets/ contém imagens; data/ contém o catálogo e os dados.
+Preserve a organização de pastas e os caminhos relativos. Os arquivos ALTERACOES-vNNN.txt registram a evolução.
+Esta entrega contém o carrossel original dos pedidos de acesso, os cards de participação com giro por clique, as buscas nas 11 tabelas de macrotemas e os últimos ajustes de textos e notas metodológicas.
 
-   Python 3:
-   python3 -m http.server 8017
+GITHUB
+Suba o conteúdo desta pasta para seu repositório. Para GitHub Pages, selecione a branch e a pasta raiz nas configurações de Pages. Não é necessário executar build.
+O pacote não inclui histórico Git nem credenciais. Outra pessoa pode clonar o repositório e trabalhar nos mesmos arquivos.
+.openai/hosting.json identifica o site Sites existente e não é necessário para GitHub Pages; não reutilize a identidade para criar outro site. A pasta dist de publicação não é necessária para a edição ou para o GitHub Pages e pode ser recriada copiando os arquivos estáticos quando usada a hospedagem Sites.
 
-   Windows com Python:
-   py -m http.server 8017
-
-4. Abra o navegador em:
-   http://localhost:8017/
-
-COMO EDITAR
-
-O projeto usa HTML, CSS e JavaScript sem dependências de compilação. Ele pode
-ser editado em qualquer editor de código. O arquivo index.html contém a página
-inicial; as páginas temáticas ficam em macrotemas/; os estilos e scripts estão
-na raiz; os dados do catálogo ficam em data/normas.csv.
-
-Observação: use um servidor local. Abrir o index.html diretamente pelo sistema
-de arquivos pode impedir o navegador de carregar o catálogo CSV.
+INTEGRIDADE
+MANIFESTO-SHA256.json e MANIFESTO-SHA256.txt registram as somas dos arquivos entregues, exceto dos próprios manifestos.

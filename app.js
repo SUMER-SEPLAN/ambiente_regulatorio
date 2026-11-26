@@ -1,6 +1,7 @@
 "use strict";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
+let chartTooltipPinned = false;
 const THEME_ICONS = {
   landmark: [["path", { d: "M4 20.5h16M5.5 18.5h13M6.5 9v9.5M10.2 9v9.5M13.8 9v9.5M17.5 9v9.5M4.5 9h15L12 3.5 4.5 9Z" }], ["circle", { cx: "12", cy: "6.4", r: ".7" }]],
   consumer: [["circle", { cx: "9", cy: "7.2", r: "3" }], ["path", { d: "M3.5 20.5v-1.4a5.5 5.5 0 0 1 11 0v1.4M16 5a2.7 2.7 0 0 1 0 5.4M16.8 14a5 5 0 0 1 3.7 4.8v1.7" }]],
@@ -379,26 +380,27 @@ function renderStats() {
     circle.setAttribute("tabindex", "0"); circle.setAttribute("role", "button"); circle.setAttribute("aria-label", `${item.name}: ${item.count} ${item.count === 1 ? "registro regulatório" : "registros regulatórios"}, ${percentage}% do acervo`);
     let button;
     const showTooltip = () => activateChartItem(circle, button, item, percentage, circle.style.stroke);
+    const pinTooltip = () => { chartTooltipPinned = true; showTooltip(); };
     circle.addEventListener("pointerenter", showTooltip); circle.addEventListener("focus", showTooltip);
     circle.addEventListener("pointerleave", hideChartTooltip); circle.addEventListener("blur", hideChartTooltip);
-    circle.addEventListener("click", () => selectThemeAndShow(item.name));
+    circle.addEventListener("click", pinTooltip);
     circle.addEventListener("keydown", (event) => {
       if (event.key !== "Enter" && event.key !== " ") return;
       event.preventDefault();
-      selectThemeAndShow(item.name);
+      pinTooltip();
     });
     segments.append(circle); start += portion;
 
     button = document.createElement("button");
     button.type = "button";
     button.className = "donut-legend__item";
-    button.setAttribute("aria-label", `${item.name}: ${item.count} ${item.count === 1 ? "registro regulatório" : "registros regulatórios"}, ${percentage}% do acervo. Filtrar o catálogo.`);
+    button.setAttribute("aria-label", `${item.name}: ${item.count} ${item.count === 1 ? "registro regulatório" : "registros regulatórios"}, ${percentage}% do acervo. Ver detalhes no gráfico.`);
     const swatch = document.createElement("span"); swatch.className = "donut-legend__swatch"; swatch.style.backgroundColor = color; swatch.setAttribute("aria-hidden", "true");
     const label = document.createElement("span"); label.className = "donut-legend__label"; label.textContent = item.name;
     button.append(swatch, label);
     button.addEventListener("pointerenter", showTooltip); button.addEventListener("focus", showTooltip);
     button.addEventListener("pointerleave", hideChartTooltip); button.addEventListener("blur", hideChartTooltip);
-    button.addEventListener("click", () => selectThemeAndShow(item.name));
+    button.addEventListener("click", pinTooltip);
     legend.append(button);
   });
   elements.donutChart.replaceChildren(segments);
@@ -597,7 +599,7 @@ function showChartTooltip(item, percentage, color) {
   elements.chartTooltip.replaceChildren();
   const compactTooltipThemes = new Set([
     "Transição Energética e Novas tecnologias",
-    "Arquitetura institucional e marco regulatório do setor elétrico",
+    "Arquitetura institucional do setor elétrico",
     "Politicas e Mecanismos de Inclusão Energética",
   ]);
   elements.chartTooltip.toggleAttribute("data-compact", compactTooltipThemes.has(item.name));
@@ -621,7 +623,9 @@ function activateChartItem(circle, button, item, percentage, color) {
   showChartTooltip(item, percentage, color);
 }
 
-function hideChartTooltip() {
+function hideChartTooltip(force = false) {
+  if (chartTooltipPinned && force !== true) return;
+  chartTooltipPinned = false;
   elements.chartTooltip.hidden = true;
   elements.donut.classList.remove("has-active");
   elements.donutChart.querySelectorAll(".donut__segment").forEach((segment) => segment.classList.remove("is-active"));
@@ -1029,11 +1033,22 @@ function bindInteractions() {
   }, true);
 
   document.querySelectorAll("[data-catalog-mode]").forEach((card) => card.addEventListener("click", () => showCatalogModeFromStatCard(card.dataset.catalogMode)));
-  elements.donutAllRecords.addEventListener("click", () => showCatalogMode("all-records"));
+  elements.donutAllRecords.addEventListener("click", () => {
+    chartTooltipPinned = true;
+    elements.donut.classList.remove("has-active");
+    elements.donutChart.querySelectorAll(".donut__segment").forEach((segment) => segment.classList.remove("is-active"));
+    elements.themeLegend.querySelectorAll(".donut-legend__item").forEach((item) => item.classList.remove("is-active"));
+    showChartTooltip({ name: "Acervo regulatório", count: state.laws.length }, 100, "#0b4a92");
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("#theme-donut, #theme-legend, #chart-tooltip")) return;
+    hideChartTooltip(true);
+  });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") hideChartTooltip(true); });
   elements.donut.addEventListener("pointerleave", hideChartTooltip);
   elements.donut.addEventListener("pointercancel", hideChartTooltip);
   document.addEventListener("pointermove", (event) => {
-    const isChartTarget = event.target instanceof Element && event.target.closest(".donut__segment, .donut-legend__item");
+    const isChartTarget = event.target instanceof Element && event.target.closest(".donut__segment, .donut-legend__item, .donut__center");
     if (!isChartTarget) hideChartTooltip();
   });
   window.addEventListener("scroll", () => { hideChartTooltip(); hideTimelineTooltip(); }, { passive: true });
@@ -1068,7 +1083,7 @@ function bindInteractions() {
 
 async function boot() {
   try {
-    state.laws = await loadLaws("data/normas.csv?v=20261029-6");
+    state.laws = await loadLaws("data/normas.csv?v=v004-rename");
     if (!state.laws.length) throw new Error("O catálogo não possui registros normativos.");
     populateFilters(); renderThemeCards(); renderStats(); renderResults(); bindInteractions(); setUpStatsAnimation(); setUpNavHighlight();
     if (window.initRegulatoryBrain) window.initRegulatoryBrain({ laws: state.laws, themes: THEMES, onLawClick: selectLawAndShow });

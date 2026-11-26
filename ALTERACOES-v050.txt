@@ -1,0 +1,2 @@
+v050
+Cor de fundo e borda dos três botões de acesso igual ao azul predominante extraído do símbolo ANEEL: #004d6b. Restante preservado.

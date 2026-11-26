@@ -1,0 +1,1 @@
+Replicada a barra aprovada nas 11 páginas de macrotemas, com busca local, filtros por tipo, competência e ano preenchidos a partir das normas de cada tema, resultados e limpeza conjunta. Estruturas e interações das tabelas preservadas.

@@ -1,0 +1,2 @@
+v056
+Observação do próprio gráfico, em vez da área inteira com texto; início quando 60% aparece fora da área do cabeçalho. Mantidos duração, geometria e interações.

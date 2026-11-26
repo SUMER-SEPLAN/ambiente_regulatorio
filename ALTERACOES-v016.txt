@@ -1,0 +1,3 @@
+Título da home alterado para setor elétrico.
+Mapa ampliado: removido bloco introdutório com informações; altura adaptada à janela para exibir o gráfico inteiro ao abrir.
+Preservadas interações do gráfico e alterações acumuladas até v015.

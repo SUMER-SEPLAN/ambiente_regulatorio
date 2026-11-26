@@ -1,0 +1,1 @@
+Todos os blocos dos pop-ups agora identificam Relação com o tema: seguido do nome completo do tema, inclusive atos compartilhados. Preservada apresentação azul.

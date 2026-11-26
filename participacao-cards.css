@@ -1,0 +1,44 @@
+.participacao-instruments .participacao-card--flip{display:block;min-height:0;padding:0;border:0;border-radius:16px;background:transparent;box-shadow:none;overflow:visible;perspective:1400px}
+.participacao-card--flip::before{display:none}
+.participacao-card__turn{display:grid;height:100%;transform-style:preserve-3d;transition:transform .65s ease-in-out}
+.participacao-card--flip.is-back-visible .participacao-card__turn{transform:rotateY(180deg)}
+.participacao-card__face{position:relative;grid-area:1/1;display:flex;flex-direction:column;gap:16px;min-width:0;padding:32px 24px 24px;border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:var(--shadow-sm);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;cursor:pointer}
+.participacao-card__face::before{position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--blue-700),#4e94de);content:''}
+.participacao-card__back{transform:rotateY(180deg)}
+.participacao-card__front>p{color:var(--muted);font-size:14px;line-height:1.67;text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none}
+.participacao-card__back .participacao-card__base{margin-top:8px;line-height:1.67;text-align:justify;hyphens:none;-webkit-hyphens:none}
+.participacao-card__back .participacao-button{width:100%;margin-top:auto}
+.participacao-card__flip{align-self:flex-start;margin-top:auto;padding:8px 0 0;border:0;background:none;color:var(--blue-700);font:inherit;font-size:13px;line-height:1.4;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.participacao-card__back .participacao-card__flip{margin-top:0}
+.participacao-card__flip:focus-visible{outline:2px solid #407fb7;outline-offset:4px;border-radius:3px}
+@media(max-width:750px){.participacao-card__face{padding:26px 20px 20px}}
+@media(prefers-reduced-motion:reduce){.participacao-card__turn{transition:none}}
+
+/* Verso compacto, centralizado e identificado institucionalmente. */
+.participacao-card__back{justify-content:center;gap:20px}
+.participacao-card__back .participacao-card__type{text-align:center;margin:0}
+.participacao-card__agency{margin:0;color:#526d88;font-size:12px;font-weight:700;letter-spacing:.12em;text-align:center}
+.participacao-card__back .participacao-card__base{margin:0}
+.participacao-card__back .participacao-button{margin-top:0}
+.participacao-card__return{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.participacao-card__return:focus-visible{position:static;width:auto;height:auto;clip-path:none;align-self:center}
+
+/* Marca em alta resolução, sem distorção e com proporção original. */
+img.participacao-card__agency{display:block;align-self:center;width:156px;max-width:55%;height:auto;object-fit:contain;margin:0 0 2px}
+
+.participacao-card__back .participacao-button{background:#004d6b;border-color:#004d6b}
+.participacao-card__back .participacao-button:hover{background:#004d6b;border-color:#004d6b}
+
+.participacao-card__back::before{background:#004d6b}
+.participacao-card__back .participacao-card__norm-link{color:#004d6b;text-decoration:underline;text-underline-offset:3px}
+.participacao-card__norm-link:focus-visible{outline:2px solid #004d6b;outline-offset:3px}
+
+.participacao-card__back .participacao-card__norm-link{text-decoration:none}
+.participacao-card__back .participacao-button{width:auto;max-width:100%;align-self:center;padding-inline:20px}
+.participacao-card--intro .participacao-card__turn{transform:rotateY(180deg)}
+
+/* Indicador discreto de troca de face, acionado somente por clique. */
+.participacao-card__face .participacao-card__flip{position:absolute;right:18px;bottom:16px;display:grid;place-items:center;width:32px;height:32px;margin:0;padding:6px;color:var(--blue-700);text-decoration:none;line-height:1}
+.participacao-card__back .participacao-card__flip{color:#004d6b;transform:rotate(180deg)}
+
+.participacao-card__front .participacao-card__flip{position:static;align-self:flex-end;margin-top:auto;flex-shrink:0}

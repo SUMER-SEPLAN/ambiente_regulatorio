@@ -1,0 +1,2 @@
+v039
+Indicação visual de interação no seletor Piauí/Brasil, mantendo formato, dimensões, cores e funcionalidade.

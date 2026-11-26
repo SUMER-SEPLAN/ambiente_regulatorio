@@ -1,0 +1,1 @@
+Unificada a posição dos pop-ups: lateral à bolinha selecionada em todos os modos do Brain, sem distância baseada no maior rótulo da coluna. Limites ajustados à área visível. Preservadas fixação e acesso à publicação.

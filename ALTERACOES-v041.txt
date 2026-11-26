@@ -1,0 +1,2 @@
+v041
+Duração de entrada dos quatro cards de Direito do Consumidor: 760 ms para 1060 ms. Sequência, posições e funcionalidades preservadas.

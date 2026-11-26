@@ -1,0 +1,9 @@
+v015 — Rodapé institucional
+- SUMER: Superintendência de Mineração e Energias Renováveis.
+- Removidas frase de efeito e coluna Transparência.
+- Layout reorganizado em identidade institucional, Navegação e Contato.
+- Endereço: Av. Miguel Rosa, 3190 — Centro (Sul), Teresina — PI, CEP 64001-490.
+- Atendimento: seg. a sex., 7h30 às 13h30. Telefone: (86) 3221-3145, conforme referência fornecida.
+- Endereço e horário confirmados em https://www.pi.gov.br/orgao/secretaria-de-estado-do-planejamento-seplan/
+- Mantidas as alterações acumuladas até v014.
+- Todos os balões do gráfico de reclamações: “[Tema] representam [percentual]% das reclamações apuradas na ANEEL.” Texto justificado, sem hifenização; preservadas posições e funcionalidades.

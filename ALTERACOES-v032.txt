@@ -1,0 +1,3 @@
+Participação pública: ARR adicionada após AIR, com título lateral sticky e texto rolante no padrão existente, links oficiais da ANEEL e base normativa do Decreto 10.411/2020.
+Comercialização: Visão comparativa substitui Visão geral; frase declarativa; margem entre título e frase reduzida para 8px.
+Fontes: https://www.gov.br/aneel/pt-br/assuntos/governanca-regulatoria/avaliacao-de-resultado-regulatorio-arr e https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/d10411.htm

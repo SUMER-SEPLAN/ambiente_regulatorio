@@ -1,0 +1,2 @@
+v046
+Maior peso visual da parcela predominante na rosca, mantendo visibilidade das menores e percentuais exatos. Proporção visual ajustada já informada na nota metodológica. Mantido brilho do centro v045. Demais funcionalidades preservadas.

@@ -1,0 +1,1 @@
+Rótulos de normas/instrumentos do Brain ampliado passam a texto nativo do navegador, sem rasterização pelo canvas. Mantidos fontes, cores, posicionamento, colisões e eventos do canvas. Coordenadas alinhadas aos pixels da tela; renderização recalculada após carregamento das fontes.

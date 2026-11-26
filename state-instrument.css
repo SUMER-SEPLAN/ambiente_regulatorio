@@ -1,0 +1,9 @@
+.state-instrument { min-height: 60vh; padding: 64px 0 72px; background: #f4f8ff; }
+.state-instrument h1 { color: var(--blue-900); font-size: clamp(36px, 5vw, 52px); line-height: 1.15; margin: 18px 0 12px; }
+.state-instrument__name { color: var(--muted); font-size: 20px; line-height: 1.6; max-width: 760px; }
+.state-instrument__status { max-width: 760px; padding: 28px 30px; margin: 32px 0 26px; border: 1px dashed rgba(242,166,90,.55); border-radius: 16px; background: #fff7ed; }
+.state-instrument__status h2 { color: #9a3412; font-size: 24px; margin-bottom: 12px; }
+.state-instrument__status p { color: var(--muted); font-size: 16px; line-height: 1.7; }
+.state-instrument__back { color: var(--blue-700); font-size: 16px; font-weight: 700; text-underline-offset: 4px; }
+.state-instrument__back:focus-visible { outline: 3px solid var(--blue-300); outline-offset: 4px; }
+@media (max-width: 760px) { .state-instrument { padding-block: 40px; } .state-instrument__status { padding: 24px 20px; } }

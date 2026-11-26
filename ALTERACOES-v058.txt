@@ -1,0 +1,2 @@
+v058
+Estado de espera oculta apenas as fatias até o disparo da animação; mapa central e espaço preservados. Preferência por movimento reduzido mantém gráfico visível. Sem mudanças de altura, proporção ou interações.

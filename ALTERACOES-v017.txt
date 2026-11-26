@@ -1,0 +1,3 @@
+Mapa ampliado: armazenada composição inicial estabilizada. Reorganizar restaura posições exatas, escala inicial e todas as conexões, sem simulação intermediária.
+Mantidas alterações anteriores.
+Barra compacta de navegação: Visão geral, Acervo por tema, Normas, Atos compartilhados, Instrumentos setoriais e Gráfico por tema. Preservados os modos detalhados e o gráfico comparativo.

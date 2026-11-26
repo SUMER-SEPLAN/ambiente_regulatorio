@@ -1,0 +1,1 @@
+Removida a ação de clique duplo na visão geral do mapa expandido. Clique único e reorganização preservados; textos de ajuda ajustados. Home e outras abas preservadas.

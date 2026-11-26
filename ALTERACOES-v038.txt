@@ -1,0 +1,2 @@
+v038
+Removidos apenas três quadros de referência na Participação Pública. Seções com altura automática ajustam-se ao conteúdo restante. RPO, textos explicativos, links e funcionalidades preservados.

@@ -1,0 +1,1 @@
+Adicionada busca local compacta e filtro por tipo de ato apenas à tabela de Direito do Consumidor, incluindo relação com o tema, contagem, estado sem resultados e limpar filtros.

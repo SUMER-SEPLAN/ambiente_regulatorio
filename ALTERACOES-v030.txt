@@ -1,0 +1,1 @@
+Correção exclusiva das prévias MME e Agentes na arquitetura institucional. Escolha de área livre dentro do organograma a partir dos retângulos reais dos quadros, adaptando largura apenas quando necessário. Nenhuma alteração na posição do fluxograma nem no modo fixado por clique.

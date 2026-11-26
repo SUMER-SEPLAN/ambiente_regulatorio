@@ -1,0 +1,2 @@
+Barras municipais deslocadas para baixo, levemente mais largas e espaçadas. Tamanho e posição do mapa preservados.
+Legenda aproximada da base dos gráficos.

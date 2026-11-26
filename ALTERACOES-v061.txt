@@ -1,0 +1,1 @@
+Giro inicial dos cards de participação adiado: começa quando o topo dos cards chega ao meio da tela. Demais comportamentos e ajustes anteriores preservados.

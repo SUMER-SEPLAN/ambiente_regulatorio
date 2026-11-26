@@ -1,0 +1,1 @@
+Participação pública: sequência visual contínua com padrão existente branco/azul suave: comparativo branco, RPOs suave, AIR branco, ARR suave, consultas MME branco, normas relacionadas suave. Apenas classes de fundo alteradas; preservados layout, espaçamentos, estrutura sticky, texto e funcionalidades.

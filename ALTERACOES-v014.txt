@@ -1,0 +1,6 @@
+1. Removido Nota: do texto explicativo, com inicial maiúscula em Um mesmo ato.
+2. Clique e ativação por teclado dos segmentos e da legenda mostram somente o pop-up.
+3. Centro do anel mostra resumo do acervo sem navegar ao catálogo.
+4. Pop-up permanece após clique e fecha por Esc ou clique fora.
+5. Instrução e rótulos acessíveis ajustados para a nova interação.
+6. Conferida permanência na seção numeros e funcionamento do pop-up e de Esc no navegador.

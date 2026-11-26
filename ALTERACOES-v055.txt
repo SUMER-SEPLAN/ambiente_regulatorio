@@ -1,0 +1,2 @@
+v055
+Hover e cliques bloqueados apenas durante a apresentação completa. Liberação após o último cartão concluir. Retorno ao topo da seção reinicia apresentação e limpa fixações anteriores. Mantidos tempos e demais estilos.

@@ -1,0 +1,1 @@
+Correção restrita à prévia por hover do organograma institucional: posição vertical limitada ao workspace durante rolagem e redimensionamento. Estilos temporários removidos ao fixar por clique ou fechar. Preservados posição do gráfico, deslocamento lateral por clique e planejamento energético.

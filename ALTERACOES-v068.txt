@@ -1,0 +1,1 @@
+Base das barras municipais elevada em 24px para alinhar ao limite visível inferior do mapa. Mapa preservado.

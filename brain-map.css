@@ -249,3 +249,77 @@
   .brain-analysis-popup { width: min(286px, calc(100% - 20px)); }
   .brain-workspace-footer > div { align-items: flex-start; flex-direction: column; }
 }
+
+/* v004: cabeçalho enxuto e rodapé apenas com a informação dinâmica. */
+.brain-workspace-intro__grid{grid-template-columns:minmax(0,1.1fr) minmax(390px,.9fr)}
+.brain-workspace-guide{grid-template-columns:1fr}
+.regulatory-brain--page .regulatory-brain__footer{grid-template-columns:1fr;min-height:54px;padding:10px 22px}
+@media(max-width:900px){.brain-workspace-intro__grid{grid-template-columns:1fr}}
+
+/* A visualização ampliada abre inteira na área disponível da janela. */
+.brain-workspace-page .brain-workspace-section { padding: 12px 0; }
+.brain-workspace-page .regulatory-brain--page {
+  --brain-page-height: calc(100dvh - 154px);
+  min-height: 0;
+}
+.brain-workspace-page .regulatory-brain--page .regulatory-brain__footer { min-height: 54px; }
+
+/* Atalhos das visualizações detalhadas, sem painel introdutório. */
+.brain-explore-bar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:12px 4px 0; }
+.brain-explore-bar #brain-record-count { flex:1; }
+.brain-explore-bar .brain-collection-filters { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+.brain-explore-bar button, .brain-explore-bar .brain-collection-filters button { width:auto; padding:9px 13px; border:1px solid #c6d9ed; border-radius:8px; background:#fff; color:#164b80; font-size:13px; line-height:1.35; font-weight:600; cursor:pointer; text-align:center; }
+.brain-explore-bar .brain-collection-filters button::after { content:none; }
+.brain-explore-bar button:hover, .brain-explore-bar button[aria-pressed="true"] { background:#e8f2fc; border-color:#659bd1; color:#0b4a92; transform:none; }
+.brain-explore-bar button:focus-visible { outline:3px solid #79aee0; outline-offset:2px; }
+.brain-explore-bar + .brain-workspace-section .regulatory-brain--page { --brain-page-height:calc(100dvh - 208px); }
+@media(max-width:750px) { .brain-explore-bar { gap:6px; } .brain-explore-bar #brain-record-count { flex-basis:100%; order:2; } .brain-explore-bar .brain-collection-filters { gap:6px; } .brain-explore-bar + .brain-workspace-section .regulatory-brain--page { --brain-page-height:max(360px,calc(100dvh - 280px)); } }
+
+/* v018: margens inferiores e acesso às listas do gráfico. */
+.brain-workspace-footer > .brain-workspace-container { width:min(100% - 64px, 1200px); }
+.brain-analysis__track { border:0; padding:0; cursor:pointer; }
+.brain-analysis__track:focus-visible { outline:3px solid #79aee0; outline-offset:4px; }
+.brain-analysis-popup__list { overflow-y:scroll; scrollbar-gutter:stable; scrollbar-width:thin; scrollbar-color:#6c99c4 #e7eff7; }
+.brain-analysis-popup__list::-webkit-scrollbar { width:8px; display:block; }
+.brain-analysis-popup__list::-webkit-scrollbar-track { background:#e7eff7; border-radius:8px; }
+.brain-analysis-popup__list::-webkit-scrollbar-thumb { background:#6c99c4; border:2px solid #e7eff7; border-radius:8px; }
+
+.brain-analysis-popup__scroller { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+.brain-analysis-popup__scroller.has-scrollbar { grid-template-columns:minmax(0,1fr) 10px; }
+.brain-analysis-popup__scroller .brain-analysis-popup__list { scrollbar-width:none; padding-right:0; }
+.brain-analysis-popup__scroller .brain-analysis-popup__list::-webkit-scrollbar { display:none; }
+.brain-analysis-popup__scrollbar { appearance:none; -webkit-appearance:none; writing-mode:vertical-lr; direction:ltr; width:10px; height:158px; margin:8px 0 0; background:#e3edf7; border-radius:8px; cursor:pointer; }
+.brain-analysis-popup__scrollbar::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:8px; height:30px; border-radius:6px; background:#638eb8; }
+.brain-analysis-popup__scrollbar::-moz-range-thumb { width:8px; height:30px; border:0; border-radius:6px; background:#638eb8; }
+.brain-analysis-popup__scrollbar[hidden] { display:none; }
+
+.regulatory-brain__shared-popup[data-pinned="true"] { pointer-events:auto; }
+.regulatory-brain__shared-popup small a { color:#0b956b; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.regulatory-brain__shared-popup small a:focus-visible { outline:3px solid #79aee0; outline-offset:3px; }
+
+/* Indicador discreto de acesso à publicação oficial. */
+.regulatory-brain__shared-popup small a { display:flex; align-items:center; justify-content:space-between; gap:18px; width:100%; }
+.regulatory-brain__shared-popup small a::after { content:"↗"; flex:0 0 auto; font-size:18px; line-height:1; font-weight:500; text-decoration:none; }
+
+/* v021: leitura direta e hierarquia mais clara nos cards. */
+.regulatory-brain__shared-popup-heading p { color:#294b6d; font-weight:500; }
+.regulatory-brain__shared-popup-relations { margin-top:14px; }
+.regulatory-brain__shared-popup-relations p { text-align:justify; hyphens:none; -webkit-hyphens:none; }
+.regulatory-brain__shared-popup small a::after { font-size:12px; font-weight:400; opacity:.85; }
+
+.regulatory-brain__law-label-layer { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; }
+.regulatory-brain__law-label { position:absolute; box-sizing:border-box; white-space:nowrap; color:#f1fbff; background:rgba(46,91,137,.9); text-shadow:none; pointer-events:none; }
+.regulatory-brain__law-label[hidden] { display:none; }
+.regulatory-brain--page.is-analysis-open .regulatory-brain__law-label-layer { display:none; }
+
+.regulatory-brain__vector-graph { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; pointer-events:none; z-index:1; }
+.regulatory-brain--page.is-analysis-open .regulatory-brain__vector-graph { display:none !important; }
+
+/* v028: temas nítidos, lista ordenada e fechamento explícito. */
+.regulatory-brain__theme-label { background:transparent; color:#173d67; }
+.brain-analysis-popup header { padding-right:26px; }
+.brain-analysis-popup__close { position:absolute; top:8px; right:8px; width:26px; height:26px; padding:0; border:0; border-radius:6px; background:transparent; color:#355c82; font-size:21px; line-height:26px; cursor:pointer; }
+.brain-analysis-popup__close:hover { background:#eaf3fb; color:#0b4a92; }
+.brain-analysis-popup__close:focus-visible { outline:2px solid #79aee0; outline-offset:2px; }
+.brain-analysis__note { padding:11px 16px; }
+.brain-analysis__note p { margin:0; text-align:justify; hyphens:none; -webkit-hyphens:none; }

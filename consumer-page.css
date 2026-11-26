@@ -21,7 +21,7 @@ body[data-macrotema="Direito do Consumidor de Energia"] main .consumer-intro .co
 .complaint-path__heading h2 { max-width: 1100px; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -.02em; }
 .consumer-intro__prose > p:not(.eyebrow) { color: var(--muted); font-size: 16px; line-height: 1.75; text-align: justify; text-align-last: left; text-justify: inter-word; hyphens: none; -webkit-hyphens: none; word-break: normal; overflow-wrap: normal; }
 .consumer-intro__prose > p + p { margin-top: 17px; }
-.consumer-intro__prose .consumer-intro__lead { color: #445f7c; font-weight: 500; }
+.consumer-intro__prose .consumer-intro__lead { color: var(--muted); font-weight: 400; }
 
 .complaints__heading { display: block; }
 .complaints__heading > div:first-child { max-width: none; }
@@ -124,27 +124,27 @@ body[data-macrotema="Direito do Consumidor de Energia"] main .consumer-intro .co
 .complaints-analysis__caution strong { color: #496985; }
 .complaints-analysis__territorial-mark { display: flex; align-items: flex-start; gap: 16px; }
 .complaints-analysis__territorial-mark p { margin: 2px 0 0; color: #7790a8; font-size: 11px; white-space: nowrap; }
-.complaints-analysis__territorial-mark img { width: 52px; height: 68px; object-fit: contain; opacity: .78; }
+.complaints-analysis__territorial-mark :is(img,svg) { width: 52px; height: 68px; object-fit: contain; opacity: .78; }
 .complaints-analysis__panel header .complaints-analysis__period { flex: 0 0 auto; align-self: flex-start; margin: 3px 2px 0 auto; color: #7790a8; font-size: 11px; line-height: 1.2; white-space: nowrap; }
 .complaints-analysis__panel--territorial { position: relative; padding-bottom: 24px; }
 .complaints-analysis__panel--territorial header { min-height: 56px; padding-right: clamp(300px, 26vw, 380px); }
 .complaints-analysis__territorial-mark--featured { position: absolute; top: 38px; right: clamp(16px, 3vw, 42px); flex-direction: column; align-items: center; gap: 6px; }
 .complaints-analysis__territorial-mark--featured p { order: 2; margin: 0; }
-.complaints-analysis__territorial-mark--featured img { order: 1; width: clamp(300px, 18vw, 360px); height: auto; aspect-ratio: 520 / 760; opacity: 1; }
+.complaints-analysis__territorial-mark--featured :is(img,svg) { order: 1; width: clamp(300px, 18vw, 360px); height: auto; aspect-ratio: 520 / 760; opacity: 1; }
 .complaints-analysis__panel--territorial .complaints-analysis__caution { margin-top: 18px; }
 .complaints-analysis__municipal { display: grid; width: calc(100% - clamp(245px, 23vw, 315px)); grid-template-columns: repeat(10, minmax(48px, 1fr)); gap: clamp(5px, .7vw, 10px); align-items: end; margin: clamp(104px, 8vw, 174px) 0 0; padding: 0 4px 8px; list-style: none; }
 .complaints-analysis__municipal li { display: grid; min-width: 0; grid-template-rows: 250px 58px; gap: 4px; align-items: end; text-align: center; }
 .complaints-analysis__municipal i { position: relative; display: flex; height: 250px; align-items: end; justify-content: center; overflow: visible; border-bottom: 1px solid #d6e2ed; }
-.complaints-analysis__municipal i b { display: block; width: min(46px, 72%); height: var(--municipal-bar-height); flex: 0 0 auto; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #1768bd, #76aee2); }
+.complaints-analysis__municipal i b { display: block; width: min(38px, 64%); height: var(--municipal-bar-height); flex: 0 0 auto; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #1768bd, #76aee2); }
 .complaints-analysis__municipal em { position: absolute; bottom: calc(var(--municipal-bar-height) + 24px); left: 50%; color: #456783; font-size: 11.5px; font-style: normal; font-weight: 800; transform: translateX(-50%); white-space: nowrap; }
 .complaints-analysis__municipal strong { align-self: center; justify-self: center; color: #345776; font-size: 11px; line-height: 1.15; text-align: left; transform: translateY(2px) rotate(-38deg); transform-origin: center; white-space: nowrap; }
 .complaints-analysis__municipal i span { position: absolute; bottom: calc(var(--municipal-bar-height) + 8px); left: 50%; color: #6d8499; font-size: 10.5px; font-weight: 700; transform: translateX(-50%); white-space: nowrap; }
-.complaints-analysis__municipal-scale-6 { --municipal-bar-height: 13px; }
-.complaints-analysis__municipal-scale-7 { --municipal-bar-height: 15px; }
-.complaints-analysis__municipal-scale-8 { --municipal-bar-height: 17px; }
-.complaints-analysis__municipal-scale-10 { --municipal-bar-height: 22px; }
-.complaints-analysis__municipal-scale-23 { --municipal-bar-height: 49px; }
-.complaints-analysis__municipal-scale-100 { --municipal-bar-height: 215px; }
+.complaints-analysis__municipal-scale-6 { --municipal-bar-height: 84px; }
+.complaints-analysis__municipal-scale-7 { --municipal-bar-height: 89px; }
+.complaints-analysis__municipal-scale-8 { --municipal-bar-height: 94px; }
+.complaints-analysis__municipal-scale-10 { --municipal-bar-height: 100px; }
+.complaints-analysis__municipal-scale-23 { --municipal-bar-height: 132px; }
+.complaints-analysis__municipal-scale-100 { --municipal-bar-height: 275px; }
 .complaints-analysis__months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; min-height: 220px; align-items: end; padding: 10px 4px 0; }
 .complaints-analysis__months > span { display: grid; grid-template-rows: 22px 150px 20px; gap: 5px; align-items: end; text-align: center; }
 .complaints-analysis__months em { color: #456783; font-size: 11.5px; font-style: normal; font-weight: 700; }
@@ -183,8 +183,10 @@ body[data-macrotema="Direito do Consumidor de Energia"] main .consumer-intro .co
 .consumer-rights__tabs button { display: grid; min-height: 68px; grid-template-columns: 38px 1fr; gap: 14px; align-items: center; padding: 13px 17px; border: 1px solid #d7e3ef; border-radius: 15px; background: #fff; color: #4a6581; font: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; transition: transform 160ms ease, border-color 160ms ease, color 160ms ease, background 160ms ease; }
 .consumer-rights__tabs button span { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #edf4fb; color: #3177bb; font-size: 11px; }
 .consumer-rights__tabs button:hover { border-color: #aac7e3; transform: translateX(3px); }
-.consumer-rights__tabs button.is-active { border-color: var(--consumer-navy); background: var(--consumer-navy); color: #fff; box-shadow: 0 12px 28px rgba(9, 47, 96, .16); }
-.consumer-rights__tabs button.is-active span { background: rgba(255, 255, 255, .14); color: #fff; }
+.consumer-rights__tabs button.is-active,
+.consumer-rights__tabs button:hover { border-color: var(--consumer-navy); background: var(--consumer-navy); color: #fff; box-shadow: 0 12px 28px rgba(9, 47, 96, .16); }
+.consumer-rights__tabs button.is-active span,
+.consumer-rights__tabs button:hover span { background: rgba(255, 255, 255, .14); color: #fff; }
 .consumer-rights__tabs button:focus-visible { outline: 3px solid #85b5e3; outline-offset: 2px; }
 .consumer-rights__panel { min-height: 460px; padding: clamp(28px, 4vw, 52px); border: 1px solid #cbddec; border-radius: 22px; background: linear-gradient(145deg, #fff 55%, #f2f7fc); box-shadow: 0 16px 40px rgba(8, 47, 96, .07); }
 .consumer-rights__panel-kicker { color: #1768bd; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .11em; }
@@ -216,15 +218,15 @@ body[data-macrotema="Direito do Consumidor de Energia"] main .consumer-intro .co
 .complaint-path__tip strong { font-size: 14px; }
 .complaint-path__tip span { color: #496985; font-size: 13px; line-height: 1.55; }
 .complaint-path.is-sequence-enhanced .complaint-path__tip,
-.complaint-path.is-sequence-enhanced .complaint-path__steps li { opacity: 0; transform: translateY(calc(var(--step-rise, 0px) + 18px)); }
+.complaint-path.is-sequence-enhanced .complaint-path__steps li { opacity: 0; transform: translateY(calc(var(--step-rise, 0px) + 48px)); }
 .complaint-path.is-sequence-enhanced .complaint-path__steps::before { transform: scaleX(0); }
-.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__tip { animation: complaint-step-in 800ms cubic-bezier(.22, 1, .36, 1) 2500ms both; }
-.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps::before { animation: complaint-line-in 2400ms cubic-bezier(.22, 1, .36, 1) 180ms both; }
-.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps li { animation: complaint-step-in 900ms cubic-bezier(.22, 1, .36, 1) both; }
-.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps li:nth-child(1) { animation-delay: 250ms; }
-.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps li:nth-child(2) { animation-delay: 800ms; }
-.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps li:nth-child(3) { animation-delay: 1350ms; }
-.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps li:nth-child(4) { animation-delay: 1900ms; }
+.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__tip { animation: complaint-step-in 700ms cubic-bezier(.22, 1, .36, 1) 1150ms both; }
+.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps::before { animation: complaint-line-in 1500ms cubic-bezier(.22, 1, .36, 1) 100ms both; }
+.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps li { animation: complaint-step-in 1060ms cubic-bezier(.22, 1, .36, 1) both; }
+.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps li:nth-child(1) { animation-delay: 0ms; }
+.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps li:nth-child(2) { animation-delay: 260ms; }
+.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps li:nth-child(3) { animation-delay: 520ms; }
+.complaint-path.is-sequence-enhanced.is-sequence-active .complaint-path__steps li:nth-child(4) { animation-delay: 780ms; }
 .service-channels { border-bottom: 1px solid #dfe8f1; background: #fff; }
 .service-access__heading { display: block; margin-bottom: 30px; }
 .service-access__heading .eyebrow { margin-bottom: 10px; }
@@ -242,7 +244,7 @@ body[data-macrotema="Direito do Consumidor de Energia"] main .consumer-intro .co
 .service-access__item small { color: #62778c; font-size: 12.5px; line-height: 1.5; }
 .service-access__item b { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid #d9e5f1; border-radius: 50%; color: #2b6cac; font-size: 12px; }
 
-@keyframes complaint-step-in { from { opacity: 0; transform: translateY(calc(var(--step-rise, 0px) + 18px)); } to { opacity: 1; transform: translateY(var(--step-rise, 0px)); } }
+@keyframes complaint-step-in { from { opacity: 0; transform: translateY(calc(var(--step-rise, 0px) + 48px)); } to { opacity: 1; transform: translateY(var(--step-rise, 0px)); } }
 @keyframes complaint-line-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 @media (min-width: 981px) {
@@ -310,7 +312,7 @@ body[data-macrotema="Direito do Consumidor de Energia"] main .consumer-intro .co
   .complaints-analysis__panel--territorial { overflow-x: auto; }
   .complaints-analysis__panel--territorial header { min-width: 720px; }
   .complaints-analysis__territorial-mark--featured { top: 18px; right: 20px; gap: 3px; }
-  .complaints-analysis__territorial-mark--featured img { width: 150px; height: 220px; }
+  .complaints-analysis__territorial-mark--featured :is(img,svg) { width: 150px; height: 220px; }
   .complaints-analysis__panel--territorial .complaints-analysis__caution { margin-top: 18px; }
   .complaints-analysis__municipal { width: auto; min-width: 720px; margin-top: 0; }
   .complaints-analysis__months { min-width: 620px; }
@@ -338,3 +340,450 @@ body[data-macrotema="Direito do Consumidor de Energia"] main .consumer-intro .co
   .complaint-path.is-sequence-enhanced .complaint-path__steps li { opacity: 1; transform: translateY(var(--step-rise, 0px)); animation: none; }
   .complaint-path.is-sequence-enhanced .complaint-path__steps::before { transform: none; animation: none; }
 }
+
+/* v003: leitura ampliada da evolução anual e áreas separadas no território. */
+.complaints-analysis__panel--annual .complaints-analysis__year-head,
+.complaints-analysis__panel--annual .complaints-analysis__year-row {
+  grid-template-columns: minmax(220px, 1.4fr) repeat(5, minmax(126px, 1fr));
+  min-width: 900px;
+  gap: 10px;
+}
+.complaints-analysis__panel--annual header { min-height: 0; margin-bottom: 28px; }
+.complaints-analysis__panel--annual .complaints-analysis__year-head { font-size: 14px; margin-bottom: 12px; }
+.complaints-analysis__panel--annual .complaints-analysis__year-head b small { font-size: 11px; gap: 8px; }
+.complaints-analysis__panel--annual .complaints-analysis__year-row strong { font-size: 15px; line-height: 1.4; }
+.complaints-analysis__panel--annual .complaints-analysis__year-cell { min-height: 56px; }
+.complaints-analysis__panel--annual .complaints-analysis__year-cell--pair { padding: 0 8px; column-gap: 12px; }
+.complaints-analysis__panel--annual .complaints-analysis__year-cell--pair i { font-size: 15px; }
+.complaints-analysis__panel--annual .complaints-analysis__year-head + .complaints-analysis__year-row .complaints-analysis__year-cell--pair { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 12px; }
+.complaints-analysis__panel--annual .complaints-analysis__year-row + .complaints-analysis__year-row { margin-top: 8px; }
+/* Estilo territorial original, com área reservada para o mapa. */
+@media (min-width: 761px) {
+  .complaints-analysis__panel--territorial .complaints-analysis__territorial-mark--featured {
+    right: 22px;
+  }
+  .complaints-analysis__panel--territorial .complaints-analysis__territorial-mark--featured :is(img,svg) {
+    width: clamp(260px, 23vw, 340px);
+  }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal {
+    width: calc(100% - 380px);
+  }
+}
+
+/* v003: linhas e pontos comparativos em painéis complementares. */
+.consumer-trend-panel header, .consumer-procedure-panel header { min-height: 60px; margin-bottom: 20px; }
+.consumer-theme-label { display: block; font-size: 13px; color: #465b70; margin-bottom: 7px; font-weight: 600; }
+.consumer-theme-select { width: 100%; padding: 12px; border: 1px solid #c9d9e8; border-radius: 8px; color: #0c3f78; background: white; font: inherit; font-size: 14px; }
+.consumer-chart-legend { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 18px 0; font-size: 13px; font-weight: 700; color: #0c3f78; }
+.consumer-chart-legend span:last-child { color: #407fb7; }
+.consumer-chart-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: currentColor; }
+.consumer-line-chart { overflow-x: auto; }
+.consumer-line-chart svg { display: block; width: 100%; min-width: 440px; }
+.consumer-chart-axis { fill: #536b82; font-size: 12px; font-family: inherit; }
+.consumer-chart-value { font-size: 12px; font-family: inherit; font-weight: 700; }
+.consumer-chart-value--pi { fill: #0c3f78; }
+.consumer-chart-value--br { fill: #407fb7; }
+.consumer-chart-note { margin-top: 18px; color: #59738d; font-size: 13px; line-height: 1.6; }
+.consumer-dot-chart { display: grid; gap: 12px; }
+.consumer-dot-row > div { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: baseline; }
+.consumer-dot-row strong { color: #345776; font-size: 13px; line-height: 1.4; }
+.consumer-dot-row span { display: flex; gap: 14px; font-size: 13px; }
+.consumer-dot-row b { color: #0c3f78; white-space: nowrap; }
+.consumer-dot-row b:last-child { color: #407fb7; }
+.consumer-dot-row svg { display: block; width: 100%; height: 24px; }
+.consumer-dot-scale { display: flex; justify-content: space-between; font-size: 12px; color: #59738d; margin-top: 5px; }
+@media (max-width: 1100px) { .complaints-analysis__grid:has(.consumer-trend-panel) { grid-template-columns: 1fr; } }
+
+/* Quadro de resultados com leitura direta, sem pontos ou caixas por célula. */
+.consumer-results-wrap { overflow-x: auto; }
+.consumer-results-table { width: 100%; border-collapse: collapse; }
+.consumer-results-table thead th { padding: 0 8px 14px; font-size: 14px; font-weight: 700; text-align: right; color: #0c3f78; }
+.consumer-results-table thead th:first-child { text-align: left; color: #536b82; }
+.consumer-results-table thead th:last-child { color: #407fb7; }
+.consumer-results-table tbody th { padding: 16px 8px; font-size: 14px; font-weight: 600; text-align: left; line-height: 1.4; color: #345776; }
+.consumer-results-table td { padding: 16px 8px; font-size: 13px; font-weight: 500; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: #0c3f78; }
+.consumer-results-table td:last-child { color: #407fb7; }
+.consumer-results-table tbody tr { border-top: 1px solid #e0e9f2; }
+@media (max-width: 600px) {
+  .consumer-results-table tbody th { font-size: 13px; }
+  .consumer-results-table td { font-size: 12px; padding-left: 6px; padding-right: 6px; }
+}
+
+
+/* Panorama integrado à seção e conectado ao gráfico de evolução. */
+.consumer-ranking { padding: 8px 0 16px; }
+.consumer-ranking header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 20px; }
+.consumer-ranking header small { color: #3177bb; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.consumer-ranking h3 { margin: 10px 0 0; color: var(--consumer-navy); font-size: clamp(20px,2vw,26px); line-height: 1.3; }
+.consumer-ranking-tabs { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px; border: 1px solid #d5e2ef; border-radius: 12px; background: #fff; }
+.consumer-ranking-tabs button { border: 0; border-radius: 8px; padding: 10px 15px; color: #46617c; background: transparent; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.consumer-ranking-tabs button[aria-pressed="true"] { background: #0c3f78; color: white; }
+.consumer-ranking-hint { margin: 14px 0 18px; color: #59738d; font-size: 14px; }
+/* Barras paralelas com ampliação explícita dos temas menos frequentes. */
+.consumer-ranking { background:#fff; border:1px solid #d5e2ef; border-radius:22px; padding:28px 32px 20px; }
+.consumer-pair-head, .consumer-pair-row { display:grid; grid-template-columns:minmax(180px,1fr) repeat(2,minmax(0,1fr)); gap:24px; align-items:center; }
+.consumer-pair-head { margin-top:24px; font-size:13px; color:#59738d; }
+.consumer-pair-head strong { color:#0c3f78; font-size:14px; }
+.consumer-pair-head strong:last-child { color:#407fb7; }
+.consumer-pair-row { min-height:43px; padding:8px 0; }
+.consumer-pair-topic { color:#345776; font-size:13px; font-weight:600; line-height:1.4; }
+.consumer-pair-value { display:flex; gap:12px; align-items:center; min-width:0; }
+.consumer-pair-value svg { width:100%; min-width:0; height:14px; }
+.consumer-pair-value b { min-width:52px; text-align:right; font-size:13px; font-weight:600; color:#0c3f78; font-variant-numeric:tabular-nums; }
+.consumer-pair-value--br b { color:#407fb7; }
+.consumer-pair-scale { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 20px; margin:14px 0 3px; color:#59738d; font-size:11px; }
+.consumer-pair-scale span { font-weight:600; }
+.consumer-pair-scale--detail { padding-top:14px; border-top:1px solid #dce7f2; color:#315f8b; }
+.consumer-ranking-footnote { margin:18px 0 0; color:#59738d; font-size:11px; line-height:1.5; }
+#evolucao-anual { scroll-margin-top:100px; }
+@media(max-width:700px) {
+ .consumer-ranking { padding:24px 20px 18px; }
+ .consumer-pair-head { grid-template-columns:1fr 1fr; }
+ .consumer-pair-head > span { display:none; }
+ .consumer-pair-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 16px; padding:10px 0; }
+ .consumer-pair-topic { grid-column:1 / -1; }
+ .consumer-pair-value { gap:6px; }
+ .consumer-pair-value b { font-size:12px; min-width:44px; }
+ .consumer-pair-value svg { height:12px; }
+}
+
+/* Área gráfica limpa; escalas reunidas na legenda. */
+.consumer-pair-head { margin-bottom: 14px; }
+.consumer-pair-divider { border-top: 1px solid #e3ebf3; margin: 8px 0; }
+
+
+/* O panorama integra a página, sem moldura de card. */
+.consumer-ranking { background:transparent; border:0; border-radius:0; box-shadow:none; padding:20px 0 32px; }
+.consumer-pair-head { margin-top:26px; }
+.consumer-pair-row { border-bottom:1px solid #dbe7f2; min-height:54px; }
+.consumer-pair-row:last-child { border-bottom:0; }
+
+/* Uma rosca de sete temas, com troca de território e mapa central. */
+.consumer-overview{display:grid;grid-template-columns:minmax(270px,.95fr) minmax(310px,1.05fr);gap:clamp(32px,6vw,100px);align-items:center;margin-top:26px}
+.consumer-overview__visual{position:relative;width:min(100%,430px);aspect-ratio:1;margin:auto;animation:consumer-donut-enter .65s ease both}
+.consumer-overview__visual.is-changing{animation:consumer-donut-enter .5s ease both}
+.consumer-overview__donut{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(12,63,120,.08))}
+.consumer-overview__slice{transition:stroke-width .25s ease,opacity .25s ease;stroke-linecap:butt}
+.consumer-overview__slice.is-active{stroke-width:62}
+.consumer-overview__center{position:absolute;inset:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:50%;background:#fff;color:#0c3f78;pointer-events:none}
+.consumer-overview__center img{display:block;width:46%;height:52%;object-fit:contain}
+.consumer-overview__center strong{font-size:clamp(12px,1.4vw,17px)}
+.consumer-overview__switch{display:inline-flex;gap:4px;padding:4px;border:1px solid #cbdbeb;border-radius:999px;background:#eaf2fa}
+.consumer-overview__switch button{border:0;border-radius:999px;background:transparent;color:#345776;padding:9px 21px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.consumer-overview__switch button[aria-pressed=true]{background:#0c3f78;color:#fff;box-shadow:0 3px 9px rgba(12,63,120,.17)}
+.consumer-overview__hint{margin:13px 0 16px;color:#5e7891;font-size:12px}
+.consumer-overview__topics{border-top:1px solid #cbddeb}
+.consumer-overview__topic{display:grid;grid-template-columns:13px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 5px;border:0;border-bottom:1px solid #dae6f0;background:transparent;color:#345776;text-align:left;font:inherit;font-size:13px;cursor:pointer}
+.consumer-overview__topic:hover,.consumer-overview__topic[aria-pressed=true]{background:#eaf3fb;color:#0c3f78}
+.consumer-overview__topic b{color:#0c3f78;font-size:13px;font-variant-numeric:tabular-nums}
+.consumer-overview__swatch{width:12px;height:12px;border-radius:3px}
+.consumer-overview__swatch--1{background:#0c3f78}.consumer-overview__swatch--2{background:#1761a7}.consumer-overview__swatch--3{background:#2775bd}.consumer-overview__swatch--4{background:#438fd0}.consumer-overview__swatch--5{background:#65a6db}.consumer-overview__swatch--6{background:#8cbce1}.consumer-overview__swatch--7{background:#afd5ea}
+@keyframes consumer-donut-enter{from{opacity:.25;transform:rotate(-8deg) scale(.96)}to{opacity:1;transform:rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.consumer-overview__visual,.consumer-overview__visual.is-changing{animation:none}.consumer-overview__slice{transition:none}}
+@media(max-width:750px){.consumer-overview{grid-template-columns:1fr;gap:16px}.consumer-overview__visual{max-width:350px}.consumer-overview__topic{font-size:12px}}
+
+/* Rotação da home: volta horária em 1,95 s, com a mesma desaceleração. */
+.consumer-overview__visual,.consumer-overview__visual.is-changing{animation:none}
+.consumer-overview__donut{transform-origin:center}
+.consumer-overview__visual.is-animated .consumer-overview__donut{animation:consumer-overview-turn 1.95s cubic-bezier(.14,.72,.12,1) both}
+.consumer-overview__slice{cursor:pointer;pointer-events:stroke;outline:none}
+.consumer-overview__visual.has-active .consumer-overview__slice{opacity:.35}
+.consumer-overview__visual.has-active .consumer-overview__slice.is-active{opacity:1;stroke-width:64;filter:drop-shadow(0 3px 4px rgba(12,63,120,.18))}
+.consumer-overview__info{align-self:center;text-align:right}
+.consumer-overview__readout{min-height:150px;margin-top:35px;text-align:left}
+.consumer-overview__readout p{color:#0c3f78;font-size:clamp(18px,2vw,25px);font-weight:600;line-height:1.4;margin:0 0 12px}
+.consumer-overview__readout strong{color:#1761a7;font-size:clamp(30px,3.5vw,46px);font-variant-numeric:tabular-nums}
+@keyframes consumer-overview-turn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.consumer-overview__visual.is-animated .consumer-overview__donut{animation:none}}
+@media(max-width:750px){.consumer-overview__readout{min-height:105px;margin-top:20px}}
+
+/* Mesmo desenho progressivo da home, com duração ampliada. */
+.consumer-overview{padding-bottom:95px}
+.consumer-overview__slice{stroke-dasharray:0 100}
+.consumer-overview__visual.is-animated .consumer-overview__donut{animation:consumer-overview-turn 3.2s cubic-bezier(.14,.72,.12,1) both}
+.consumer-overview__visual.is-animated .consumer-overview__slice{animation:consumer-overview-reveal 1.4s cubic-bezier(.18,.68,.28,1) both}
+.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(1){animation-delay:.16s}
+.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(2){animation-delay:.39s}
+.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(3){animation-delay:.62s}
+.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(4){animation-delay:.85s}
+.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(5){animation-delay:1.08s}
+.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(6){animation-delay:1.31s}
+.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(7){animation-delay:1.54s}
+@keyframes consumer-overview-reveal{from{stroke-dasharray:0 100}to{stroke-dasharray:13.15 86.85}}
+.consumer-overview__info{align-self:start;padding-top:20px}
+.consumer-overview__readout{position:absolute;z-index:5;top:calc(100% + 15px);left:50%;transform:translateX(-50%);width:min(340px,100%);box-sizing:border-box;min-height:0;margin:0;padding:15px 18px;border:1px solid #c6dbef;border-radius:13px;background:#fff;box-shadow:0 14px 30px rgba(12,63,120,.14);text-align:left;pointer-events:none}
+.consumer-overview__readout[hidden]{display:none}
+.consumer-overview__readout p{font-size:14px;line-height:1.4;margin:0 0 5px;font-weight:700}
+.consumer-overview__readout strong{font-size:17px;color:#1761a7}
+@media(max-width:750px){.consumer-overview{padding-bottom:0}.consumer-overview__visual{margin-bottom:95px}.consumer-overview__info{padding-top:0;grid-row:1}.consumer-overview__readout{min-height:0;margin-top:0}}
+@media(prefers-reduced-motion:reduce){.consumer-overview__visual.is-animated .consumer-overview__donut,.consumer-overview__visual.is-animated .consumer-overview__slice{animation:none}.consumer-overview__slice{stroke-dasharray:13.15 86.85}}
+
+.consumer-overview__table{width:100%;border-collapse:collapse;margin-top:24px;text-align:left;font-size:13px;color:#345776}
+.consumer-overview__table th,.consumer-overview__table td{padding:12px 5px;border-bottom:1px solid #d3e2ef}
+.consumer-overview__table thead th{font-size:12px;color:#0c3f78;font-weight:700}
+.consumer-overview__table tbody th{font-weight:500;line-height:1.4}
+.consumer-overview__table td,.consumer-overview__table thead th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.consumer-overview__table td{font-weight:600;color:#0c3f78}
+.consumer-overview__table td:last-child{color:#407fb7}
+.consumer-overview__table .consumer-overview__swatch{display:inline-block;margin-right:10px}
+.consumer-overview__table tr.is-active{background:#e6f1fa}
+@media(max-width:750px){.consumer-overview__info{grid-row:auto}.consumer-overview__table{font-size:12px}}
+
+.consumer-overview__readout{width:fit-content;max-width:min(320px,100%);padding:11px 14px}.consumer-overview__readout p{font-size:13px}.consumer-overview__readout strong{display:block;font-size:13px;line-height:1.45;font-weight:500}.consumer-overview__visual.is-animated .consumer-overview__donut{animation-duration:2.8s}
+
+.consumer-line-chart.is-animated .consumer-annual-reveal{animation:consumer-annual-draw 2.2s cubic-bezier(.22,.68,.22,1) both}@keyframes consumer-annual-draw{from{width:0}to{width:420px}}@media(prefers-reduced-motion:reduce){.consumer-line-chart.is-animated .consumer-annual-reveal{animation:none}}
+
+.consumer-overview__visual{transform:translateY(42px)}.consumer-overview__info{padding-top:0}.consumer-overview__table{margin-top:0}.consumer-overview__table thead button{border:0;border-bottom:2px solid transparent;background:transparent;padding:10px 5px;color:#537392;font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;cursor:pointer}.consumer-overview__table thead button[aria-pressed="true"]{border-color:#0c3f78;color:#0c3f78}.consumer-overview__table thead button:hover,.consumer-overview__table thead button:focus-visible{color:#1761a7;outline-offset:2px}@media(max-width:750px){.consumer-overview__visual{transform:none}}
+.consumer-overview__topic{display:inline-flex;align-items:center;border:0;background:transparent;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.consumer-overview__topic:hover,.consumer-overview__topic:focus-visible{color:#0c3f78}.consumer-overview__topic:focus-visible{outline:2px solid #438fd0;outline-offset:3px;border-radius:2px}
+.consumer-line-chart.is-animated .consumer-annual-reveal{animation:consumer-annual-draw 3.3s linear both}.consumer-line-chart.is-animated .consumer-chart-value--reveal{opacity:0;animation:consumer-annual-label .3s ease-out both}@keyframes consumer-annual-label{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.consumer-line-chart.is-animated .consumer-annual-reveal,.consumer-line-chart.is-animated .consumer-chart-value--reveal{animation:none;opacity:1}}
+
+.consumer-line-chart.is-animated .consumer-chart-value--year-0{animation-delay:0.12s}
+.consumer-line-chart.is-animated .consumer-chart-value--year-1{animation-delay:0.88s}
+.consumer-line-chart.is-animated .consumer-chart-value--year-2{animation-delay:1.64s}
+.consumer-line-chart.is-animated .consumer-chart-value--year-3{animation-delay:2.40s}
+.consumer-line-chart.is-animated .consumer-chart-value--year-4{animation-delay:3.16s}
+.consumer-overview{padding-bottom:80px}.consumer-overview__visual{transform:translateY(65px)}.consumer-overview__info{align-self:center;padding-top:0;text-align:left}.consumer-overview__topics{margin-top:14px}.consumer-overview__topic{display:grid;grid-template-columns:13px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 5px;border-bottom:1px solid #dae6f0}.consumer-overview__topic b{font-size:13px}@media(max-width:750px){.consumer-overview{padding-bottom:0}.consumer-overview__visual{transform:none}.consumer-overview__info{align-self:auto}}
+.consumer-overview__visual{transform:translateY(36px)}.consumer-overview__switch{display:flex;width:max-content;margin-left:auto}.consumer-overview__switch button{width:82px;padding:9px 6px}.consumer-overview__topic{grid-template-columns:13px minmax(0,1fr) 82px 82px}.consumer-overview__topic b{text-align:center;font-variant-numeric:tabular-nums}.consumer-overview__value--br{color:#407fb7!important}@media(max-width:750px){.consumer-overview__visual{transform:none}}@media(max-width:440px){.consumer-overview__topic{grid-template-columns:10px minmax(0,1fr) 57px 57px;gap:6px}.consumer-overview__switch button{width:57px}.consumer-overview__topic b{font-size:12px}}
+@keyframes consumer-overview-turn{from{transform:rotate(0)}to{transform:rotate(360deg)}}.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(1){animation-delay:1.54s}.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(2){animation-delay:1.31s}.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(3){animation-delay:1.08s}.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(4){animation-delay:.85s}.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(5){animation-delay:.62s}.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(6){animation-delay:.39s}.consumer-overview__visual.is-animated .consumer-overview__slice:nth-child(7){animation-delay:.16s}
+.consumer-overview__slice,.consumer-overview__visual.is-animated .consumer-overview__slice{stroke-dasharray:13.15 86.85;animation:none}.consumer-overview__sweep{stroke-dasharray:100 0}.consumer-overview__visual.is-animated .consumer-overview__sweep{animation:consumer-overview-sweep 2.8s linear both}@keyframes consumer-overview-sweep{from{stroke-dasharray:0 100}to{stroke-dasharray:100 0}}@media(prefers-reduced-motion:reduce){.consumer-overview__visual.is-animated .consumer-overview__sweep{animation:none}}
+.consumer-overview__piece{transition:transform .35s cubic-bezier(.2,.75,.25,1)}
+.consumer-overview__visual.has-active .consumer-overview__slice.is-active{stroke-width:54;filter:drop-shadow(0 4px 5px rgba(12,63,120,.2))}
+@media(prefers-reduced-motion:reduce){.consumer-overview__piece{transition:none}}
+
+.consumer-overview__donut{overflow:visible}
+
+@media(min-width:751px){.consumer-overview__info{grid-column:1;grid-row:1}.consumer-overview__visual{grid-column:2;grid-row:1}}
+
+.consumer-overview__visual.is-animated .consumer-overview__donut{animation:consumer-overview-turn 2.8s linear both}
+
+/* Recorte territorial apresentado diretamente sobre o fundo da página. */
+.complaints-analysis__panel--territorial{padding:clamp(14px,2.4vw,30px) 0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.complaints-analysis__panel--territorial .complaints-analysis__caution{border-color:#d5e2ef}
+@media(min-width:761px){.complaints-analysis__panel--territorial .complaints-analysis__territorial-mark--featured{right:0}}
+
+/* Mesma animação em grupo usada pela rosca da home. */
+.consumer-overview__segments{transform:rotate(-90deg);transform-box:view-box;transform-origin:50% 50%}
+.consumer-overview__slice{stroke-dasharray:var(--segment-size) calc(100 - var(--segment-size));stroke-dashoffset:calc(var(--segment-start) * -1)}
+.consumer-overview__visual.is-animated .consumer-overview__donut{animation:none}
+.consumer-overview__visual.is-animated .consumer-overview__segments{animation:consumer-home-turn 1.95s cubic-bezier(.14,.72,.12,1) both}
+.consumer-overview__visual.is-animated .consumer-overview__slice{animation:consumer-home-reveal .85s var(--segment-delay) cubic-bezier(.18,.68,.28,1) both}
+@keyframes consumer-home-turn{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
+@keyframes consumer-home-reveal{from{stroke-dasharray:0 100}to{stroke-dasharray:var(--segment-size) calc(100 - var(--segment-size))}}
+.consumer-overview__readout{top:0;left:0;transform:none;width:220px;max-width:220px;padding:9px 12px;border-radius:10px}
+.consumer-overview__readout p{font-size:12px;line-height:1.25;margin-bottom:3px}
+.consumer-overview__readout strong{font-size:13px;line-height:1.3}
+@media(min-width:751px){.consumer-overview__visual{margin-left:auto;margin-right:0;transform:translate(-25px,-10px)}}
+@media(prefers-reduced-motion:reduce){.consumer-overview__visual.is-animated .consumer-overview__segments,.consumer-overview__visual.is-animated .consumer-overview__slice{animation:none}}
+
+/* Recorte territorial: rótulos legíveis e mapa destacado, sem invadir as barras. */
+.complaints-analysis__panel--territorial .complaints-analysis__municipal li{grid-template-rows:250px 40px;gap:3px}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal strong{width:100%;align-self:start;justify-self:stretch;transform:none;white-space:normal;text-align:center;font-size:11px;line-height:1.08;color:#244c73}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal i b{background:linear-gradient(180deg,#1264b5,#5199d7)}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal em{color:#315f87}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal i span{color:#557590}
+@media(min-width:761px){
+  .complaints-analysis__panel--territorial .complaints-analysis__territorial-mark--featured{right:12px;top:28px}
+  .complaints-analysis__panel--territorial .complaints-analysis__territorial-mark--featured :is(img,svg){width:clamp(340px,25vw,410px);height:auto}
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal{width:calc(100% - clamp(390px,27vw,455px));gap:clamp(3px,.55vw,8px)}
+}
+
+@media(min-width:761px){
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal{margin-top:calc(clamp(104px,8vw,174px) + 82px)}
+}
+
+/* Traçado anual ligeiramente mais ágil, com rótulos acompanhando cada ano. */
+.consumer-line-chart.is-animated .consumer-annual-reveal{animation-duration:2.45s}
+.consumer-line-chart.is-animated .consumer-chart-value--year-0{animation-delay:.1s}
+.consumer-line-chart.is-animated .consumer-chart-value--year-1{animation-delay:.74s}
+.consumer-line-chart.is-animated .consumer-chart-value--year-2{animation-delay:1.38s}
+.consumer-line-chart.is-animated .consumer-chart-value--year-3{animation-delay:2.02s}
+.consumer-line-chart.is-animated .consumer-chart-value--year-4{animation-delay:2.66s}
+
+/* A rosca se completa cedo e então gira como uma peça única. */
+.consumer-overview__visual.is-animated .consumer-overview__segments{animation:consumer-home-turn 3.4s linear both}
+.consumer-overview__visual.is-animated .consumer-overview__slice{animation:consumer-home-reveal .58s var(--segment-delay) ease-out both}
+@media(prefers-reduced-motion:reduce){.consumer-overview__visual.is-animated .consumer-overview__segments,.consumer-overview__visual.is-animated .consumer-overview__slice{animation:none}}
+
+.consumer-overview__visual.is-animated .consumer-overview__segments{animation-duration:3.4s}
+.consumer-overview__visual.is-animated .consumer-overview__slice{animation-duration:.36s}
+
+/* Os dados aparecem de imediato; somente o anel faz a volta suave. */
+.consumer-overview__visual.is-animated .consumer-overview__slice{animation:none}
+
+/* Mais espaço para a malha municipal e barras ligeiramente mais próximas. */
+@media(min-width:761px){
+  .complaints-analysis__panel--territorial .complaints-analysis__territorial-mark--featured{right:12px}
+  .complaints-analysis__panel--territorial .complaints-analysis__territorial-mark--featured :is(img,svg){width:clamp(380px,28vw,470px)}
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal{width:calc(100% - clamp(455px,30vw,515px));gap:clamp(3px,.4vw,6px)}
+}
+
+.complaints-analysis__municipal [data-municipality]{cursor:pointer;border-radius:5px}
+.complaints-analysis__municipal [data-municipality]:focus-visible{outline:2px solid #1679cc;outline-offset:4px}
+.complaints-analysis__municipal [aria-pressed="true"] strong{color:#006ac3;font-weight:800}
+.complaints-analysis__municipal [aria-pressed="true"] i b{filter:brightness(1.18)}
+.municipality-highlight{pointer-events:none;stroke-linejoin:round;fill:none}
+.municipality-highlight--base{stroke:#0864b5;stroke-width:3.5}
+.municipality-highlight--trace{stroke:#46caff;stroke-width:2.7;stroke-dasharray:18 82;filter:drop-shadow(0 0 3px #149def);animation:municipality-trace 2.4s linear infinite}
+@keyframes municipality-trace{to{stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce){.municipality-highlight--trace{animation:none;stroke-dasharray:none}}
+
+/* Ponta luminosa e cauda progressivamente mais fina. */
+.municipality-comet{stroke:#39bcff;stroke-linecap:round;stroke-dasharray:1.4 98.6;filter:drop-shadow(0 0 1.5px #168ee4);animation:municipality-comet 1.15s linear infinite}
+@keyframes municipality-comet{from{stroke-dashoffset:var(--comet-offset)}to{stroke-dashoffset:calc(var(--comet-offset) - 100)}}
+@media(prefers-reduced-motion:reduce){.municipality-comet{animation:none;stroke-dasharray:none}}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal [data-municipality="Teresina"] i b{background:#0b3b75}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal [data-municipality="Parnaíba"] i b{background:#15569b}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal [data-municipality="Picos"] i b{background:#1c68b7}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal [data-municipality="Floriano"] i b{background:#2b78c4}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal [data-municipality="Altos"] i b{background:#3a87ce}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal [data-municipality="Campo Maior"] i b{background:#4a94d5}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal [data-municipality="José de Freitas"] i b{background:#5aa0dc}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal [data-municipality="Luís Correia"] i b{background:#6aaae1}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal [data-municipality="Piripiri"] i b{background:#7bb5e6}
+.complaints-analysis__panel--territorial .complaints-analysis__municipal [data-municipality="União"] i b{background:#8bc0eb}
+
+/* Contraste do município ativo sobre os azuis da malha. */
+.municipality-selected-border{stroke:#0751a4;stroke-width:3;filter:drop-shadow(0 0 2px #ffffff)}
+.municipality-comet{stroke:#ffffff;filter:drop-shadow(0 0 2px #007aff) drop-shadow(0 0 4px #007aff)}
+
+.municipality-tooltip{position:fixed;z-index:10000;pointer-events:none;padding:7px 11px;border:1px solid #c5d9eb;border-radius:7px;background:#fff;color:#0c3f78;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(12,63,120,.15);max-width:240px}
+.municipality-tooltip[hidden]{display:none}
+.complaints-analysis__territorial-mark svg path[data-municipality-name]{cursor:default}
+.complaints-analysis__territorial-mark svg .municipality-hover{stroke:#0751a4;stroke-width:1.8;filter:brightness(.94)}
+
+/* Município selecionado se eleva sobre a malha, preservando sua cor. */
+.complaints-analysis__territorial-mark svg .municipality-selected-source{fill:#f5faff!important;stroke:#7fa8ce;stroke-width:.75}
+.municipality-selected-lift{transform-box:fill-box;transform-origin:center;stroke:#073e79;stroke-width:.75;filter:drop-shadow(0 3px 3px rgba(6,49,95,.34)) drop-shadow(0 9px 7px rgba(6,49,95,.35));animation:municipality-lift .42s cubic-bezier(.2,.75,.25,1) both}
+@keyframes municipality-lift{from{transform:translateY(0) scale(1)}to{transform:translateY(-9px) scale(1.45)}}
+@media(prefers-reduced-motion:reduce){.municipality-selected-lift{animation:none;transform:translateY(-9px) scale(1.45)}}
+
+/* Formação contínua no sentido horário, sem girar o anel pronto. */
+.consumer-overview__visual.is-animated .consumer-overview__segments{animation:none;transform:rotate(-90deg)}
+.consumer-overview__visual.is-animated .consumer-overview__slice{animation-name:consumer-home-reveal;animation-timing-function:linear;animation-fill-mode:both;animation-iteration-count:1}
+@media(prefers-reduced-motion:reduce){.consumer-overview__visual.is-animated .consumer-overview__slice{animation-name:none}}
+
+/* Etiqueta discreta com apenas o nome do município. */
+.municipality-tooltip{padding:4px 7px;border:0;border-radius:4px;background:#303841;color:#fff;font-size:11px;line-height:1.25;font-weight:500;box-shadow:0 2px 5px rgba(0,0,0,.15);max-width:200px}
+
+.complaints-analysis__territorial-mark svg path.municipality-selectable{cursor:pointer}
+.complaints-analysis__territorial-mark svg path.municipality-selectable:focus-visible{outline:none;stroke:#0751a4;stroke-width:2}
+
+/* Barras mais altas ocupam o espaço existente sem ampliar a seção. */
+@media (min-width: 761px) {
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal li { grid-template-rows: 310px 40px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal i { height: 310px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-6 { --municipal-bar-height: 55px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-7 { --municipal-bar-height: 60px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-8 { --municipal-bar-height: 70px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-10 { --municipal-bar-height: 82px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-23 { --municipal-bar-height: 130px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-100 { --municipal-bar-height: 325px; }
+}
+
+/* Rótulos das duas seções no mesmo padrão tipográfico. */
+.consumer-ranking header small,
+.complaints-analysis__panel--territorial header small {
+  color: #3177bb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+
+/* Recorte territorial alinhado às duas colunas dos painéis anteriores. */
+@media (min-width: 1200px) {
+  .complaints-analysis__panel--territorial { padding-top: 18px; padding-bottom: 0; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal {
+    width: calc((100% - 22px) / 2);
+    gap: clamp(7px, .6vw, 10px);
+    margin-top: 78px;
+  }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal i b {
+    width: min(34px, 68%);
+  }
+  .complaints-analysis__panel--territorial .complaints-analysis__territorial-mark--featured {
+    right: calc((50% - 11px - clamp(355px, 24vw, 406px)) / 2);
+    top: 0;
+  }
+  .complaints-analysis__panel--territorial .complaints-analysis__territorial-mark--featured :is(img, svg) {
+    width: clamp(355px, 24vw, 406px);
+    height: auto;
+  }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal li { grid-template-rows: 310px 40px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal i { height: 310px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-6 { --municipal-bar-height: 55px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-7 { --municipal-bar-height: 60px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-8 { --municipal-bar-height: 70px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-10 { --municipal-bar-height: 82px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-23 { --municipal-bar-height: 130px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-100 { --municipal-bar-height: 325px; }
+  .complaints-analysis__panel--territorial .complaints-analysis__caution {
+    margin-top: clamp(20px, 1.7vw, 34px);
+  }
+}
+
+/* Texto dos balões: alinhamento editorial sem alterar geometria. */
+.consumer-overview__readout, .consumer-overview__readout p, .consumer-overview__readout strong { text-align: justify; hyphens: none; -webkit-hyphens: none; }
+
+/* Indicação de interação sem alterar a geometria ou a paleta do seletor. */
+.consumer-overview__switch button{transition:box-shadow .2s ease}
+@media(hover:hover){.consumer-overview__switch button:hover{box-shadow:0 0 0 2px rgba(64,127,183,.35),0 0 14px rgba(64,127,183,.38)}}
+.consumer-overview__switch button:focus-visible{outline:2px solid #407fb7;outline-offset:3px;box-shadow:0 0 14px rgba(64,127,183,.38)}
+@media(prefers-reduced-motion:reduce){.consumer-overview__switch button{transition:none}}
+
+.consumer-overview__center[role="button"]{pointer-events:auto;cursor:pointer}
+.consumer-overview__center[role="button"]:focus-visible{outline:2px solid #407fb7;outline-offset:3px}
+
+/* Centro clicável: mesma indicação luminosa do seletor de território. */
+.consumer-overview__center[role="button"]{transition:box-shadow .2s ease}
+@media(hover:hover){.consumer-overview__center[role="button"]:hover{box-shadow:0 0 0 2px rgba(64,127,183,.35),0 0 14px rgba(64,127,183,.38)}}
+.consumer-overview__center[role="button"]:focus-visible{box-shadow:0 0 0 2px rgba(64,127,183,.35),0 0 14px rgba(64,127,183,.38)}
+@media(prefers-reduced-motion:reduce){.consumer-overview__center[role="button"]{transition:none}}
+
+.consumer-overview__visual.is-awaiting-animation .consumer-overview__segments{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.consumer-overview__visual.is-awaiting-animation .consumer-overview__segments{opacity:1;pointer-events:auto}}
+
+/* Recorte territorial ampliado, com áreas independentes para barras e mapa. */
+@media(min-width:1200px){
+ .complaints-analysis__panel--territorial header{padding-right:calc(50% + 20px)}
+ .complaints-analysis__panel--territorial .complaints-analysis__territorial-mark--featured{width:calc((100% - 22px)/2);right:0;top:0}
+ .complaints-analysis__panel--territorial .complaints-analysis__territorial-mark--featured :is(img,svg){width:min(90%,460px);height:auto;object-fit:contain}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal li{grid-template-rows:400px 48px}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal i{height:400px}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal i b{width:min(40px,72%)}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-6{--municipal-bar-height:68px}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-7{--municipal-bar-height:74px}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-8{--municipal-bar-height:86px}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-10{--municipal-bar-height:101px}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-23{--municipal-bar-height:160px}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal-scale-100{--municipal-bar-height:400px}
+ .complaints-analysis__panel--territorial .complaints-analysis__caution{margin-top:90px}
+}
+
+.complaints-analysis__panel--territorial header h3{font-size:clamp(20px,2vw,26px);line-height:1.3}
+
+@media(min-width:1200px){.complaints-analysis__panel--territorial header{padding-right:0}.complaints-analysis__panel--territorial header h3{white-space:nowrap}}
+
+/* Base das barras próxima ao limite inferior do mapa, sem alterar o mapa. */
+@media(min-width:1200px){
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal{width:calc(55% - 30px);margin-top:174px;gap:clamp(9px,.7vw,12px)}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal i b{width:min(44px,76%)}
+ .complaints-analysis__panel--territorial .complaints-analysis__caution{margin-top:16px}
+}
+
+@media(min-width:1200px){.complaints-analysis__panel--territorial .complaints-analysis__municipal{position:relative;top:-24px}}
+
+@media(min-width:1200px){.complaints-analysis__panel--territorial .complaints-analysis__caution{position:relative;top:-40px}}
+
+.complaints-analysis__panel--territorial{margin-top:48px}
+
+.consumer-territorial-intro{color:var(--muted);font-size:16px;line-height:1.6;text-align:justify;hyphens:none;-webkit-hyphens:none}
+@media(min-width:1200px){
+ .complaints-analysis__panel--territorial .consumer-territorial-intro{position:absolute;top:92px;left:0;width:calc(55% - 30px);margin:0}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal strong{font-size:12px}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal em{font-size:12.5px}
+ .complaints-analysis__panel--territorial .complaints-analysis__municipal i span{font-size:11.5px}
+}
+
+.complaints-analysis__method p.complaints-analysis__visual-scale-note{color:#385773;font-weight:400}

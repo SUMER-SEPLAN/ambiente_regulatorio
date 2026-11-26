@@ -66,6 +66,67 @@ function setUpOrganograma(root) {
   let previewButton = null;
   const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)");
 
+  // A prévia institucional acompanha a janela apenas dentro do organograma.
+  // A posição horizontal e o estado fixado por clique permanecem intactos.
+  function containInstitutionalPreview() {
+    if (!panel || panel.hidden || pinnedButton || !previewButton
+      || root.classList.contains("pe-organograma")
+      || !root.closest("#organograma")
+      || getComputedStyle(panel).position !== "fixed") return;
+    const bounds = workspace.getBoundingClientRect();
+    panel.style.maxHeight = `${Math.max(0, Math.min(bounds.height, window.innerHeight - 116))}px`;
+    panel.style.overflowY = "auto";
+    const height = panel.getBoundingClientRect().height;
+    panel.style.top = `${Math.max(bounds.top, Math.min(92, bounds.bottom - height))}px`;
+    const org = previewButton.closest(".orgao")?.dataset.org;
+    if (!["mme", "agentes"].includes(org)) return;
+    // Procura uma área livre real, sem deslocar nenhum quadro do fluxograma.
+    const rectangles = [...root.querySelectorAll(".orgao__botao")].map(item => item.getBoundingClientRect());
+    const initial = panel.getBoundingClientRect();
+    const naturalWidth = Math.min(360, window.innerWidth - 48);
+    const gap = 12;
+    const candidates = [];
+    for (const width of [...new Set([naturalWidth, 320, 280, 260, 240].filter(w => w <= naturalWidth))]) {
+      panel.style.width = `${width}px`;
+      panel.style.maxHeight = "none";
+      const candidateHeight = panel.getBoundingClientRect().height;
+      const lefts = [initial.left, window.innerWidth - width - 24, 24,
+        Math.max(...rectangles.map(r => r.right)) + gap,
+        Math.min(...rectangles.map(r => r.left)) - width - gap];
+      for (const left of lefts) {
+        if (left < 16 || left + width > window.innerWidth - 16) continue;
+        let intervals = [[bounds.top, bounds.bottom]];
+        for (const box of rectangles) {
+          if (left >= box.right + gap || left + width <= box.left - gap) continue;
+          intervals = intervals.flatMap(([top, bottom]) => {
+            if (box.bottom + gap <= top || box.top - gap >= bottom) return [[top, bottom]];
+            return [[top, Math.min(bottom, box.top - gap)], [Math.max(top, box.bottom + gap), bottom]].filter(([a,b]) => b > a);
+          });
+        }
+        for (const [top, bottom] of intervals) {
+          if (bottom - top < candidateHeight) continue;
+          const y = Math.max(top, Math.min(92, bottom - candidateHeight));
+          candidates.push({left, top:y, width, score:(naturalWidth-width)*4 + Math.abs(left-initial.left)*.1 + Math.abs(y-92)*.03});
+        }
+      }
+    }
+    candidates.sort((a,b) => a.score-b.score);
+    const chosen = candidates[0];
+    if (chosen) {
+      panel.style.left = `${chosen.left}px`;
+      panel.style.right = "auto";
+      panel.style.width = `${chosen.width}px`;
+      panel.style.transform = "none";
+      panel.style.top = `${chosen.top}px`;
+      panel.style.maxHeight = `${bounds.height}px`;
+    } else {
+      panel.style.width = "";
+      panel.style.maxHeight = `${Math.max(0, Math.min(bounds.height, window.innerHeight - 116))}px`;
+    }
+  }
+  window.addEventListener("scroll", containInstitutionalPreview, {passive:true});
+  window.addEventListener("resize", containInstitutionalPreview);
+
   function clearPanel() {
     root.querySelectorAll(".orgao__botao").forEach((button) => {
       button.setAttribute("aria-expanded", "false");
@@ -74,6 +135,10 @@ function setUpOrganograma(root) {
     previewButton = null;
     pinnedButton = null;
     if (panel) {
+      panel.style.top = "";
+      panel.style.maxHeight = "";
+      panel.style.overflowY = "";
+      panel.style.left = ""; panel.style.right = ""; panel.style.width = ""; panel.style.transform = "";
       panel.hidden = true;
       panel.replaceChildren();
     }
@@ -108,17 +173,32 @@ function setUpOrganograma(root) {
       elements.unshift(closeButton);
     }
 
+    panel.style.top = "";
+    panel.style.maxHeight = "";
+    panel.style.overflowY = "";
+      panel.style.left = ""; panel.style.right = ""; panel.style.width = ""; panel.style.transform = "";
     panel.replaceChildren(...elements);
     panel.hidden = false;
     workspace.classList.add("has-open-panel");
     workspace.classList.toggle("is-preview", preview);
     workspace.classList.toggle("is-agents-preview", preview && button.closest(".orgao")?.dataset.org === "agentes");
+    containInstitutionalPreview();
     requestAnimationFrame(() => requestAnimationFrame(draw));
   }
 
   root.querySelectorAll(".orgao__botao").forEach((button) => {
     button.dataset.balloonId = button.getAttribute("aria-controls");
     button.setAttribute("aria-controls", panel?.id || button.getAttribute("aria-controls"));
+
+    // A prévia do planejamento também fica disponível pelo teclado.
+    button.addEventListener("focus", () => {
+      if (!root.classList.contains("pe-organograma") || pinnedButton || !button.matches(":focus-visible")) return;
+      previewButton = button;
+      showPanel(button, true);
+    });
+    button.addEventListener("blur", () => {
+      if (root.classList.contains("pe-organograma") && previewButton === button && !pinnedButton) clearPanel();
+    });
 
     button.addEventListener("pointerenter", (event) => {
       if (!hoverCapable.matches || event.pointerType === "touch" || pinnedButton) return;

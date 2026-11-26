@@ -1,0 +1,2 @@
+v048
+Nome ANEEL substituído pela marca disponível em 2560 × 970 px, exibida proporcionalmente. Retirado texto visual Ver base normativa e acesso, preservando controle por teclado, hover, cliques e animação.

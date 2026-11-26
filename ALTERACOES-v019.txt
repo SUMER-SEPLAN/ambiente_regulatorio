@@ -1,0 +1,2 @@
+Bolinhas do Brain ampliado fixam o pop-up; novo link explícito para a lei na íntegra. Segundo clique, Escape ou clique no canvas vazio fecha.
+Acervo por tema: pop-ups ancorados junto à bolinha, em todas as colunas.

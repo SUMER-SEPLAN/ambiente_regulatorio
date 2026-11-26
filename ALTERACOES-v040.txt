@@ -1,0 +1,2 @@
+v040
+Giro de 360 graus no eixo vertical, 1,15 s por card, em sequência, ao entrar na tela. Repete após sair completamente da área. Respeita movimento reduzido e aguarda visibilidade dos cards em telas estreitas. Conteúdo e links preservados.

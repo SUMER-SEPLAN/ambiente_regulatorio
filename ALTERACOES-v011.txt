@@ -1,0 +1,5 @@
+1. Bordas de BEEPI e PEEPI com traços de 9px, intervalos de 6px e espessura de 1,5px em laranja moderado.
+2. Removido o link Acessar publicação oficial dos cartões de Horizontes complementares. Os links de Acesso institucional permanecem disponíveis.
+3. Painel de informações e coluna de botões com topo e base alinhados; conteúdo redistribuído.
+4. Conferidos os sete instrumentos sem cortes ou links duplicados.
+5. Corrigida a largura do painel em telas estreitas; validado em 390px.

@@ -1,0 +1,2 @@
+v051
+Clique na linha fixa seleção, fatia e pop-up. Fundo azul claro persiste via aria-pressed existente. Seleção sincronizada também ao clicar nas fatias; hover preservado.

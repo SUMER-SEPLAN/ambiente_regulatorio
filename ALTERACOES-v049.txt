@@ -1,0 +1,2 @@
+v049
+Primeiro clique em fatia fixa pop-up; segundo na mesma fecha. Hover preservado, inclusive após fechar. Outra fatia troca fixação. Alternar território limpa fixação.

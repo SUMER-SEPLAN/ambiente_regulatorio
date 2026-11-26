@@ -1,0 +1,2 @@
+v053
+Entrada em 180 graus do verso para frente, mantendo 1,6 s e início a cada 0,8 s. Apenas numeração das normas em azul e clicável, sem sublinhado. Botões compactos centralizados. Hover, cliques e links preservados.

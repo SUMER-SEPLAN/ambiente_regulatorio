@@ -270,7 +270,7 @@
 @media (prefers-reduced-motion: reduce) {
   .arquitetura-timeline__viewport { scroll-behavior: auto !important; }
 }
-body[data-macrotema="Arquitetura institucional e marco regulatório do setor elétrico"] .tema-hero h1 {
+body[data-macrotema="Arquitetura institucional do setor elétrico"] .tema-hero h1 {
   max-width: 28ch;
   font-size: clamp(28px, 3.15vw, 40px);
   line-height: 1.12;

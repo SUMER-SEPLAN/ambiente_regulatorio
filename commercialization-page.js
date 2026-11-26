@@ -28,9 +28,19 @@
       steps.forEach((step) => step.classList.add("is-marker-visible", "is-step-visible"));
     } else {
       let journeyFrame = 0;
+      const stepTimers = new Map();
       const revealStep = (step) => {
+        if (step.classList.contains("is-marker-visible")) return;
         step.classList.add("is-marker-visible");
-        setTimeout(() => step.classList.add("is-step-visible"), 90);
+        stepTimers.set(step, setTimeout(() => {
+          stepTimers.delete(step);
+          step.classList.add("is-step-visible");
+        }, 90));
+      };
+      const resetStep = (step) => {
+        clearTimeout(stepTimers.get(step));
+        stepTimers.delete(step);
+        step.classList.remove("is-marker-visible", "is-step-visible");
       };
       const updateJourney = () => {
         journeyFrame = 0;
@@ -41,11 +51,11 @@
         const painted = Math.max(0, Math.min(drawable, guide - rect.top - lineTop));
         journey.style.setProperty("--journey-progress", (painted / drawable).toFixed(4));
         steps.forEach((step, index) => {
-          if (step.classList.contains("is-marker-visible")) return;
           const marker = step.querySelector(".commerce-migration-flow__marker");
           const markerRect = marker.getBoundingClientRect();
           const firstReady = index === 0 && rect.top <= innerHeight * .82;
           if (firstReady || markerRect.top + markerRect.height * .5 <= guide) revealStep(step);
+          else resetStep(step);
         });
       };
       const scheduleJourney = () => {

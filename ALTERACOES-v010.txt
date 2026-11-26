@@ -1,0 +1,5 @@
+1. Bordas de BEEPI e PEEPI tracejadas, na mesma tonalidade laranja com opacidade reduzida.
+2. Toda a área de cada quadro é um link, com foco visível para teclado.
+3. Criadas macrotemas/beepi.html e macrotemas/peepi.html com título do instrumento e mensagem Em desenvolvimento.
+4. Incluído retorno ao planejamento energético.
+5. Fluxos conferidos por clique e teclado e layout conferido em tela ampla e estreita.

@@ -1,0 +1,1 @@
+Fatias com distribuição visual mais equilibrada, preservando percentuais, altura e interações. Mantida a espera da animação antes da entrada do gráfico.

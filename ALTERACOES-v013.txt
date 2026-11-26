@@ -1,0 +1,7 @@
+1. Preenchido o campo Relação com Setor Energético dos 13 registros do macrotema Planejamento Energético.
+2. Exibição no padrão existente: rótulo Relação com o tema e barra azul lateral.
+3. Textos justificados e sem hifenização, conferidos nos estilos calculados do navegador.
+4. Fundamentação em fontes oficiais da Câmara dos Deputados, EPE, ONS, MME, ANEEL e Diário Oficial do Piauí.
+5. BEEPI e PEEPI mantidos como iniciativas em desenvolvimento, sem atribuir resultados concluídos.
+6. Fontes e notas de fundamentação disponíveis em data/planejamento-relacoes-fontes.json.
+7. Verificado que nenhuma outra célula ou registro do catálogo foi alterado.

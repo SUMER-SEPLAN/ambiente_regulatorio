@@ -84,7 +84,7 @@ async function boot() {
   const count = document.querySelector("#tema-normas-count");
 
   try {
-    const laws = lawsOfTheme(await loadLaws("../data/normas.csv?v=20261103-1"), themeName);
+    const laws = lawsOfTheme(await loadLaws(tableWrap.dataset.catalogSource || "../data/normas.csv?v=v004-rename"), themeName);
     const linkedCount = laws.length === 1
       ? "1 norma vinculada a este tema."
       : `${laws.length} normas vinculadas a este tema.`;
@@ -109,7 +109,7 @@ async function boot() {
           const relation = document.createElement("p");
           relation.className = "theme-law-relation";
           const label = document.createElement("strong");
-          label.textContent = tableWrap.dataset.relationLabel || "Relação com o setor elétrico:";
+          label.textContent = tableWrap.dataset.relationLabel || "Relação com o tema:";
           relation.append(label, document.createTextNode(` ${law.relation}`));
           cell.append(relation);
         }

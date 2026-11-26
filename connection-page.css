@@ -209,6 +209,28 @@
 .connection-framing__card dd{font-size:12px;line-height:1.48}
 .connection-matrix__basis{padding:9px 11px;font-size:10.8px;line-height:1.42}
 .connection-norms .theme-law-relation{margin:13px 0 0;padding:11px 12px;border-left:3px solid var(--blue-300);border-radius:0 8px 8px 0;background:#f1f6fc;color:var(--ink);font-size:12.5px;line-height:1.55;text-align:justify;text-align-last:left;text-justify:inter-word;-webkit-hyphens:none;hyphens:none;overflow-wrap:normal;word-break:normal}
+
+/* Textos de apoio acima e abaixo dos cards com a mesma escala do corpo da página. */
+.connection-framing .connection-heading > h2 ~ p,
+.connection-framing .connection-framing__transition {
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+/* Mantém as setas à direita após a retirada da instrução de arraste. */
+.connection-framing__toolbar { justify-content: flex-end; }
+
+/* Sombra discreta e menos espaço vazio após a faixa de cards. */
+.connection-framing__card {
+  box-shadow: 0 4px 12px rgba(18, 61, 101, .045);
+}
+.connection-framing--embedded {
+  padding-bottom: 34px;
+}
+@media (max-width: 800px) {
+  .connection-framing--embedded { padding-bottom: 30px; }
+}
+
 .connection-norms .theme-law-relation strong{color:var(--blue-900)}
 
 /* A navegação permanece disponível pelas setas e pelo arraste, sem barra inferior. */

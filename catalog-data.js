@@ -4,7 +4,7 @@
    macrotema (macrotema.js). Carregar antes dos dois. */
 
 const THEMES = [
-  { slug: "arquitetura-institucional", name: "Arquitetura institucional e marco regulatório do setor elétrico", label: "Entenda como o setor elétrico é organizado", icon: "landmark" },
+  { slug: "arquitetura-institucional", name: "Arquitetura institucional do setor elétrico", label: "Entenda como o setor elétrico é organizado", icon: "landmark" },
   { slug: "direito-do-consumidor", name: "Direito do Consumidor de Energia", label: "Entenda as regras que protegem a relação de consumo no setor elétrico", icon: "consumer" },
   { slug: "inclusao-energetica", name: "Politicas e Mecanismos de Inclusão Energética", label: "Conheça os principais instrumentos normativos de ampliação do acesso à energia", icon: "access" },
   { slug: "tributacao-estadual", name: "Tributação Estadual do Setor Elétrico", label: "Como o ICMS influencia a conta de energia e os investimentos no Piauí", icon: "coins" },

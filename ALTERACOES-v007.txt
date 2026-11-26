@@ -1,0 +1,8 @@
+1. Prévia lateral na faixa livre à direita, com fluxograma centralizado.
+2. Painel ocupa a mesma linha do desenho e sua altura participa da seção.
+3. Espaço mínimo de 20px entre a prévia e os quadros.
+4. Clique continua abrindo painel lateral e deslocando o desenho.
+5. Prévia também acessível por foco de teclado.
+6. Quadros mais compactos entre 761px e 1100px para preservar espaço lateral.
+
+Verificação em navegador: painéis sem sobreposição e dentro da seção; prévia lateral conferida em 1280px e 800px.
