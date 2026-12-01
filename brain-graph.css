@@ -325,3 +325,14 @@
 @media (prefers-reduced-motion: reduce) {
   .regulatory-brain__tools button { transition: none; }
 }
+
+/* Oculta somente a legenda inferior da home, preservando sua área. */
+.hero #brain-tooltip, .hero #brain-tooltip * { visibility: hidden !important; }
+
+@media (min-width:1081px) { .hero #regulatory-brain { position:relative; top:28px; } }
+
+/* Aproxima somente o botão de expansão do gráfico na home. */
+.hero .regulatory-brain__footer .hero__brain-link { top:-72px; }
+
+/* Aproxima os temas da apresentação, sem deslocar o gráfico. */
+@media(min-width:1081px) { #macrotemas { margin-top:-64px; padding-top:48px; position:relative; } }

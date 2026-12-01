@@ -208,13 +208,13 @@
   letter-spacing: .13em;
 }
 .regulatory-brain__shared-popup-heading strong { display: block; font-size: 17px; line-height: 1.3; }
-.regulatory-brain__shared-popup-heading p { margin-top: 3px; color: #536e8b; font-size: 11px; line-height: 1.45; }
+.regulatory-brain__shared-popup-heading p { margin-top: 3px; color: #536e8b; font-size: 13px; line-height: 1.45; }
 .regulatory-brain__shared-popup-intro { margin: 13px 0 10px; color: #486582; font-size: 11px; line-height: 1.5; }
 .regulatory-brain__shared-popup-relations { display: grid; gap: 7px; }
 .regulatory-brain__shared-popup-relations section { padding: 9px 10px; border-radius: 9px; background: #f2f8fd; }
-.regulatory-brain__shared-popup-relations strong { display: block; color: #0b4a92; font-size: 10px; line-height: 1.35; }
-.regulatory-brain__shared-popup-relations p { margin-top: 3px; color: #526d88; font-size: 9.5px; line-height: 1.45; }
-.regulatory-brain__shared-popup > small { display: block; margin-top: 11px; color: #168f68; font-size: 9px; font-weight: 700; }
+.regulatory-brain__shared-popup-relations strong { display: block; color: #0b4a92; font-size: 12px; line-height: 1.35; }
+.regulatory-brain__shared-popup-relations p { margin-top: 3px; color: #526d88; font-size: 11.5px; line-height: 1.45; }
+.regulatory-brain__shared-popup > small { display: block; margin-top: 11px; color: #168f68; font-size: 11px; font-weight: 700; }
 .regulatory-brain__shared-popup[data-kind="single"] {
   border-color: rgba(70, 155, 208, .5);
   box-shadow: 0 22px 54px rgba(8, 40, 83, .2), 0 0 0 5px rgba(70, 155, 208, .09);
@@ -323,3 +323,10 @@
 .brain-analysis-popup__close:focus-visible { outline:2px solid #79aee0; outline-offset:2px; }
 .brain-analysis__note { padding:11px 16px; }
 .brain-analysis__note p { margin:0; text-align:justify; hyphens:none; -webkit-hyphens:none; }
+
+/* Identificação persistente da norma fixada, sem alterar o hover. */
+.regulatory-brain__law-label.is-pinned-selection { background:#0b4a92; outline:2px solid #69b5dd; outline-offset:2px; border-radius:2px; }
+
+/* Descrição imediata dos documentos na lista do gráfico por tema. */
+.brain-analysis-law-tooltip { position:fixed; z-index:1000; display:block; width:max-content; max-width:min(360px, calc(100vw - 16px)); padding:7px 10px; border-radius:6px; background:#333; color:#fff; box-shadow:0 3px 12px #0003; font-size:13px; font-weight:500; line-height:1.4; pointer-events:none; white-space:normal; }
+.brain-analysis-law-tooltip[hidden] { display:none; }

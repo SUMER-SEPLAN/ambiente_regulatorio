@@ -229,6 +229,7 @@
         lawLabelLayer.append(element);
       }
       visibleNativeLabels.add(node);
+      element.classList.toggle("is-pinned-selection", pageMode && sharedPopupPinned && sharedPopupNode === node && node.kind === "law");
       element.hidden = false;
       if (element.textContent !== text) element.textContent = text;
       const ratio = window.devicePixelRatio || 1;
@@ -401,13 +402,7 @@
       const nextNodes = new Set();
       const nextEdges = new Set();
       edges.filter((edge) => edge.kind === "theme" && expandedThemes.has(edge.source)).forEach((edge) => {
-        /* O clique simples apresenta apenas os atos próprios em lista. Os atos
-           compartilhados entram quando as conexões são abertas. Se o macrotema
-           não possuir nenhum ato exclusivo, seus compartilhados são exibidos
-           já no primeiro clique para que a seleção nunca apareça vazia. */
-        const themeLaws = lawsByTheme.get(edge.source.id) || [];
-        const hasExclusiveActs = themeLaws.some((lawNode) => !lawNode.shared);
-        if (pageMode && edge.target.shared && hasExclusiveActs && !connectedThemes.has(edge.source)) return;
+        // A abertura inclui todos os atos vinculados, inclusive os compartilhados.
         nextNodes.add(edge.source);
         nextNodes.add(edge.target);
         nextEdges.add(edge);
@@ -656,6 +651,14 @@
       }
     }
 
+    // Na visão geral expandida, a abertura simples omite atos compartilhados.
+    // A legenda deve contar os mesmos itens usados pelo layout, sem alterar a home.
+    function themeCountLabel(node) {
+      if (!pageMode || collectionView) return `${node.count} ${node.count === 1 ? "norma vinculada" : "normas vinculadas"}`;
+      const items = lawsByTheme.get(node.id) || [];
+      return `${items.length} ${items.length === 1 ? "registro vinculado ao tema" : "registros vinculados ao tema"}`;
+    }
+
     function showLockedDetails(node) {
       if (collectionView) {
         showCollectionThemeDetails(node);
@@ -665,7 +668,7 @@
         const labelsVisible = visibleLawLabelThemes.has(node);
         renderDetail(
           node.theme.name,
-          `${node.count} ${node.count === 1 ? "norma diretamente vinculada" : "normas diretamente vinculadas"}`,
+          themeCountLabel(node),
           labelsVisible
             ? `${expandedThemes.size} ${expandedThemes.size === 1 ? "tema aberto" : "temas abertos"} · clique para recolher os nomes destas normas.`
             : "Nomes recolhidos · clique novamente para mostrá-los sem fechar os demais temas."
@@ -682,7 +685,7 @@
       });
       const relation = relatedThemeIds.size
         ? `${node.count} normas · ${sharedActs} atos compartilhados · ${relatedThemeIds.size} temas relacionados`
-        : `${node.count} ${node.count === 1 ? "norma vinculada" : "normas vinculadas"}`;
+        : themeCountLabel(node);
       const openCount = expandedThemes.size;
       const labelAction = visibleLawLabelThemes.has(node) ? "recolher" : "mostrar";
       if (separatedGestures) {
@@ -691,7 +694,7 @@
           : "Clique para abrir as normas";
         renderDetail(
           node.theme.name,
-          `${node.count} ${node.count === 1 ? "norma diretamente vinculada" : "normas diretamente vinculadas"}${connectedThemes.has(node) ? " · conexões abertas" : ""}`,
+          themeCountLabel(node),
           pageMode && !collectionView ? singleClickAction + "." : `${singleClickAction} · clique duas vezes para ${connectedThemes.has(node) ? "recolher" : "mostrar"} conexões.`
         );
         return;
@@ -718,9 +721,7 @@
 
     function layoutThemeLaws(node) {
       const themeLaws = lawsByTheme.get(node.id) || [];
-      const hasExclusiveActs = themeLaws.some((lawNode) => !lawNode.shared);
-      const directLaws = themeLaws
-        .filter((lawNode) => !pageMode || connectedThemes.has(node) || !lawNode.shared || !hasExclusiveActs);
+      const directLaws = themeLaws;
       if (homeMode) {
         /* A margem vertical mantém toda a lista abaixo da legenda. O nó fica
            dentro de uma faixa segura para que o título caiba à esquerda e os
@@ -732,8 +733,9 @@
       /* Na Home, a lista nunca é quebrada em uma segunda coluna. O passo é
          calculado pela quantidade atual de registros, portanto continua válido
          quando atos ou macrotemas forem acrescentados ou removidos. */
-      const rowsPerColumn = homeMode ? Math.max(1, directLaws.length) : 10;
+      const rowsPerColumn = homeMode || (pageMode && !collectionView) ? Math.max(1, directLaws.length) : 10;
       const rowStep = homeMode ? 46 : 19;
+      if (pageMode && !collectionView) world.height = Math.max(world.height, 120 + Math.max(0, directLaws.length - 1) * rowStep);
       const preferredDirections = homeMode
         ? ["right"]
         : node.x > world.width * .58
@@ -1765,7 +1767,7 @@
           const angle = Number.isFinite(node.focusAngle) ? node.focusAngle + view.rotation : -Math.PI / 2;
           let horizontal = Math.cos(angle);
           let vertical = Math.sin(angle);
-          if (sharedPopupNode === node) {
+          if (sharedPopupNode === node && (!pageMode || sharedPopupPinned)) {
             horizontal = sharedPopupSide === "right" ? -1 : 1;
             vertical = 0;
           }
@@ -2002,7 +2004,7 @@
             : "Clique para abrir as normas";
           renderDetail(
             node.theme.name,
-            `${node.count} ${node.count === 1 ? "norma vinculada" : "normas vinculadas"}`,
+            themeCountLabel(node),
             pageMode && !collectionView ? singleClickAction + "." : `${singleClickAction} · clique duas vezes para ${connectedThemes.has(node) ? "recolher" : "mostrar"} conexões.`
           );
           return;
@@ -2014,14 +2016,14 @@
         if (expandedThemes.size && !directSelection) {
           renderDetail(
             node.theme.name,
-            `${node.count} ${node.count === 1 ? "norma vinculada" : "normas vinculadas"}`,
+            themeCountLabel(node),
             "Clique ou arraste para acrescentar este tema sem desfazer a organização atual."
           );
           return;
         }
         renderDetail(
           node.theme.name,
-          `${node.count} ${node.count === 1 ? "norma vinculada" : "normas vinculadas"}`,
+          themeCountLabel(node),
           "Clique para abrir as normas diretas; clique novamente para recolher seus nomes."
         );
       } else {

@@ -81,6 +81,8 @@
       window.clearTimeout(popupTimer);
       if (!analysisPopup || (pinnedAnalysisTheme && !force)) return;
       analysisPopup.hidden = true;
+      const description = document.querySelector("#brain-analysis-law-tooltip");
+      if (description) description.hidden = true;
     };
     const showAnalysisPopup = (theme, anchor, pin = false) => {
       if (!analysisPopup || (!pin && dismissedAnalysisPopup)) return;
@@ -91,6 +93,8 @@
         hideAnalysisPopup(true);
         return;
       }
+      const previousDescription = document.querySelector("#brain-analysis-law-tooltip");
+      if (previousDescription) previousDescription.hidden = true;
       const records = recordsByTheme.get(theme) || [];
       const heading = document.createElement("header");
       const title = document.createElement("strong");
@@ -114,7 +118,33 @@
         }
         const identification = law.number && law.number !== "-" ? `${law.type} ${law.number}` : law.name;
         link.textContent = identification;
-        link.title = law.name || identification;
+        // Fora do painel transformado: mantém tamanho e coordenadas da tela.
+        let description = document.querySelector("#brain-analysis-law-tooltip");
+        if (!description) {
+          description = document.createElement("span");
+          description.id = "brain-analysis-law-tooltip";
+          description.className = "brain-analysis-law-tooltip";
+          description.hidden = true;
+          document.body.append(description);
+        }
+        const hideDescription = () => { description.hidden = true; };
+        const showDescription = (event) => {
+          description.textContent = law.name || identification;
+          description.hidden = false;
+          const bounds = link.getBoundingClientRect();
+          const box = description.getBoundingClientRect();
+          const x = Number.isFinite(event?.clientX) ? event.clientX : bounds.left;
+          const y = Number.isFinite(event?.clientY) ? event.clientY : bounds.bottom;
+          description.style.left = `${Math.max(8, Math.min(x + 12, window.innerWidth - box.width - 8))}px`;
+          description.style.top = `${y + 18 + box.height <= window.innerHeight - 8 ? y + 18 : Math.max(8, y - box.height - 10)}px`;
+        };
+        link.addEventListener("pointerenter", showDescription);
+        link.addEventListener("pointermove", showDescription);
+        link.addEventListener("pointerleave", hideDescription);
+        link.addEventListener("click", hideDescription);
+        link.addEventListener("focus", showDescription);
+        link.addEventListener("blur", hideDescription);
+        list.addEventListener("scroll", hideDescription, { passive: true });
         list.append(link);
       });
       const close = document.createElement("button");

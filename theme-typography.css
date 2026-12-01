@@ -1,0 +1,5 @@
+/* Padronização exclusiva dos parágrafos introdutórios dos macrotemas.
+   Nenhuma regra para títulos, tabelas, gráficos ou demais seções. */
+body[data-macrotema] main :is(.inclusion-intro,.participacao-intro,.gd-context,.taxation-intro,.connection-intro,.et-intro,.pe-intro,.consumer-intro,.arquitetura-intro,.commerce-context,.licensing-intro) p:not(.eyebrow):not([class*="eyebrow"]):not([class*="note"]):not([class*="base"]):not([class*="source"]) {
+  font-size:16px !important;
+}

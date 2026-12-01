@@ -34,7 +34,7 @@
 .licensing-heading--journey .eyebrow span { flex: 0 0 28px; }
 .licensing-flow > .licensing-heading__instruction { margin: 0 0 16px auto; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-size: 9px; font-weight: 650; line-height: 1.5; text-align: right; hyphens: none; }
 
-.licensing-flow { position: relative; width: 100%; max-width: none; margin: 64px 0 0; }
+.licensing-flow { position: relative; width: 100%; max-width: none; margin: 28px 0 0; }
 .licensing-flow__track { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .licensing-flow__track::before { position: absolute; top: 30px; right: 7%; left: 7%; height: 2px; background: linear-gradient(90deg, #8bb7e6, #1f6fc7); content: ""; }
 .licensing-step { --stage-color: var(--blue-700); --stage-soft: rgba(11, 74, 146, .09); position: relative; z-index: 1; display: grid; min-height: 172px; padding: 16px 14px; align-content: start; border: 1px solid #d9e5f1; border-radius: 15px; background: rgba(255, 255, 255, .96); box-shadow: 0 7px 18px rgba(8, 40, 83, .065); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease, background 180ms ease; }
@@ -177,3 +177,187 @@
   .licensing-step, .licensing-reveal { transition: none; }
   .licensing-reveal { opacity: 1; transform: none; }
 }
+
+/* v102: unidade visual com os macrotemas mais recentes. */
+.licensing-intro,.licensing-content-section--technologies,.licensing-official-section { background:#fff; }
+.licensing-journey-section,.licensing-content-section--authority { background:#f3f8fe; }
+.licensing-intro,.licensing-journey-section,.licensing-content-section,.licensing-official-section { border-bottom:1px solid #d7e5f3; }
+.licensing-intro p,.licensing-heading p,.licensing-flow__detail p,.licensing-technology p,.licensing-authority p,.licensing-official-section p { color:#607792; font-size:16px; line-height:1.75; text-align:justify; text-align-last:left; hyphens:none; -webkit-hyphens:none; }
+.licensing-intro h2,.licensing-heading h2 { max-width:30ch; color:#082853; font-size:clamp(30px,3vw,42px); line-height:1.16; letter-spacing:-.03em; }
+.licensing-technology h3,.licensing-authority h3 { color:#0b4a92; font-size:23px; }
+.licensing-heading .eyebrow { color:#145fbc; font-size:13px; }
+.licensing-step.is-active { --stage-color:#0068cf; border-color:#0068cf; background:#eef6ff; }
+.licensing-content-section { padding-block:clamp(48px,6vw,80px); }
+.licensing-orbit-section { background:linear-gradient(145deg,#eef5ff 0%,#f7faff 48%,#fff 100%); }
+.licensing-orbit { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(28px,4vw,58px); align-items:center; }
+.licensing-orbit__copy { min-width:0; }
+.licensing-orbit .licensing-heading { margin-bottom:24px; }
+.licensing-orbit__panel { padding:28px; border:1px solid #d7e5f3; border-radius:20px; background:#fff; box-shadow:0 16px 36px #08285312; }
+.licensing-orbit__panel article[hidden],.licensing-orbit__symbol svg[hidden] { display:none; }
+.licensing-orbit__panel h3 { margin:0 0 18px; color:#082853; font-size:clamp(24px,2.3vw,30px); line-height:1.2; }
+.licensing-orbit__panel p { color:#607792; font-size:16px; line-height:1.75; text-align:justify; text-align-last:left; hyphens:none; -webkit-hyphens:none; }
+.licensing-orbit__panel .licensing-pillar__base { margin-top:20px; padding-top:16px; border-top:1px solid #d7e5f3; font-size:14px; line-height:1.65; }
+.licensing-orbit__panel .licensing-pillar__base strong { color:#294b6d; }
+.licensing-orbit__visual { min-width:0; }
+.licensing-orbit__chart { position:relative; width:100%; max-width:560px; margin-inline:auto; }
+.licensing-orbit__svg { display:block; width:100%; overflow:visible; }
+.licensing-orbit__slice { fill:none; stroke-width:62; transition:stroke-width .62s cubic-bezier(.2,.68,.25,1),filter .62s ease,opacity .62s ease; }
+.licensing-orbit__trigger { cursor:pointer; outline:none; }
+.licensing-orbit__trigger.is-active .licensing-orbit__slice,.licensing-orbit__trigger:focus-visible .licensing-orbit__slice { stroke-width:73; filter:drop-shadow(0 11px 10px #08285340); }
+.licensing-orbit__trigger:focus-visible .licensing-orbit__slice { stroke-width:77; }
+.licensing-orbit__symbol { position:absolute; inset:34%; display:grid; place-items:center; pointer-events:none; }
+.licensing-orbit__symbol svg { width:78%; height:78%; fill:none; stroke:#0b4a92; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.licensing-orbit__topics { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:0; }
+.licensing-orbit__topics button { border:1px solid transparent; border-radius:10px; padding:10px 12px; background:transparent; color:#607792; font:inherit; font-size:14px; line-height:1.4; text-align:left; cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+.licensing-orbit__topics button:hover,.licensing-orbit__topics button.is-active { border-color:#d0e2f5; background:#e7f2ff; color:#0b4a92; }
+.licensing-orbit__topics button.is-active { font-weight:700; }
+.licensing-orbit__topics button:focus-visible { outline:2px solid #0068cf; outline-offset:2px; }
+.licensing-orbit-section.is-pinned .licensing-orbit__panel { border-color:#8bb7e6; }
+@media(max-width:850px) { .licensing-orbit { grid-template-columns:1fr; } .licensing-orbit__visual { grid-row:1; } .licensing-orbit__chart { max-width:430px; } .licensing-orbit__panel { padding:24px; } }
+@media(prefers-reduced-motion:reduce) { .licensing-orbit__slice,.licensing-orbit__topics button { transition:none; } }
+
+.licensing-orbit__trigger[data-license-topic="0"] .licensing-orbit__slice { stroke:#0a3975; }
+.licensing-orbit__trigger[data-license-topic="1"] .licensing-orbit__slice { stroke:#0068cf; }
+.licensing-orbit__trigger[data-license-topic="2"] .licensing-orbit__slice { stroke:#2b8bdb; }
+.licensing-orbit__trigger[data-license-topic="3"] .licensing-orbit__slice { stroke:#4e9bdf; }
+.licensing-orbit__trigger[data-license-topic="4"] .licensing-orbit__slice { stroke:#65ace6; }
+.licensing-orbit__trigger[data-license-topic="5"] .licensing-orbit__slice { stroke:#76b8ef; }
+
+/* Rótulos fixos junto às fatias, como no gráfico de Transição Energética. */
+.licensing-orbit__visual { position:relative; padding-inline:74px; }
+.licensing-orbit__chart { max-width:460px; }
+.licensing-orbit__topics { position:absolute; inset:0; display:block; margin:0; pointer-events:none; }
+.licensing-orbit__topics button { position:absolute; width:145px; padding:7px 0; border:0; border-radius:0; background:transparent; font-size:13px; line-height:1.45; pointer-events:auto; color:#8296b0; }
+.licensing-orbit__topics button:nth-child(1) { left:calc(100% - 104px); top:12%; text-align:left; }
+.licensing-orbit__topics button:nth-child(2) { left:calc(100% - 78px); top:46%; text-align:left; }
+.licensing-orbit__topics button:nth-child(3) { left:calc(100% - 104px); bottom:10%; text-align:left; }
+.licensing-orbit__topics button:nth-child(4) { right:calc(100% - 104px); bottom:10%; text-align:right; }
+.licensing-orbit__topics button:nth-child(5) { right:calc(100% - 78px); top:46%; text-align:right; }
+.licensing-orbit__topics button:nth-child(6) { right:calc(100% - 104px); top:12%; text-align:right; }
+.licensing-orbit__topics button:hover,.licensing-orbit__topics button.is-active { background:transparent; border-color:transparent; color:#082853; }
+.licensing-orbit__topics button::after { content:""; position:absolute; top:20px; width:20px; height:2px; background:#0b4a92; opacity:0; transition:opacity .25s; }
+.licensing-orbit__topics button:nth-child(-n+3)::after { left:-27px; }
+.licensing-orbit__topics button:nth-child(n+4)::after { right:-27px; }
+.licensing-orbit__topics button.is-active::after { opacity:1; }
+@media(min-width:851px) { .licensing-orbit { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:38px; } }
+@media(max-width:850px) { .licensing-orbit__visual { width:min(100%,650px); margin-inline:auto; padding-inline:96px; box-sizing:border-box; } .licensing-orbit__topics button { width:115px; font-size:12px; } .licensing-orbit__topics button:nth-child(-n+3) { left:calc(100% - 96px); } .licensing-orbit__topics button:nth-child(n+4) { right:calc(100% - 96px); } }
+@media(max-width:480px) { .licensing-orbit__visual { padding-inline:69px; } .licensing-orbit__topics button { width:78px; font-size:11px; line-height:1.4; } .licensing-orbit__topics button:nth-child(-n+3) { left:calc(100% - 69px); } .licensing-orbit__topics button:nth-child(n+4) { right:calc(100% - 69px); } .licensing-orbit__topics button::after { width:9px; } .licensing-orbit__topics button:nth-child(-n+3)::after { left:-12px; } .licensing-orbit__topics button:nth-child(n+4)::after { right:-12px; } }
+
+/* Mais respiro entre o texto, os rótulos e o gráfico no desktop. */
+@media(min-width:851px) {
+  .licensing-orbit__visual { left:24px; padding-inline:94px; }
+  .licensing-orbit__chart { max-width:430px; }
+  .licensing-orbit__topics button { width:140px; }
+  .licensing-orbit__topics button:nth-child(1),.licensing-orbit__topics button:nth-child(3) { left:calc(100% - 94px); }
+  .licensing-orbit__topics button:nth-child(2) { left:calc(100% - 68px); }
+  .licensing-orbit__topics button:nth-child(4),.licensing-orbit__topics button:nth-child(6) { right:calc(100% - 94px); }
+  .licensing-orbit__topics button:nth-child(5) { right:calc(100% - 68px); }
+}
+
+/* Título da introdução no mesmo tamanho de Direito do Consumidor. */
+.licensing-intro h2 { font-size:clamp(26px,2.6vw,34px); }
+@media(max-width:640px) { .licensing-intro h2 { font-size:25px; } }
+
+/* Títulos de seção no tamanho de Eixos de inclusão energética. */
+body[data-macrotema="Licenciamento Ambiental"] main section.section h2 { font-size:clamp(28px,2.8vw,36px) !important; }
+
+/* Cabeçalho compartilhado e alinhamento pela base do card e do gráfico. */
+.licensing-orbit .licensing-heading h2 { max-width:none; }
+@media(min-width:851px) {
+  .licensing-orbit { grid-template-rows:auto auto; align-items:end; row-gap:26px; }
+  .licensing-orbit__copy { display:contents; }
+  .licensing-orbit .licensing-heading { grid-column:1 / -1; grid-row:1; max-width:none; margin-bottom:0; }
+  .licensing-orbit .licensing-heading h2 { white-space:nowrap; }
+  .licensing-orbit .licensing-heading > p:last-child { max-width:900px; }
+  .licensing-orbit__panel { grid-column:1; grid-row:2; align-self:end; }
+  .licensing-orbit__visual { grid-column:2; grid-row:2; align-self:end; }
+}
+@media(max-width:850px) {
+  .licensing-orbit__copy { display:contents; }
+  .licensing-orbit .licensing-heading { grid-row:1; margin-bottom:0; }
+  .licensing-orbit__visual { grid-row:2; }
+  .licensing-orbit__panel { grid-row:3; }
+}
+
+/* Aproxima esta seção da anterior sem alterar sua composição interna. */
+.licensing-orbit-section { padding-top:clamp(24px,calc(6vw - 32px),48px); }
+
+/* Tipografia compacta nos quatro cards de aplicação ao setor elétrico. */
+.licensing-technology h3 { font-size:18px; line-height:1.3; }
+.licensing-technology p { font-size:14px; line-height:1.62; }
+
+/* Painel de competência com abas, restrito a esta seção. */
+.licensing-authority-tabs { display:flex; gap:8px; margin-bottom:18px; border-bottom:1px solid #cfdeed; padding-bottom:12px; }
+.licensing-authority-tabs button { border:1px solid #cbddef; border-radius:10px; background:#fff; color:#355675; padding:12px 22px; font-family:inherit; font-size:15px; font-weight:600; line-height:1.3; cursor:pointer; transition:background .18s,color .18s; }
+.licensing-authority-tabs button:hover { background:#e7f1fc; }
+.licensing-authority-tabs button[aria-selected="true"] { background:#0b4a92; color:#fff; border-color:#0b4a92; }
+.licensing-authority-tabs button:focus-visible { outline:2px solid #69a8df; outline-offset:3px; }
+.licensing-authority--tabs { display:block; }
+.licensing-authority--tabs article { display:grid; grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr) minmax(0,1fr); gap:8px 32px; padding:28px; align-items:start; }
+.licensing-authority--tabs article[hidden] { display:none; }
+.licensing-authority--tabs .licensing-authority__scope { grid-column:1; grid-row:1; margin:0; font-size:11px; }
+.licensing-authority--tabs h3 { grid-column:1; grid-row:2; margin:0; font-size:23px; }
+.licensing-authority--tabs article > p:not([class]) { grid-column:2; grid-row:1 / 3; margin:0; font-size:14px; line-height:1.7; }
+.licensing-authority--tabs .licensing-authority__rule { grid-column:3; grid-row:1 / 3; margin:0; padding:18px; border:0; border-radius:12px; background:#edf5fd; font-size:14px; line-height:1.7; font-weight:400; }
+.licensing-authority__label { display:block; margin-bottom:10px; color:#0b4a92; font-size:12px; font-weight:700; text-align:left; }
+@media(max-width:850px) { .licensing-authority--tabs article { grid-template-columns:1fr; gap:16px; } .licensing-authority--tabs article > * { grid-column:1 !important; grid-row:auto !important; } }
+@media(max-width:480px) { .licensing-authority-tabs button { padding:10px 12px; font-size:13px; } }
+
+.licensing-authority__identity { grid-column:1; grid-row:1 / 3; }
+.licensing-authority__identity h3 { margin-top:8px; }
+
+/* Mesma altura de linha dos demais títulos de seção. */
+body[data-macrotema="Licenciamento Ambiental"] #informacoes-semarh h2,
+body[data-macrotema="Licenciamento Ambiental"] #normas-relacionadas h2 { line-height:1.16; }
+
+/* Alinhamento das três colunas do painel de competência. */
+.licensing-authority--tabs .licensing-authority__identity { align-self:center; text-align:center; }
+.licensing-authority--tabs .licensing-authority__identity .licensing-authority__scope,
+.licensing-authority--tabs .licensing-authority__identity h3 { text-align:center; text-align-last:center; }
+.licensing-authority--tabs .licensing-authority__rule { margin-top:0; }
+@media(min-width:851px) {
+ .licensing-authority--tabs article > p:not([class]) { padding-top:18px; }
+}
+
+.licensing-authority--tabs article > p.licensing-authority__rule { margin-top:0 !important; }
+
+/* Acesso institucional: chamada compacta, com hierarquia própria. */
+body[data-macrotema="Licenciamento Ambiental"] #informacoes-semarh .tema-official__content h2 { font-size:clamp(24px,2vw,28px) !important; line-height:1.2; margin-bottom:12px; }
+#informacoes-semarh .tema-official__content > p:last-child { max-width:62ch; text-align:left; text-align-last:left; }
+
+/* Chamada institucional contida em card. */
+#informacoes-semarh .licensing-official {
+ width:100%; max-width:1000px; margin-inline:auto; padding:28px 30px;
+ border:1px solid #d7e5f3; border-radius:20px; background:#fff;
+ box-shadow:0 8px 24px rgba(8,40,83,.055);
+ grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr); gap:24px;
+}
+#informacoes-semarh .licensing-official .tema-official__content {padding-right:0;}
+#informacoes-semarh .licensing-official .tema-official__action {padding-left:24px;}
+@media(max-width:850px) {
+ #informacoes-semarh .licensing-official {grid-template-columns:1fr; padding:24px; gap:18px;}
+ #informacoes-semarh .licensing-official .tema-official__action {padding:18px 0 0;}
+}
+
+/* Jornada: paleta alinhada às análises que se conectam. */
+.licensing-journey-section { background:linear-gradient(145deg,#eef5ff 0%,#f7faff 48%,#fff 100%); }
+.licensing-journey-section .licensing-step:nth-child(1) { --stage-color:#0a3975; --stage-soft:rgba(10,57,117,.09); }
+.licensing-journey-section .licensing-step:nth-child(2) { --stage-color:#0068cf; --stage-soft:rgba(0,104,207,.09); }
+.licensing-journey-section .licensing-step:nth-child(3) { --stage-color:#2b8bdb; --stage-soft:rgba(43,139,219,.09); }
+.licensing-journey-section .licensing-step:nth-child(4) { --stage-color:#4e9bdf; --stage-soft:rgba(78,155,223,.09); }
+.licensing-journey-section .licensing-step:nth-child(5) { --stage-color:#65ace6; --stage-soft:rgba(101,172,230,.09); }
+.licensing-journey-section .licensing-step { background:#fff; border-color:#d7e5f3; }
+.licensing-journey-section .licensing-step:hover,
+.licensing-journey-section .licensing-step.is-active { background:#edf5fd; border-color:#8bb7e6; }
+.licensing-journey-section .licensing-flow__track::before { background:linear-gradient(90deg,#0a3975,#65ace6); }
+.licensing-journey-section .licensing-flow__detail { background:#fff; border-color:#d7e5f3; }
+.licensing-journey-section .licensing-flow__detail[data-stage="1"] { --detail-stage-color:#0a3975; --detail-stage-soft:rgba(10,57,117,.09); }
+.licensing-journey-section .licensing-flow__detail[data-stage="2"] { --detail-stage-color:#0068cf; --detail-stage-soft:rgba(0,104,207,.09); }
+.licensing-journey-section .licensing-flow__detail[data-stage="3"] { --detail-stage-color:#2b8bdb; --detail-stage-soft:rgba(43,139,219,.09); }
+.licensing-journey-section .licensing-flow__detail[data-stage="4"] { --detail-stage-color:#4e9bdf; --detail-stage-soft:rgba(78,155,223,.09); }
+.licensing-journey-section .licensing-flow__detail[data-stage="5"] { --detail-stage-color:#65ace6; --detail-stage-soft:rgba(101,172,230,.09); }
+
+/* Modalidades reunidas após o percurso de licenciamento. */
+.licensing-modalities { margin-top: 32px; }
+.licensing-modalities > h3 { color: #082853; font-size: 22px; margin: 0 0 16px; }
+.licensing-modalities > p { font-size: 16px; line-height: 1.75; text-align: justify; hyphens: none; }
