@@ -330,3 +330,7 @@
 /* Descrição imediata dos documentos na lista do gráfico por tema. */
 .brain-analysis-law-tooltip { position:fixed; z-index:1000; display:block; width:max-content; max-width:min(360px, calc(100vw - 16px)); padding:7px 10px; border-radius:6px; background:#333; color:#fff; box-shadow:0 3px 12px #0003; font-size:13px; font-weight:500; line-height:1.4; pointer-events:none; white-space:normal; }
 .brain-analysis-law-tooltip[hidden] { display:none; }
+
+/* As colunas cabem na área existente, sem rolagem vertical excedente. */
+.brain-analysis__chart{overflow-y:hidden;}
+.brain-analysis__column{grid-template-rows:20px minmax(0,1fr) 68px;min-height:0;}

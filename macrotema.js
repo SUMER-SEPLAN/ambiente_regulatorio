@@ -84,7 +84,7 @@ async function boot() {
   const count = document.querySelector("#tema-normas-count");
 
   try {
-    const laws = lawsOfTheme(await loadLaws(tableWrap.dataset.catalogSource || "../data/normas.csv?v=v004-rename"), themeName);
+    const laws = lawsOfTheme(await loadLaws(tableWrap.dataset.catalogSource || "../data/normas.csv?v=103-20"), themeName);
     const linkedCount = laws.length === 1
       ? "1 norma vinculada a este tema."
       : `${laws.length} normas vinculadas a este tema.`;

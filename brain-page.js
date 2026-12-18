@@ -32,7 +32,7 @@
   }
 
   try {
-    const laws = await loadLaws("data/normas.csv?v=v004-rename");
+    const laws = await loadLaws("data/normas.csv?v=103-20");
     const identities = new Map();
     laws.forEach((law) => {
       const key = `${normalize(law.type)}|${normalize(law.number)}|${law.number === "-" ? normalize(law.name) : ""}`;

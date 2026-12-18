@@ -105,7 +105,7 @@ async function bootArchitectureTimeline() {
 
   try {
     const themeName = document.body.dataset.macrotema;
-    const laws = lawsOfTheme(await loadLaws("../data/normas.csv?v=v004-rename"), themeName);
+    const laws = lawsOfTheme(await loadLaws("../data/normas.csv?v=103-20"), themeName);
     const uniqueLaws = new Map();
     laws.forEach((law) => {
       const key = `${law.type}|${law.number}`;

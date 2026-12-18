@@ -266,3 +266,8 @@ body[data-macrotema="Planejamento Energético"] .section { padding-block: 58px; 
   .pe-instrument-explorer { grid-template-columns: minmax(0, 1fr); }
   .pe-instrument-card { min-width: 0; }
 }
+
+/* Acompanha a leitura, limitada pela altura do workspace do fluxograma. */
+@media(min-width:961px){
+.pe-system .pe-organograma__workspace.has-open-panel > .organograma__painel{position:sticky;top:92px;}
+}

@@ -361,3 +361,13 @@ body[data-macrotema="Licenciamento Ambiental"] #informacoes-semarh .tema-officia
 .licensing-modalities { margin-top: 32px; }
 .licensing-modalities > h3 { color: #082853; font-size: 22px; margin: 0 0 16px; }
 .licensing-modalities > p { font-size: 16px; line-height: 1.75; text-align: justify; hyphens: none; }
+
+/* Reserva a altura do maior conteúdo sem deslocar o gráfico a cada seleção. */
+.licensing-orbit__panel{display:grid;align-content:start;}
+.licensing-orbit__panel > article{grid-area:1 / 1;min-width:0;}
+.licensing-orbit__panel article[hidden]{display:block !important;visibility:hidden;pointer-events:none;}
+
+/* Centraliza o conteúdo municipal na altura do quadro azul ao lado. */
+@media(min-width:851px){
+.licensing-authority--tabs #authority-panel-2 > p:not([class]){align-self:center;padding-top:0;}
+}

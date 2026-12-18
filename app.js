@@ -600,7 +600,7 @@ function showChartTooltip(item, percentage, color) {
   const compactTooltipThemes = new Set([
     "Transição Energética e Novas tecnologias",
     "Arquitetura institucional do setor elétrico",
-    "Politicas e Mecanismos de Inclusão Energética",
+    "Políticas e Mecanismos de Inclusão Energética",
   ]);
   elements.chartTooltip.toggleAttribute("data-compact", compactTooltipThemes.has(item.name));
   const name = document.createElement("strong"); name.textContent = item.name;
@@ -1083,7 +1083,7 @@ function bindInteractions() {
 
 async function boot() {
   try {
-    state.laws = await loadLaws("data/normas.csv?v=v004-rename");
+    state.laws = await loadLaws("data/normas.csv?v=103-20");
     if (!state.laws.length) throw new Error("O catálogo não possui registros normativos.");
     populateFilters(); renderThemeCards(); renderStats(); renderResults(); bindInteractions(); setUpStatsAnimation(); setUpNavHighlight();
     if (window.initRegulatoryBrain) window.initRegulatoryBrain({ laws: state.laws, themes: THEMES, onLawClick: selectLawAndShow });

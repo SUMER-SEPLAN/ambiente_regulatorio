@@ -6,7 +6,7 @@
 const THEMES = [
   { slug: "arquitetura-institucional", name: "Arquitetura institucional do setor elétrico", label: "Entenda como o setor elétrico é organizado", icon: "landmark" },
   { slug: "direito-do-consumidor", name: "Direito do Consumidor de Energia", label: "Entenda as regras que protegem a relação de consumo no setor elétrico", icon: "consumer" },
-  { slug: "inclusao-energetica", name: "Politicas e Mecanismos de Inclusão Energética", label: "Conheça os principais instrumentos normativos de ampliação do acesso à energia", icon: "access" },
+  { slug: "inclusao-energetica", name: "Políticas e Mecanismos de Inclusão Energética", label: "Conheça os principais instrumentos normativos de ampliação do acesso à energia", icon: "access" },
   { slug: "tributacao-estadual", name: "Tributação Estadual do Setor Elétrico", label: "Como o ICMS influencia a conta de energia e os investimentos no Piauí", icon: "coins" },
   { slug: "conexao-e-acesso-a-rede", name: "Conexão e Acesso à Rede", label: "Regras e procedimentos para conexão à rede", icon: "tower" },
   { slug: "geracao-distribuida", name: "Geração Distribuída", label: "Entenda as regras para gerar a própria energia conectada à rede de distribuição", icon: "home-energy" },

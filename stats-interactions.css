@@ -719,3 +719,7 @@
   .timeline-chart.is-animated .timeline-area,
   .timeline-chart.is-animated .timeline-point__content { animation: none; }
 }
+
+/* Os canais mantêm a mesma largura de texto durante o destaque. */
+.quick-dialog--service .service-list a { transition: background 160ms ease; }
+.quick-dialog--service .service-list a:hover { padding-right: 30px; }

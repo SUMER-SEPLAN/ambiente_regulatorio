@@ -1,22 +1,23 @@
-AMBIENTE REGULATÓRIO DE ENERGIA — v101
-Versão completa consolidada em 25/11/2026, com todas as alterações aprovadas até v101.
+AMBIENTE REGULATÓRIO DE ENERGIA — v061
+Versão consolidada em 24/11/2026.
 
 ABRIR LOCALMENTE
-Site estático em HTML, CSS e JavaScript, sem dependências npm e sem etapa de compilação.
-Na pasta extraída, execute:
+Este projeto é um site estático em HTML, CSS e JavaScript, sem etapa de compilação e sem dependências npm.
+Na pasta do projeto, execute:
   python3 -m http.server 8000
-Abra http://localhost:8000 no navegador. O servidor local é necessário para carregar os arquivos de dados.
+Depois abra http://localhost:8000 no navegador. Use um servidor local para que os arquivos de dados carreguem corretamente.
 
-EDITAR E COLABORAR
+EDITAR E COMPARTILHAR
 index.html é a página inicial; macrotemas/ contém as páginas dos temas.
-CSS e JavaScript ficam na raiz; assets/ contém imagens; data/ contém o catálogo e os dados.
-Preserve a organização de pastas e os caminhos relativos. Os arquivos ALTERACOES-vNNN.txt registram a evolução.
-Esta entrega contém o carrossel original dos pedidos de acesso, os cards de participação com giro por clique, as buscas nas 11 tabelas de macrotemas e os últimos ajustes de textos e notas metodológicas.
+Os arquivos CSS e JavaScript estão na raiz; assets/ contém imagens e outros recursos.
+Preserve a estrutura de pastas e os caminhos relativos. A versão inclui os ajustes cumulativos aprovados até v061.
+Os cards de participação mantêm a apresentação inicial, iniciada com o topo dos cards no meio da tela, e depois alternam de face apenas por clique.
 
-GITHUB
-Suba o conteúdo desta pasta para seu repositório. Para GitHub Pages, selecione a branch e a pasta raiz nas configurações de Pages. Não é necessário executar build.
-O pacote não inclui histórico Git nem credenciais. Outra pessoa pode clonar o repositório e trabalhar nos mesmos arquivos.
-.openai/hosting.json identifica o site Sites existente e não é necessário para GitHub Pages; não reutilize a identidade para criar outro site. A pasta dist de publicação não é necessária para a edição ou para o GitHub Pages e pode ser recriada copiando os arquivos estáticos quando usada a hospedagem Sites.
+GITHUB E HOSPEDAGEM
+Suba o conteúdo desta pasta para um repositório. Não é necessário instalar pacotes ou executar build.
+Para GitHub Pages, selecione a branch e a pasta raiz nas configurações de Pages.
+A pasta não inclui histórico Git, credenciais nem arquivos temporários de execução.
+.openai/hosting.json registra a hospedagem Sites atual e não é necessário para GitHub Pages. Para criar outro projeto Sites, use uma identidade nova em vez de reutilizar esse identificador.
 
-INTEGRIDADE
-MANIFESTO-SHA256.json e MANIFESTO-SHA256.txt registram as somas dos arquivos entregues, exceto dos próprios manifestos.
+VERIFICAÇÃO
+MANIFESTO-SHA256.txt permite verificar a integridade dos arquivos entregues.

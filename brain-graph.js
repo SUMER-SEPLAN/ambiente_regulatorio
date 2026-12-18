@@ -229,6 +229,7 @@
         lawLabelLayer.append(element);
       }
       visibleNativeLabels.add(node);
+      element.classList.toggle("is-hovered-law", homeMode && node.kind === "law" && hovered === node);
       element.classList.toggle("is-pinned-selection", pageMode && sharedPopupPinned && sharedPopupNode === node && node.kind === "law");
       element.hidden = false;
       if (element.textContent !== text) element.textContent = text;
@@ -638,7 +639,7 @@
         renderDetail(
           node.theme.name,
           `${visibleItems} instrumento${plural} de consolidação exibido${plural} neste tema`,
-          `Clique em ${visibleItems === 1 ? "o instrumento" : "um instrumento"} para fixar o pop-up e acessar o documento oficial. O tema funciona apenas como agrupador nesta visão.`
+          `Clique ${visibleItems === 1 ? "no instrumento" : "em um instrumento"} para fixar o pop-up e acessar o documento oficial. O tema funciona apenas como agrupador nesta visão.`
         );
         return;
       }
@@ -972,6 +973,14 @@
           return;
         }
         clearThemeLawLayout(node);
+        if (homeMode) {
+          /* Libera o tema para regressar pela simulação original. */
+          positionedThemes.delete(node);
+          node.pinned = false;
+          (lawsByTheme.get(node.id) || []).forEach((lawNode) => {
+            lawNode.homeReturnUntil = performance.now() + 2400;
+          });
+        }
         if (homeMode && !expandedThemes.size) {
           world.height = 420;
           resize();
@@ -1793,7 +1802,7 @@
           if (pageMode) {
             renderNativeLawLabel(node, label, backgroundX, labelY - labelHalfHeight, width + 6, labelHeight, context.font, 3);
           } else {
-            context.fillStyle = "rgba(46,91,137,.9)";
+            context.fillStyle = homeMode && node === hovered ? "#087bc1" : "rgba(46,91,137,.9)";
             context.fillRect(backgroundX, labelY - labelHalfHeight, width + 6, labelHeight);
             context.fillStyle = "#f1fbff";
             context.fillText(label, labelX, labelY);
@@ -1822,7 +1831,7 @@
       if (pageMode) {
         renderNativeLawLabel(hovered, label, backgroundX, labelY - 7, width + 8, 14, context.font, 4);
       } else {
-        context.fillStyle = "rgba(46,91,137,.94)";
+        context.fillStyle = homeMode ? "#087bc1" : "rgba(46,91,137,.94)";
         context.fillRect(backgroundX, labelY - 7, width + 8, 14);
         context.fillStyle = "#f4fcff";
         context.fillText(label, labelX, labelY);
@@ -1945,7 +1954,15 @@
         }
         node.vx += (world.width / 2 - node.x) * .00007 * heat;
         node.vy += (world.height / 2 - node.y) * .00007 * heat;
-        const damping = returningToInitial ? .91 : .89;
+        const compactHomeReturn = homeMode && node.kind === "law" && node.homeReturnUntil > performance.now();
+        if (compactHomeReturn) {
+          const themeNode = node.themeNode;
+          const targetX = themeNode.x + (node.resetX - themeNode.resetX);
+          const targetY = themeNode.y + (node.resetY - themeNode.resetY);
+          node.vx += (targetX - node.x) * .008 * heat;
+          node.vy += (targetY - node.y) * .008 * heat;
+        }
+        const damping = compactHomeReturn ? .78 : returningToInitial ? .91 : .89;
         node.vx *= damping;
         node.vy *= damping;
         node.x = clamp(node.x + node.vx, 34, world.width - 34);

@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const subtitle = document.querySelector('.et-piaui__mast > p');
   if (subtitle) subtitle.textContent = 'Quatro frentes regulatórias mostram como o Piauí articula política climática, novas tecnologias, instrumentos econômicos e regras locais de implantação na transição energética.';
   const resilienceTitle = interactive.querySelector('[data-piaui-detail="resilience"] h3');
-  if (resilienceTitle) resilienceTitle.textContent = 'Prepara cidades, infraestruturas e atividades econômicas.';
+  if (resilienceTitle) resilienceTitle.textContent = 'Prepara cidades, infraestruturas e atividades econômicas';
   const donut = interactive.querySelector('.et-piaui__donut');
   if (donut && !donut.querySelector('.et-piaui__arc-label')) {
     const labels = [

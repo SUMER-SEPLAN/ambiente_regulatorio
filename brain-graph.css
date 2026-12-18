@@ -335,4 +335,22 @@
 .hero .regulatory-brain__footer .hero__brain-link { top:-72px; }
 
 /* Aproxima os temas da apresentação, sem deslocar o gráfico. */
-@media(min-width:1081px) { #macrotemas { margin-top:-64px; padding-top:48px; position:relative; } }
+@media(min-width:1081px) { #macrotemas { margin-top:0; padding-top:48px; position:relative; }
+.hero { min-height:calc(100dvh - 74px); } }
+
+/* Destaque discreto da norma sob o cursor na Home. */
+.hero .regulatory-brain__law-label.is-hovered-law { background: #087bc1; }
+
+/* Aproveita melhor a área da apresentação em telas amplas. */
+@media(min-width:1081px){
+.hero__grid{width:min(calc(100% - 24px),1280px);}
+.hero__content{max-width:570px;}
+.hero__content h1{font-size:clamp(40px,3.9vw,56px);}
+.hero__lead{font-size:17px;max-width:46ch;}
+}
+
+@media(min-width:1081px){
+.hero .regulatory-brain__canvas{height:440px;}
+.hero .regulatory-brain__stage{min-height:440px;}
+.hero .regulatory-brain{min-height:520px;grid-template-rows:minmax(440px,1fr) auto;}
+}

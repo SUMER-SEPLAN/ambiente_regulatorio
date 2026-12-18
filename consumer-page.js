@@ -287,7 +287,7 @@ function renderComplaintAnalysis(data) {
     visual.classList.toggle("has-active", !!key);
     overview.querySelectorAll("[data-overview-row]").forEach(row => row.classList.toggle("is-active", row.dataset.overviewRow === key));
     overview.querySelectorAll("[data-overview-slice]").forEach(slice => { const selected = slice.dataset.overviewSlice === key; slice.classList.toggle("is-active", selected); slice.parentElement.classList.toggle("is-active", selected); slice.parentElement.style.transform = selected ? `translate(${slice.parentElement.dataset.pieceX}px, ${slice.parentElement.dataset.pieceY}px)` : ""; });
-    overview.querySelector("#consumer-overview-topic").textContent = key ? `${categories[key]} representam` : "Passe o cursor sobre uma fatia";
+    overview.querySelector("#consumer-overview-topic").textContent = key ? `${categories[key]} ${key === "qualidade" ? "representa" : "representam"}` : "Passe o cursor sobre uma fatia";
     overview.querySelector("#consumer-overview-percent").textContent = key ? `${formatOverview(overviewValue(overviewScope,key))}% das reclamações apuradas na ANEEL.` : "";
     if (key) {
       const part = overviewGeometry(overviewScope)[ordered.indexOf(key)];
