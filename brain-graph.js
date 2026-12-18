@@ -298,7 +298,9 @@
     laws.forEach((law, index) => {
       const themeNode = themeByName.get(normalise(law.theme)) || themeNodes[0];
       const identity = lawIdentity(law);
-      const occurrenceKey = `${themeNode.id}|${identity}`;
+      // No mapa ampliado, módulos/documentos distintos do mesmo ato
+      // continuam sendo registros separados, como na tabela do tema.
+      const occurrenceKey = `${themeNode.id}|${identity}${pageMode ? `|${normalise(law.name)}` : ""}`;
       const existingOccurrence = graphOccurrenceByKey.get(occurrenceKey);
       if (existingOccurrence) {
         existingOccurrence.occurrenceRecords.push(law);
@@ -619,11 +621,10 @@
       const visibleItems = lawNodes.filter((lawNode) => lawNode.themeNode === node && focusNodes.has(lawNode)).length;
       const plural = visibleItems === 1 ? "" : "s";
       if (collectionView === "themes") {
-        const connectionsOpen = connectedThemes.has(node);
         renderDetail(
           node.theme.name,
-          `${visibleItems} ${visibleItems === 1 ? "registro diretamente vinculado" : "registros diretamente vinculados"} · conexões compartilhadas ${connectionsOpen ? "exibidas" : "recolhidas"}`,
-          `Clique no tema para ${connectionsOpen ? "recolher" : "mostrar"} as conexões com outros temas. Clique em uma norma para fixar o pop-up e acessar o documento oficial.`
+          `${visibleItems} ${visibleItems === 1 ? "registro vinculado ao tema" : "registros vinculados ao tema"}`,
+          "Clique em uma norma para fixar o pop-up e acessar o documento oficial."
         );
         return;
       }
@@ -1452,7 +1453,7 @@
       };
       const [title, subtitle] = descriptions[mode] || ["Acervo", "Registros organizados por tema"];
       const instructions = {
-        themes: "Clique em um tema para mostrar ou recolher suas conexões compartilhadas. Clique em uma norma para fixar o pop-up e acessar o documento oficial.",
+        themes: "Clique em uma norma para fixar o pop-up e acessar o documento oficial.",
         norms: "Cada norma aparece uma única vez e sem conexões. Passe o cursor para identificar o tema e clique na norma para fixar o pop-up e acessar o documento oficial.",
         instruments: "Os instrumentos estão agrupados pelos temas relacionados. Clique em um instrumento para fixar o pop-up e acessar o documento oficial.",
         shared: "As linhas verdes unem ocorrências do mesmo ato em temas diferentes. Clique em um ato para fixar o pop-up e acessar o documento oficial.",
@@ -2202,7 +2203,7 @@
     canvas.addEventListener("pointerup", release);
     canvas.addEventListener("pointercancel", release);
     function commitConnectionToggle(selected) {
-      if (pageMode && !collectionView) return;
+      if (pageMode && (!collectionView || collectionView === "themes")) return;
       const now = performance.now();
       if (lastConnectionToggleNode === selected && now - lastConnectionToggleTime < 180) return;
       lastConnectionToggleNode = selected;
